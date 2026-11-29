@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-29",
+  "headline": "v2.1.327〜330のさらに見落とし分。チャートを描くビルトインmod「easel」が登場し、`/code-review`は対象なし実行時にブランチ全体をレビューしてバグとCLAUDE.md違反のみ報告するように変更（簡素化の指摘は`/simplify`へ分離）。`/status`に壊れたSkill・Agent・Commandファイルの一覧が追加され、`ExitWorktree`は未保存の変更が残るworktree削除前に確認するように。`/tasks`でスケジュールタスクや`/loop`のwakeupを一覧でき、VS Code拡張には`/fork`・`/workflows`コマンドと新設定が追加",
+  "lead": "ここ数号はv2.1.331・332周辺を中心に取り上げてきたが、少し前のv2.1.327〜330にもまだ拾っていない実用的な変更が残っていた。チャート描画・コードレビューの挙動・セッション管理・worktreeの安全性にまたがる6本。",
+  "items": [
+    {
+      "category": "新機能",
+      "title": "チャートを描くビルトインmod「easel」が登場",
+      "body": "v2.1.330で、頼むとチャートを描くビルトインのmod「easel」が追加された。Pro・Maxプラン、および提供されているTeam・Enterpriseプランで、macOSとLinux上で使える。\n\n自動でチャートが出てくる挙動が煩わしい場合は`/config`でオフにできる。",
+      "howto": [
+        "データや集計結果を見せて「グラフにして」のように頼むと、easelがチャートを描いて返してくる",
+        "自動でチャートが出るのが煩わしい場合は`/config`でeaselを無効化する"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "`/code-review`は対象なし実行でブランチ全体をレビューし、バグとCLAUDE.md違反のみ報告するように",
+      "body": "`/code-review`の既定の挙動が2段階で変わった。v2.1.328で、ほとんどのモデルにおいて報告内容がバグとCLAUDE.md違反のみに絞られた（重複や効率化の指摘は`/simplify`に分離）。続くv2.1.329では、対象を指定せずに実行した場合、今の差分だけでなくブランチ全体をデフォルトブランチと比較してレビューするようになった。\n\n以前の「差分だけを軽くチェックする」感覚で使うと、レビュー範囲も報告内容も変わっていることに注意。",
+      "howto": [
+        "`/code-review`を対象なしで実行すると、ブランチ全体がデフォルトブランチとの差分でレビューされる。差分だけに絞りたい場合はPR番号やブランチ名を明示する",
+        "重複コードの整理や効率化の指摘が欲しい場合は、`/code-review`とは別に`/simplify`を実行する"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "`/status`に、壊れたSkill・Agent・Command・出力スタイルファイルの一覧が追加",
+      "body": "`/status`の出力に、読み込みに失敗しているagent・skill・command・output styleファイルの一覧が加わった。キーバインドの設定ミスや、一度もマッチしないフックのmatcherも合わせて表示される。",
+      "howto": [
+        "自作のSkillやカスタムコマンドが`/`メニューに出てこない、フックが動かないといった場合は、まず`/status`を見て読み込みエラーが出ていないか確認する"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "`ExitWorktree`が、未保存の変更が残っているworktreeを削除する前に確認するように",
+      "body": "`ExitWorktree`で作業用のworktreeを終了・削除する際、そのworktreeにまだ保存されていない変更が残っている可能性がある場合は、削除前に確認が入るようになった。",
+      "howto": [
+        "worktreeを使った並行作業で`ExitWorktree`を実行したときに確認が出たら、本当に削除してよいか（コミット・push済みか）を確認してから進める"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "`/tasks`で、このセッションのスケジュールタスク・`/loop`のwakeup・goal・forkを一覧できるように",
+      "body": "`/tasks`が、このセッションに紐づくスケジュールタスク、`/loop`の次回wakeup、`/goal`で設定した完了条件、動いているforkをまとめて一覧表示するようになった。一覧から`x`を押すと、その項目を停止できる。",
+      "howto": [
+        "複数の`/loop`やスケジュールタスク、forkを並行して動かしていて把握しづらくなったら、`/tasks`で現状を一覧する",
+        "不要になったタスクやloopは、一覧から`x`で個別に停止する"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "VS Code拡張に`/fork`・`/workflows`コマンドと新しい設定項目が追加",
+      "body": "VS Code拡張がv2.1.330で`/fork`・`/workflows`コマンドに対応した。設定にも`claudeCode.escapeStopsClaude`（Escapeキーで処理を止めるか）、`claudeCode.pinPrompt`（プロンプト入力欄を固定するか）、`claudeCode.contextUsageThreshold`（コンテキスト使用量の警告しきい値）が追加されている。",
+      "howto": [
+        "VS Code拡張で`/fork`・`/workflows`が使えるようになったので、ターミナルと同じようにバックグラウンドのフォークやワークフローをサイドバーから呼び出せる",
+        "Escapeキーでの停止やプロンプト入力欄の固定、コンテキスト使用量の警告しきい値を自分の好みに調整したい場合は、`claudeCode.escapeStopsClaude`・`claudeCode.pinPrompt`・`claudeCode.contextUsageThreshold`をVS Codeのsettings.jsonで設定する"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}

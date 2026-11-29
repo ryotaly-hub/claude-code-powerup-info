@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2.1.327〜330のさらに見落とし分。チャートを描くビルトインmod「easel」が登場し、`/code-review`は対象なし実行時にブランチ全体をレビューしてバグとCLAUDE.md違反のみ報告するように変更（簡素化の指摘は`/simplify`へ分離）。`/status`に壊れたSkill・Agent・Commandファイルの一覧が追加され、`ExitWorktree`は未保存の変更が残るworktree削除前に確認するように。`/tasks`でスケジュールタスクや`/loop`のwakeupを一覧でき、VS Code拡張には`/fork`・`/workflows`コマンドと新設定が追加｜Claude code の PowerUP info</title>
+<meta name="description" content="ここ数号はv2.1.331・332周辺を中心に取り上げてきたが、少し前のv2.1.327〜330にもまだ拾っていない実用的な変更が残っていた。チャート描画・コードレビューの挙動・セッション管理・worktreeの安全性にまたがる6本。">
+<meta property="og:title" content="v2.1.327〜330のさらに見落とし分。チャートを描くビルトインmod「easel」が登場し、`/code-review`は対象なし実行時にブランチ全体をレビューしてバグとCLAUDE.md違反のみ報告するように変更（簡素化の指摘は`/simplify`へ分離）。`/status`に壊れたSkill・Agent・Commandファイルの一覧が追加され、`ExitWorktree`は未保存の変更が残るworktree削除前に確認するように。`/tasks`でスケジュールタスクや`/loop`のwakeupを一覧でき、VS Code拡張には`/fork`・`/workflows`コマンドと新設定が追加｜Claude code の PowerUP info">
+<meta property="og:description" content="ここ数号はv2.1.331・332周辺を中心に取り上げてきたが、少し前のv2.1.327〜330にもまだ拾っていない実用的な変更が残っていた。チャート描画・コードレビューの挙動・セッション管理・worktreeの安全性にまたがる6本。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.71</p>
+      <div class="article__head">
+        <span class="chip">2026.11.29</span>
+        <h1>v2.1.327〜330のさらに見落とし分。チャートを描くビルトインmod「easel」が登場し、`/code-review`は対象なし実行時にブランチ全体をレビューしてバグとCLAUDE.md違反のみ報告するように変更（簡素化の指摘は`/simplify`へ分離）。`/status`に壊れたSkill・Agent・Commandファイルの一覧が追加され、`ExitWorktree`は未保存の変更が残るworktree削除前に確認するように。`/tasks`でスケジュールタスクや`/loop`のwakeupを一覧でき、VS Code拡張には`/fork`・`/workflows`コマンドと新設定が追加</h1>
+        <div class="article__date">2026年11月29日(日)公開 ／ VOL.71</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f172a 0%,#475569 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.71</div>
+        <div class="thumb__date" style="font-size:38px">2026.11.29</div>
+      </div></div>
+      <p class="lead">ここ数号はv2.1.331・332周辺を中心に取り上げてきたが、少し前のv2.1.327〜330にもまだ拾っていない実用的な変更が残っていた。チャート描画・コードレビューの挙動・セッション管理・worktreeの安全性にまたがる6本。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">チャートを描くビルトインmod「easel」が登場</a></li><li><a href="#item-2">`/code-review`は対象なし実行でブランチ全体をレビューし、バグとCLAUDE.md違反のみ報告するように</a></li><li><a href="#item-3">`/status`に、壊れたSkill・Agent・Command・出力スタイルファイルの一覧が追加</a></li><li><a href="#item-4">`ExitWorktree`が、未保存の変更が残っているworktreeを削除する前に確認するように</a></li><li><a href="#item-5">`/tasks`で、このセッションのスケジュールタスク・`/loop`のwakeup・goal・forkを一覧できるように</a></li><li><a href="#item-6">VS Code拡張に`/fork`・`/workflows`コマンドと新しい設定項目が追加</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">新機能</span>
+      <h2>チャートを描くビルトインmod「easel」が登場</h2>
+      <p>v2.1.330で、頼むとチャートを描くビルトインのmod「easel」が追加された。Pro・Maxプラン、および提供されているTeam・Enterpriseプランで、macOSとLinux上で使える。</p>
+      <p>自動でチャートが出てくる挙動が煩わしい場合は<code>/config</code>でオフにできる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>データや集計結果を見せて「グラフにして」のように頼むと、easelがチャートを描いて返してくる</li><li>自動でチャートが出るのが煩わしい場合は<code>/config</code>でeaselを無効化する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">ワークフロー</span>
+      <h2>`/code-review`は対象なし実行でブランチ全体をレビューし、バグとCLAUDE.md違反のみ報告するように</h2>
+      <p><code>/code-review</code>の既定の挙動が2段階で変わった。v2.1.328で、ほとんどのモデルにおいて報告内容がバグとCLAUDE.md違反のみに絞られた（重複や効率化の指摘は<code>/simplify</code>に分離）。続くv2.1.329では、対象を指定せずに実行した場合、今の差分だけでなくブランチ全体をデフォルトブランチと比較してレビューするようになった。</p>
+      <p>以前の「差分だけを軽くチェックする」感覚で使うと、レビュー範囲も報告内容も変わっていることに注意。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>/code-review</code>を対象なしで実行すると、ブランチ全体がデフォルトブランチとの差分でレビューされる。差分だけに絞りたい場合はPR番号やブランチ名を明示する</li><li>重複コードの整理や効率化の指摘が欲しい場合は、<code>/code-review</code>とは別に<code>/simplify</code>を実行する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">Tips</span>
+      <h2>`/status`に、壊れたSkill・Agent・Command・出力スタイルファイルの一覧が追加</h2>
+      <p><code>/status</code>の出力に、読み込みに失敗しているagent・skill・command・output styleファイルの一覧が加わった。キーバインドの設定ミスや、一度もマッチしないフックのmatcherも合わせて表示される。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>自作のSkillやカスタムコマンドが<code>/</code>メニューに出てこない、フックが動かないといった場合は、まず<code>/status</code>を見て読み込みエラーが出ていないか確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">注意点</span>
+      <h2>`ExitWorktree`が、未保存の変更が残っているworktreeを削除する前に確認するように</h2>
+      <p><code>ExitWorktree</code>で作業用のworktreeを終了・削除する際、そのworktreeにまだ保存されていない変更が残っている可能性がある場合は、削除前に確認が入るようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>worktreeを使った並行作業で<code>ExitWorktree</code>を実行したときに確認が出たら、本当に削除してよいか（コミット・push済みか）を確認してから進める</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">ワークフロー</span>
+      <h2>`/tasks`で、このセッションのスケジュールタスク・`/loop`のwakeup・goal・forkを一覧できるように</h2>
+      <p><code>/tasks</code>が、このセッションに紐づくスケジュールタスク、<code>/loop</code>の次回wakeup、<code>/goal</code>で設定した完了条件、動いているforkをまとめて一覧表示するようになった。一覧から<code>x</code>を押すと、その項目を停止できる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>複数の<code>/loop</code>やスケジュールタスク、forkを並行して動かしていて把握しづらくなったら、<code>/tasks</code>で現状を一覧する</li><li>不要になったタスクやloopは、一覧から<code>x</code>で個別に停止する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">エコシステム</span>
+      <h2>VS Code拡張に`/fork`・`/workflows`コマンドと新しい設定項目が追加</h2>
+      <p>VS Code拡張がv2.1.330で<code>/fork</code>・<code>/workflows</code>コマンドに対応した。設定にも<code>claudeCode.escapeStopsClaude</code>（Escapeキーで処理を止めるか）、<code>claudeCode.pinPrompt</code>（プロンプト入力欄を固定するか）、<code>claudeCode.contextUsageThreshold</code>（コンテキスト使用量の警告しきい値）が追加されている。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>VS Code拡張で<code>/fork</code>・<code>/workflows</code>が使えるようになったので、ターミナルと同じようにバックグラウンドのフォークやワークフローをサイドバーから呼び出せる</li><li>Escapeキーでの停止やプロンプト入力欄の固定、コンテキスト使用量の警告しきい値を自分の好みに調整したい場合は、<code>claudeCode.escapeStopsClaude</code>・<code>claudeCode.pinPrompt</code>・<code>claudeCode.contextUsageThreshold</code>をVS Codeのsettings.jsonで設定する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-28.html">v2.1.328〜332のさらに見落とし分。`/bug`はYes/No確認を挟んでから送信するよう変更され、連打での誤送信を防止。確認ダイアログではPgUp/HomeがNo側に移動し、computer use(macOS)の安全ルール更新で一部操作が拒否されたり入力が遅くなることがある。Desktop・VS Codeのplan modeでは判断できないコマンドが拒否でなく承認待ちに変わり、VS CodeとDesktopのCode tabには会話の一部が保存できなかった場合に`/compact`で保存する方法を示す警告が追加。`/feedback`のドラフトは「Not now」で開くようになり、レポート単体か文字起こし付きかを選べるように</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
