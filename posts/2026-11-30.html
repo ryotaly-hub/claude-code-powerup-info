@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>実験的な「Code Mode」は`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`で有効化でき、ツール呼び出しの背後のJavaScriptは`Ctrl+O`で確認できる。VS Code拡張の「Manage plugins」にはインストール済みプラグインのバージョンが表示されるようになり、Bedrock Mantle・Agent Platform・FoundryでのSonnet 5/5.5セッションは既定でauto modeに。Microsoft Foundryの既定モデルはSonnet 5.5へ、`claude self-hosted-runner setup`は環境キー入力時に内容を隠すように｜Claude code の PowerUP info</title>
+<meta name="description" content="今号は、これまでの号で詳しく触れていなかった実験的機能Code Modeの具体的な使い方と、v2.1.332でのサードパーティ基盤・VS Code拡張周りの変更をまとめた5本。">
+<meta property="og:title" content="実験的な「Code Mode」は`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`で有効化でき、ツール呼び出しの背後のJavaScriptは`Ctrl+O`で確認できる。VS Code拡張の「Manage plugins」にはインストール済みプラグインのバージョンが表示されるようになり、Bedrock Mantle・Agent Platform・FoundryでのSonnet 5/5.5セッションは既定でauto modeに。Microsoft Foundryの既定モデルはSonnet 5.5へ、`claude self-hosted-runner setup`は環境キー入力時に内容を隠すように｜Claude code の PowerUP info">
+<meta property="og:description" content="今号は、これまでの号で詳しく触れていなかった実験的機能Code Modeの具体的な使い方と、v2.1.332でのサードパーティ基盤・VS Code拡張周りの変更をまとめた5本。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.72</p>
+      <div class="article__head">
+        <span class="chip">2026.11.30</span>
+        <h1>実験的な「Code Mode」は`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`で有効化でき、ツール呼び出しの背後のJavaScriptは`Ctrl+O`で確認できる。VS Code拡張の「Manage plugins」にはインストール済みプラグインのバージョンが表示されるようになり、Bedrock Mantle・Agent Platform・FoundryでのSonnet 5/5.5セッションは既定でauto modeに。Microsoft Foundryの既定モデルはSonnet 5.5へ、`claude self-hosted-runner setup`は環境キー入力時に内容を隠すように</h1>
+        <div class="article__date">2026年11月30日(月)公開 ／ VOL.72</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#e6002d 0%,#7a0038 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.72</div>
+        <div class="thumb__date" style="font-size:38px">2026.11.30</div>
+      </div></div>
+      <p class="lead">今号は、これまでの号で詳しく触れていなかった実験的機能Code Modeの具体的な使い方と、v2.1.332でのサードパーティ基盤・VS Code拡張周りの変更をまとめた5本。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`で実験的な「Code Mode」を試せる。ツール呼び出しの背後のコードは`Ctrl+O`で確認できる</a></li><li><a href="#item-2">VS Code拡張の「Manage plugins」に、インストール済みプラグインのバージョンが表示されるように</a></li><li><a href="#item-3">Bedrock Mantle・Agent Platform・FoundryでのSonnet 5/5.5のターミナル・VS Codeセッションが、既定でauto modeで起動するように</a></li><li><a href="#item-4">Microsoft Foundryの既定モデルがSonnet 5.5に変更。Agent PlatformとFoundryの`sonnet`エイリアスもSonnet 5.5を指すように</a></li><li><a href="#item-5">`claude self-hosted-runner setup`が、環境キーの入力中は内容を隠して表示するように</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">Tips</span>
+      <h2>`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`で実験的な「Code Mode」を試せる。ツール呼び出しの背後のコードは`Ctrl+O`で確認できる</h2>
+      <p>Code Modeは、ClaudeがBash・Read・Editなどのツールを1つずつ呼ぶ代わりに、複数のツール呼び出しをまとめて行うJavaScriptを書いて実行する実験的な機能。デフォルトではオフで、環境変数<code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE</code>を<code>1</code>に設定して起動すると、最初のセッションで「Yes, turn on Code Mode」の確認が出る。会話にはコードそのものは表示されず、ツール呼び出しの差分だけが並ぶが、<code>Ctrl+O</code>を押すとトランスクリプトビューアが開き、折りたたまれた「Code」行から背後のJavaScriptを確認できる。多くのファイルに同じ変更を繰り返すタスクや、結果を絞り込んでから読む必要がある検索など、ツール呼び出しが多いタスクで効果が出やすい。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>試すには<code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude</code>で起動し、確認ダイアログで「Yes, turn on Code Mode」を選ぶ。常にオンにしたい場合は<code>~/.claude/settings.json</code>の<code>env</code>ブロックに同じ変数を書く</li><li>Claudeが書いたコードを見るには<code>Ctrl+O</code>でトランスクリプトビューアを開き、「Code」行を展開する。戻るにはもう一度<code>Ctrl+O</code>を押す</li><li>Code Modeで始めたセッションを<code>--continue</code>・<code>--resume</code>で再開するときは、環境変数を<code>1</code>にしたままにしておく。外すとセッションの再開自体が拒否される</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/ja/code-mode" target="_blank" rel="noopener">Code Mode でコードからツール呼び出しを実行する</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">Tips</span>
+      <h2>VS Code拡張の「Manage plugins」に、インストール済みプラグインのバージョンが表示されるように</h2>
+      <p>v2.1.332で、VS Code拡張の「Manage plugins」画面に、インストールされている各プラグインの現在のバージョンが表示されるようになった。これまではバージョンを確認する手段が分かりにくかった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>VS Code拡張でインストール済みプラグインのバージョンを確認したいときは、「Manage plugins」を開けば一覧からそのまま見える</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">注意点</span>
+      <h2>Bedrock Mantle・Agent Platform・FoundryでのSonnet 5/5.5のターミナル・VS Codeセッションが、既定でauto modeで起動するように</h2>
+      <p>v2.1.332で、Amazon Bedrock（Mantleエンドポイント）・Google CloudのAgent Platform・Microsoft Foundry上でSonnet 5またはSonnet 5.5を使うターミナル・VS Code拡張のセッションは、既定でauto modeで起動するようになった。これまで確認プロンプトが都度出る前提で運用していた場合、挙動が変わる。無効にしたい場合は設定で<code>disableAutoMode</code>を<code>&quot;disable&quot;</code>にする。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>Bedrock・Agent Platform・FoundryでSonnet 5/5.5を使っている場合、起動時の権限モードが変わったことを<code>/status</code>で確認する</li><li>従来通り確認プロンプトを都度出したい場合は、設定に<code>&quot;disableAutoMode&quot;: &quot;disable&quot;</code>を追加する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">エコシステム</span>
+      <h2>Microsoft Foundryの既定モデルがSonnet 5.5に変更。Agent PlatformとFoundryの`sonnet`エイリアスもSonnet 5.5を指すように</h2>
+      <p>v2.1.332で、Microsoft FoundryでClaude Codeを使うときの既定モデルがSonnet 5.5になった。Sonnet 5.5をデプロイ済みでない場合は<code>claude-sonnet-5-5</code>をデプロイするか、<code>ANTHROPIC_DEFAULT_SONNET_MODEL</code>でデプロイ済みのモデルを指定する必要がある。合わせて、Google CloudのAgent PlatformとFoundryの<code>sonnet</code>エイリアスはSonnet 5.5を指すようになった（Foundryの<code>opus</code>エイリアスはOpus 5.5）。なお、Bedrockの<code>sonnet</code>エイリアスはSonnet 4.5のまま変わっていない。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>Microsoft FoundryでClaude Codeを使っている場合、Sonnet 5.5をデプロイしていなければ起動に失敗する可能性があるので、<code>claude-sonnet-5-5</code>のデプロイか<code>ANTHROPIC_DEFAULT_SONNET_MODEL</code>での指定を済ませておく</li><li>Agent Platform・Foundryで<code>sonnet</code>・<code>opus</code>エイリアスを使っている場合、実際に起動するモデルが変わった点を<code>/status</code>や起動時の表示で確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">注意点</span>
+      <h2>`claude self-hosted-runner setup`が、環境キーの入力中は内容を隠して表示するように</h2>
+      <p>v2.1.332で、macOS・Linuxの<code>claude self-hosted-runner setup</code>コマンドが、ターミナルで環境キーの入力を求める際、貼り付けている内容を画面に表示しないようになった。これまでは入力中の値がそのまま見えてしまっていた。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>self-hosted環境のセットアップで<code>claude self-hosted-runner setup</code>を実行し、環境キーを貼り付けるときは、画面に表示されないのが正常な動作だと理解しておく</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-29.html">v2.1.327〜330のさらに見落とし分。チャートを描くビルトインmod「easel」が登場し、`/code-review`は対象なし実行時にブランチ全体をレビューしてバグとCLAUDE.md違反のみ報告するように変更（簡素化の指摘は`/simplify`へ分離）。`/status`に壊れたSkill・Agent・Commandファイルの一覧が追加され、`ExitWorktree`は未保存の変更が残るworktree削除前に確認するように。`/tasks`でスケジュールタスクや`/loop`のwakeupを一覧でき、VS Code拡張には`/fork`・`/workflows`コマンドと新設定が追加</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

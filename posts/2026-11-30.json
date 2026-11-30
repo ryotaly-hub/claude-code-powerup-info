@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-30",
+  "headline": "実験的な「Code Mode」は`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`で有効化でき、ツール呼び出しの背後のJavaScriptは`Ctrl+O`で確認できる。VS Code拡張の「Manage plugins」にはインストール済みプラグインのバージョンが表示されるようになり、Bedrock Mantle・Agent Platform・FoundryでのSonnet 5/5.5セッションは既定でauto modeに。Microsoft Foundryの既定モデルはSonnet 5.5へ、`claude self-hosted-runner setup`は環境キー入力時に内容を隠すように",
+  "lead": "今号は、これまでの号で詳しく触れていなかった実験的機能Code Modeの具体的な使い方と、v2.1.332でのサードパーティ基盤・VS Code拡張周りの変更をまとめた5本。",
+  "items": [
+    {
+      "category": "Tips",
+      "title": "`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`で実験的な「Code Mode」を試せる。ツール呼び出しの背後のコードは`Ctrl+O`で確認できる",
+      "body": "Code Modeは、ClaudeがBash・Read・Editなどのツールを1つずつ呼ぶ代わりに、複数のツール呼び出しをまとめて行うJavaScriptを書いて実行する実験的な機能。デフォルトではオフで、環境変数`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE`を`1`に設定して起動すると、最初のセッションで「Yes, turn on Code Mode」の確認が出る。会話にはコードそのものは表示されず、ツール呼び出しの差分だけが並ぶが、`Ctrl+O`を押すとトランスクリプトビューアが開き、折りたたまれた「Code」行から背後のJavaScriptを確認できる。多くのファイルに同じ変更を繰り返すタスクや、結果を絞り込んでから読む必要がある検索など、ツール呼び出しが多いタスクで効果が出やすい。",
+      "howto": [
+        "試すには`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude`で起動し、確認ダイアログで「Yes, turn on Code Mode」を選ぶ。常にオンにしたい場合は`~/.claude/settings.json`の`env`ブロックに同じ変数を書く",
+        "Claudeが書いたコードを見るには`Ctrl+O`でトランスクリプトビューアを開き、「Code」行を展開する。戻るにはもう一度`Ctrl+O`を押す",
+        "Code Modeで始めたセッションを`--continue`・`--resume`で再開するときは、環境変数を`1`にしたままにしておく。外すとセッションの再開自体が拒否される"
+      ],
+      "links": [
+        { "label": "Code Mode でコードからツール呼び出しを実行する", "url": "https://code.claude.com/docs/ja/code-mode" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "VS Code拡張の「Manage plugins」に、インストール済みプラグインのバージョンが表示されるように",
+      "body": "v2.1.332で、VS Code拡張の「Manage plugins」画面に、インストールされている各プラグインの現在のバージョンが表示されるようになった。これまではバージョンを確認する手段が分かりにくかった。",
+      "howto": [
+        "VS Code拡張でインストール済みプラグインのバージョンを確認したいときは、「Manage plugins」を開けば一覧からそのまま見える"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "Bedrock Mantle・Agent Platform・FoundryでのSonnet 5/5.5のターミナル・VS Codeセッションが、既定でauto modeで起動するように",
+      "body": "v2.1.332で、Amazon Bedrock（Mantleエンドポイント）・Google CloudのAgent Platform・Microsoft Foundry上でSonnet 5またはSonnet 5.5を使うターミナル・VS Code拡張のセッションは、既定でauto modeで起動するようになった。これまで確認プロンプトが都度出る前提で運用していた場合、挙動が変わる。無効にしたい場合は設定で`disableAutoMode`を`\"disable\"`にする。",
+      "howto": [
+        "Bedrock・Agent Platform・FoundryでSonnet 5/5.5を使っている場合、起動時の権限モードが変わったことを`/status`で確認する",
+        "従来通り確認プロンプトを都度出したい場合は、設定に`\"disableAutoMode\": \"disable\"`を追加する"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "Microsoft Foundryの既定モデルがSonnet 5.5に変更。Agent PlatformとFoundryの`sonnet`エイリアスもSonnet 5.5を指すように",
+      "body": "v2.1.332で、Microsoft FoundryでClaude Codeを使うときの既定モデルがSonnet 5.5になった。Sonnet 5.5をデプロイ済みでない場合は`claude-sonnet-5-5`をデプロイするか、`ANTHROPIC_DEFAULT_SONNET_MODEL`でデプロイ済みのモデルを指定する必要がある。合わせて、Google CloudのAgent PlatformとFoundryの`sonnet`エイリアスはSonnet 5.5を指すようになった（Foundryの`opus`エイリアスはOpus 5.5）。なお、Bedrockの`sonnet`エイリアスはSonnet 4.5のまま変わっていない。",
+      "howto": [
+        "Microsoft FoundryでClaude Codeを使っている場合、Sonnet 5.5をデプロイしていなければ起動に失敗する可能性があるので、`claude-sonnet-5-5`のデプロイか`ANTHROPIC_DEFAULT_SONNET_MODEL`での指定を済ませておく",
+        "Agent Platform・Foundryで`sonnet`・`opus`エイリアスを使っている場合、実際に起動するモデルが変わった点を`/status`や起動時の表示で確認する"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "`claude self-hosted-runner setup`が、環境キーの入力中は内容を隠して表示するように",
+      "body": "v2.1.332で、macOS・Linuxの`claude self-hosted-runner setup`コマンドが、ターミナルで環境キーの入力を求める際、貼り付けている内容を画面に表示しないようになった。これまでは入力中の値がそのまま見えてしまっていた。",
+      "howto": [
+        "self-hosted環境のセットアップで`claude self-hosted-runner setup`を実行し、環境キーを貼り付けるときは、画面に表示されないのが正常な動作だと理解しておく"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
