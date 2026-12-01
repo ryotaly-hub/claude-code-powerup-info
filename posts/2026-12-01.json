@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-01",
+  "headline": "v2.1.333で`/code-review`がリポジトリ直下のREVIEW.mdを読むようになり、レビュー基準をチームで共有できるようになった。`--allowedTools`/`--tools`はカンマ区切りの複数値指定で起動が止まる不具合が修正され、compactionでアップロード済みファイルやツール結果が自動で再添付されなくなった。スケジュールタスクと`/loop`は最大30日まで動作を継続できるようになり、管理対象の`extraKnownMarketplaces`は11/30以降デフォルトで自動更新に切り替わる",
+  "lead": "v2.1.330〜333の変更から、レビュー運用・CLI起動・長時間セッション・プラグイン管理に関わる5本を選んだ。中でも`/code-review`のREVIEW.md対応はチーム導入の価値が大きい。",
+  "items": [
+    {
+      "category": "ワークフロー",
+      "title": "`/code-review`がリポジトリ直下の`REVIEW.md`を読むようになった",
+      "body": "v2.1.333で、ローカルの`/code-review`実行時にリポジトリのデフォルトブランチにある`REVIEW.md`の内容をレビュー基準として読み込むようになった。チーム独自のレビュー観点（禁止パターン、優先度の付け方など）をファイルとして共有できる。",
+      "howto": [
+        "リポジトリ直下に`REVIEW.md`を作り、レビューで重視したい観点やチーム固有のルールを書く",
+        "`main`（デフォルトブランチ）にpushしておけば、以後`/code-review`がその内容を自動的に踏まえてレビューする"
+      ],
+      "links": [{ "label": "Claude Code changelog — 2.1.333", "url": "https://code.claude.com/docs/en/changelog#2-1-333" }]
+    },
+    {
+      "category": "注意点",
+      "title": "`--allowedTools`/`--tools`をカンマ区切りで複数指定すると起動が止まる不具合を修正",
+      "body": "v2.1.333以前では、`--allowedTools`や`--tools`にツール名をカンマ区切りの1つの値として渡すと、一部の組み合わせで起動が止まってしまう不具合があった。修正後は、リストは1つの値としてまとめて渡す形が正しい指定方法として確定した。",
+      "howto": [
+        "`claude --allowedTools \"Read,Edit,Write\"`のように、複数のツール名は1つの引用符内にカンマ区切りでまとめて渡す",
+        "`--allowedTools Read --allowedTools Edit`のように複数の`--allowedTools`に分けて渡す書き方は避ける"
+      ],
+      "links": [{ "label": "Claude Code changelog — 2.1.333", "url": "https://code.claude.com/docs/en/changelog#2-1-333" }]
+    },
+    {
+      "category": "新機能",
+      "title": "compaction後にアップロード済みファイルやツール結果が自動で再添付されなくなった",
+      "body": "v2.1.333で、会話がcompaction（要約による圧縮）されたとき、アップロードしたファイル・ダウンロード・保存済みのツール実行結果が、それまでのように自動で会話に再添付されなくなった。Claudeは必要になった時点で改めて読みに行く。長いセッションでcompactionのたびにコンテキストが肥大化する問題が緩和される。",
+      "howto": [
+        "長時間セッションでcompactionが発生しても、以前添付したファイルの内容が急にコンテキストから消えたように見えることがある。その場合はClaudeに該当ファイルを指定して読み直してもらえばよい"
+      ],
+      "links": [{ "label": "Claude Code changelog — 2.1.333", "url": "https://code.claude.com/docs/en/changelog#2-1-333" }]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "スケジュールタスクと`/loop`が最大30日間動作し続けられるようになった",
+      "body": "v2.1.330で、繰り返しのスケジュールタスクや間隔指定なしの`/loop`（self-paced）は、セッションが生き続けている限り、従来の7日間ではなく最大30日間動作を継続できるようになった。この改修より前に作成したタスクは、これまでどおり7日で終了する。",
+      "howto": [
+        "数週間単位で動かし続けたい監視タスクやルーティンは、このリリース以降に新規作成すれば7日ではなく30日まで動く",
+        "既存の長期タスクを30日運用に乗せたい場合は、一度削除して同じ内容で再作成する"
+      ],
+      "links": [{ "label": "Claude Code changelog — 2.1.330", "url": "https://code.claude.com/docs/en/changelog#2-1-330" }]
+    },
+    {
+      "category": "エコシステム",
+      "title": "管理対象`extraKnownMarketplaces`のプラグインマーケットプレイスが11/30以降デフォルトで自動更新に",
+      "body": "v2.1.331で、組織管理の設定で`extraKnownMarketplaces`に登録されたプラグインマーケットプレイスは、2026年11月30日以降のリリースからデフォルトで自動更新されるようになる。意図せず新バージョンが入るのを避けたい場合は、個別のマーケットプレイスエントリで明示的にオプトアウトする必要がある。",
+      "howto": [
+        "自動更新させたくないマーケットプレイスには、その設定エントリに`\"autoUpdate\": false`を追加してオプトアウトする",
+        "管理者はチームの`extraKnownMarketplaces`設定を確認し、意図しない自動更新が走らないか事前にチェックする"
+      ],
+      "links": [{ "label": "Claude Code changelog — 2.1.331", "url": "https://code.claude.com/docs/en/changelog#2-1-331" }]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2.1.333で`/code-review`がリポジトリ直下のREVIEW.mdを読むようになり、レビュー基準をチームで共有できるようになった。`--allowedTools`/`--tools`はカンマ区切りの複数値指定で起動が止まる不具合が修正され、compactionでアップロード済みファイルやツール結果が自動で再添付されなくなった。スケジュールタスクと`/loop`は最大30日まで動作を継続できるようになり、管理対象の`extraKnownMarketplaces`は11/30以降デフォルトで自動更新に切り替わる｜Claude code の PowerUP info</title>
+<meta name="description" content="v2.1.330〜333の変更から、レビュー運用・CLI起動・長時間セッション・プラグイン管理に関わる5本を選んだ。中でも`/code-review`のREVIEW.md対応はチーム導入の価値が大きい。">
+<meta property="og:title" content="v2.1.333で`/code-review`がリポジトリ直下のREVIEW.mdを読むようになり、レビュー基準をチームで共有できるようになった。`--allowedTools`/`--tools`はカンマ区切りの複数値指定で起動が止まる不具合が修正され、compactionでアップロード済みファイルやツール結果が自動で再添付されなくなった。スケジュールタスクと`/loop`は最大30日まで動作を継続できるようになり、管理対象の`extraKnownMarketplaces`は11/30以降デフォルトで自動更新に切り替わる｜Claude code の PowerUP info">
+<meta property="og:description" content="v2.1.330〜333の変更から、レビュー運用・CLI起動・長時間セッション・プラグイン管理に関わる5本を選んだ。中でも`/code-review`のREVIEW.md対応はチーム導入の価値が大きい。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.73</p>
+      <div class="article__head">
+        <span class="chip">2026.12.01</span>
+        <h1>v2.1.333で`/code-review`がリポジトリ直下のREVIEW.mdを読むようになり、レビュー基準をチームで共有できるようになった。`--allowedTools`/`--tools`はカンマ区切りの複数値指定で起動が止まる不具合が修正され、compactionでアップロード済みファイルやツール結果が自動で再添付されなくなった。スケジュールタスクと`/loop`は最大30日まで動作を継続できるようになり、管理対象の`extraKnownMarketplaces`は11/30以降デフォルトで自動更新に切り替わる</h1>
+        <div class="article__date">2026年12月1日(火)公開 ／ VOL.73</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f172a 0%,#475569 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.73</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.01</div>
+      </div></div>
+      <p class="lead">v2.1.330〜333の変更から、レビュー運用・CLI起動・長時間セッション・プラグイン管理に関わる5本を選んだ。中でも`/code-review`のREVIEW.md対応はチーム導入の価値が大きい。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">`/code-review`がリポジトリ直下の`REVIEW.md`を読むようになった</a></li><li><a href="#item-2">`--allowedTools`/`--tools`をカンマ区切りで複数指定すると起動が止まる不具合を修正</a></li><li><a href="#item-3">compaction後にアップロード済みファイルやツール結果が自動で再添付されなくなった</a></li><li><a href="#item-4">スケジュールタスクと`/loop`が最大30日間動作し続けられるようになった</a></li><li><a href="#item-5">管理対象`extraKnownMarketplaces`のプラグインマーケットプレイスが11/30以降デフォルトで自動更新に</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">ワークフロー</span>
+      <h2>`/code-review`がリポジトリ直下の`REVIEW.md`を読むようになった</h2>
+      <p>v2.1.333で、ローカルの<code>/code-review</code>実行時にリポジトリのデフォルトブランチにある<code>REVIEW.md</code>の内容をレビュー基準として読み込むようになった。チーム独自のレビュー観点（禁止パターン、優先度の付け方など）をファイルとして共有できる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>リポジトリ直下に<code>REVIEW.md</code>を作り、レビューで重視したい観点やチーム固有のルールを書く</li><li><code>main</code>（デフォルトブランチ）にpushしておけば、以後<code>/code-review</code>がその内容を自動的に踏まえてレビューする</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog#2-1-333" target="_blank" rel="noopener">Claude Code changelog — 2.1.333</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">注意点</span>
+      <h2>`--allowedTools`/`--tools`をカンマ区切りで複数指定すると起動が止まる不具合を修正</h2>
+      <p>v2.1.333以前では、<code>--allowedTools</code>や<code>--tools</code>にツール名をカンマ区切りの1つの値として渡すと、一部の組み合わせで起動が止まってしまう不具合があった。修正後は、リストは1つの値としてまとめて渡す形が正しい指定方法として確定した。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>claude --allowedTools &quot;Read,Edit,Write&quot;</code>のように、複数のツール名は1つの引用符内にカンマ区切りでまとめて渡す</li><li><code>--allowedTools Read --allowedTools Edit</code>のように複数の<code>--allowedTools</code>に分けて渡す書き方は避ける</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog#2-1-333" target="_blank" rel="noopener">Claude Code changelog — 2.1.333</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">新機能</span>
+      <h2>compaction後にアップロード済みファイルやツール結果が自動で再添付されなくなった</h2>
+      <p>v2.1.333で、会話がcompaction（要約による圧縮）されたとき、アップロードしたファイル・ダウンロード・保存済みのツール実行結果が、それまでのように自動で会話に再添付されなくなった。Claudeは必要になった時点で改めて読みに行く。長いセッションでcompactionのたびにコンテキストが肥大化する問題が緩和される。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>長時間セッションでcompactionが発生しても、以前添付したファイルの内容が急にコンテキストから消えたように見えることがある。その場合はClaudeに該当ファイルを指定して読み直してもらえばよい</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog#2-1-333" target="_blank" rel="noopener">Claude Code changelog — 2.1.333</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">ワークフロー</span>
+      <h2>スケジュールタスクと`/loop`が最大30日間動作し続けられるようになった</h2>
+      <p>v2.1.330で、繰り返しのスケジュールタスクや間隔指定なしの<code>/loop</code>（self-paced）は、セッションが生き続けている限り、従来の7日間ではなく最大30日間動作を継続できるようになった。この改修より前に作成したタスクは、これまでどおり7日で終了する。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>数週間単位で動かし続けたい監視タスクやルーティンは、このリリース以降に新規作成すれば7日ではなく30日まで動く</li><li>既存の長期タスクを30日運用に乗せたい場合は、一度削除して同じ内容で再作成する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog#2-1-330" target="_blank" rel="noopener">Claude Code changelog — 2.1.330</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">エコシステム</span>
+      <h2>管理対象`extraKnownMarketplaces`のプラグインマーケットプレイスが11/30以降デフォルトで自動更新に</h2>
+      <p>v2.1.331で、組織管理の設定で<code>extraKnownMarketplaces</code>に登録されたプラグインマーケットプレイスは、2026年11月30日以降のリリースからデフォルトで自動更新されるようになる。意図せず新バージョンが入るのを避けたい場合は、個別のマーケットプレイスエントリで明示的にオプトアウトする必要がある。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>自動更新させたくないマーケットプレイスには、その設定エントリに<code>&quot;autoUpdate&quot;: false</code>を追加してオプトアウトする</li><li>管理者はチームの<code>extraKnownMarketplaces</code>設定を確認し、意図しない自動更新が走らないか事前にチェックする</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog#2-1-331" target="_blank" rel="noopener">Claude Code changelog — 2.1.331</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-30.html">実験的な「Code Mode」は`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`で有効化でき、ツール呼び出しの背後のJavaScriptは`Ctrl+O`で確認できる。VS Code拡張の「Manage plugins」にはインストール済みプラグインのバージョンが表示されるようになり、Bedrock Mantle・Agent Platform・FoundryでのSonnet 5/5.5セッションは既定でauto modeに。Microsoft Foundryの既定モデルはSonnet 5.5へ、`claude self-hosted-runner setup`は環境キー入力時に内容を隠すように</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
