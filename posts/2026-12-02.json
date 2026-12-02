@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-02",
+  "headline": "v2.1.334でオートコンパクトの目標サイズが約400Kに変更され`/config`から確認・調整できるように。Grepは一部セッションでignoreファイルの適用が減り、`/model`には25件超で検索ボックスが追加。Claude Code on the webのスケジュールタスクに「One-time」「Custom」頻度が、VS Code拡張のnew lookにはMermaid図のレンダリングが加わった",
+  "lead": "v2.1.334の変更から、コンテキスト管理・検索・スケジュールタスク・エディタ表示に関わる5本を選んだ。中でもオートコンパクトのしきい値変更は長時間セッションの挙動に直結するため、`/config`での確認方法も含めて把握しておきたい。",
+  "items": [
+    {
+      "category": "注意点",
+      "title": "オートコンパクトの目標サイズが約400Kに変更、`/config`の新しい行で確認・調整できるように",
+      "body": "v2.1.334で、1Mトークンコンテキストに対応した主要モデルでは、オートコンパクトが自動的に発動する目安のサイズが約400Kトークンに変更された。この変更は`-p`実行やSDK経由の実行にも及ぶ（段階的に展開中で、サードパーティプロバイダ利用時やtelemetry無効時は既に有効になっている）。\n\n合わせて`/config`に「Auto-compact window」という行が追加され、`/autocompact`が設定しているサイズをその場で確認・変更できるようになった。",
+      "howto": [
+        "長いセッションでコンパクションが起きるタイミングが変わったように感じたら、`/config`の「Auto-compact window」行で現在の設定値を確認する",
+        "自分のワークフローに合わせてオートコンパクトが発動するトークン数を変えたい場合は、同じ行から直接値を変更する"
+      ],
+      "links": [{ "label": "Claude Code changelog — 2.1.334", "url": "https://code.claude.com/docs/en/changelog#2-1-334" }]
+    },
+    {
+      "category": "注意点",
+      "title": "Grepが一部セッションでignoreファイルの適用を減らし、以前隠れていたファイルが表示されることがある",
+      "body": "v2.1.334で、Grepツールが一部のセッションで`.gitignore`などのignoreファイルを適用する範囲を減らすよう変更された。結果として、これまで検索結果から除外されていたファイルが、Grepの結果に新たに出てくるようになることがある。",
+      "howto": [
+        "Grepの検索結果に心当たりのないファイル（生成物・ログなど）が混ざるようになったら、この変更が原因である可能性を念頭に置く",
+        "特定のパスを確実に除外したい場合は、Grep呼び出し時の`glob`や`path`指定で検索対象を明示的に絞り込む"
+      ],
+      "links": [{ "label": "Claude Code changelog — 2.1.334", "url": "https://code.claude.com/docs/en/changelog#2-1-334" }]
+    },
+    {
+      "category": "Tips",
+      "title": "`/model`に検索ボックスが追加（モデルが25件を超えるとき）",
+      "body": "v2.1.334で、`/model`のモデル一覧が25件を超える場合に検索ボックスが表示されるようになった。モデル名・モデルIDのどちらでも絞り込める。",
+      "howto": [
+        "利用可能なモデルが増えて`/model`の一覧から探しにくくなったら、検索ボックスに名前やIDの一部を入力して候補を絞り込む"
+      ],
+      "links": [{ "label": "Claude Code changelog — 2.1.334", "url": "https://code.claude.com/docs/en/changelog#2-1-334" }]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "Claude Code on the webのスケジュールタスクに「One-time」「Custom」の頻度が追加",
+      "body": "v2.1.334で、Claude Code on the webの「New scheduled task」ダイアログの頻度メニューに「One-time」と「Custom」が追加された。これまで用意されていた定期パターンに加えて、一度だけ実行するタスクや、cronスケジュールを直接指定するタスクをクラウド上で作れるようになった。",
+      "howto": [
+        "一度だけ未来の時刻に実行したいクラウドタスクは、頻度を「One-time」にして日時を指定する",
+        "既存の定期パターンに当てはまらない独自のスケジュールで動かしたい場合は、「Custom」でcron式を直接指定する"
+      ],
+      "links": [{ "label": "Claude Code changelog — 2.1.334", "url": "https://code.claude.com/docs/en/changelog#2-1-334" }]
+    },
+    {
+      "category": "新機能",
+      "title": "VS Code拡張の新しい見た目（new look）で、ClaudeのMermaid図がレンダリングされるように",
+      "body": "v2.1.334で、VS Code拡張のnew lookでは、Claudeの返答に含まれるMermaid記法の図がその場で描画されるようになった。「Show source」でMermaidのテキストを確認でき、専用ボタンからエディタタブに開くこともできる。",
+      "howto": [
+        "VS Code拡張でnew lookを使っている場合、Claudeにアーキテクチャ図やフローチャートをMermaidで書いてもらうと、チャット内にそのまま図が表示される",
+        "図のMermaidソースを直接編集したい場合は「Show source」で確認するか、ボタンでエディタタブに開いて編集する"
+      ],
+      "links": [{ "label": "Claude Code changelog — 2.1.334", "url": "https://code.claude.com/docs/en/changelog#2-1-334" }]
+    }
+  ]
+}
