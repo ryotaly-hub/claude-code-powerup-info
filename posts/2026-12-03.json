@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-03",
+  "headline": "v2.1.334で`/code-review`が変更箇所の上位フォルダのREVIEW.mdも辿るようになった。VS Code新しい見た目には編集ファイルを1つのdiffタブで見る「Review Session Changes」が追加され、Glob/Grepの`./`始まりパターン・権限ルールやスキルの`paths`でのネスト中括弧展開・`LC_ALL=C grep`等でのBash誤判定という3つの地味な不具合も修正された",
+  "lead": "12/1・12/2号に続き、v2.1.334のリリースノートから見落としていた5本。ローカルレビューの対象フォルダ拡大とVS Codeでの差分確認に加え、日常的に使うGlob/Grep・Bashコマンドの地味だが実害のある不具合修正に絞った。",
+  "items": [
+    {
+      "category": "ワークフロー",
+      "title": "`/code-review`がサブディレクトリのREVIEW.mdも辿って読むようになった",
+      "body": "v2.1.334で、ローカルの`/code-review`実行時に、変更されたファイルから見て上位にあるフォルダのREVIEW.mdも合わせて読み込むようになった。これまではリポジトリ直下（デフォルトブランチ）のREVIEW.mdだけが対象だったが、モノレポなどでサブプロジェクトごとに異なるレビュー基準を置けるようになった。",
+      "howto": [
+        "モノレポの各サブプロジェクト配下（例: `services/billing/REVIEW.md`）にそのディレクトリ固有のレビュー観点を書いておくと、配下のファイルを変更したときの`/code-review`がそれも踏まえてレビューする",
+        "全体共通のルールはリポジトリ直下のREVIEW.mdに、サブプロジェクト固有のルールは各フォルダのREVIEW.mdに分けて置く"
+      ],
+      "links": [{ "label": "Claude Code changelog — 2.1.334", "url": "https://code.claude.com/docs/en/changelog#2-1-334" }]
+    },
+    {
+      "category": "Tips",
+      "title": "VS Code新しい見た目に、セッション内の編集ファイルを1つのdiffタブでまとめて見る「Review Session Changes」",
+      "body": "v2.1.334で、VS Code拡張の新しい見た目（new look）のチャットヘッダーに変更行数の表示が加わり、「Review Session Changes」コマンドが追加された。このコマンドを実行すると、そのセッションでClaudeが編集したファイルをまとめて1つのdiffタブで開ける。",
+      "howto": [
+        "VS Code拡張の新しい見た目を使っている場合、セッションの最後にコマンドパレットから「Review Session Changes」を実行すると、ファイルを1つずつ開き直さずに変更点をまとめて確認できる",
+        "チャットヘッダーの変更行数表示を見て、レビューにどれくらい時間がかかりそうか先に把握しておく"
+      ],
+      "links": [{ "label": "Claude Code changelog — 2.1.334", "url": "https://code.claude.com/docs/en/changelog#2-1-334" }]
+    },
+    {
+      "category": "注意点",
+      "title": "GlobとGrepで`./`始まりのパターンが何も見つけられない不具合が修正",
+      "body": "v2.1.334より前は、GlobツールやGrepツールに`./src/*.ts`のように`./`で始まるパターンを渡すと、該当するファイルがあっても何も見つからないことがあった。合わせて、Grepで`*.{ts,tsx},*.js`のようにブレースパターンを含むリストを指定したときの不具合も修正されている。",
+      "howto": [
+        "`./`始まりのパスパターンを使っていて結果が空になっていた場合、最新版に更新すれば解消する可能性がある",
+        "複数拡張子をブレースパターンとリストで同時に指定する書き方（`*.{ts,tsx},*.js`など）も、最新版なら正しく動く"
+      ],
+      "links": [{ "label": "Claude Code changelog — 2.1.334", "url": "https://code.claude.com/docs/en/changelog#2-1-334" }]
+    },
+    {
+      "category": "注意点",
+      "title": "deny/askルールやスキルの`paths`で、ネストした中括弧パターンの展開が修正",
+      "body": "v2.1.334より前は、`src/{a,b/{c,d}}/*.ts`のようにブレース展開が入れ子になったパスパターンを権限ルール（deny/ask）やスキルの`paths`に書いた場合、展開が正しく行われず、意図したファイルの一部にマッチしないことがあった。",
+      "howto": [
+        "権限設定やスキル定義で入れ子のブレース展開を使っているなら、最新版に上げたうえで対象ファイルが想定どおりマッチしているか確認し直す",
+        "複雑な入れ子を書くより、素直に複数のパターンを並べて書く方が今のところ安全"
+      ],
+      "links": [{ "label": "Claude Code changelog — 2.1.334", "url": "https://code.claude.com/docs/en/changelog#2-1-334" }]
+    },
+    {
+      "category": "注意点",
+      "title": "`LC_ALL=C grep`など変数を前置したBashコマンドが、マッチなしで誤って失敗扱いになる不具合が修正",
+      "body": "v2.1.334より前は、Bashツールで`LC_ALL=C grep ...`のように環境変数を前置した`grep`・`rg`・`diff`・`git diff`が、該当なしで終了コード1を返したとき（`&&`の後を除く）、Claude Codeが実行失敗として扱ってしまうことがあった。",
+      "howto": [
+        "環境変数を前置したgrep系コマンドを多用するフック・スクリプトを書いている場合、最新版に更新すればこの誤判定は解消する",
+        "更新できない環境では、`env LC_ALL=C grep ...`のように`env`経由で変数を渡すか、コマンド末尾に`; true`を付けて回避する"
+      ],
+      "links": [{ "label": "Claude Code changelog — 2.1.334", "url": "https://code.claude.com/docs/en/changelog#2-1-334" }]
+    }
+  ]
+}

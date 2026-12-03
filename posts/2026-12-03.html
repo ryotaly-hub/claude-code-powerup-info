@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2.1.334で`/code-review`が変更箇所の上位フォルダのREVIEW.mdも辿るようになった。VS Code新しい見た目には編集ファイルを1つのdiffタブで見る「Review Session Changes」が追加され、Glob/Grepの`./`始まりパターン・権限ルールやスキルの`paths`でのネスト中括弧展開・`LC_ALL=C grep`等でのBash誤判定という3つの地味な不具合も修正された｜Claude code の PowerUP info</title>
+<meta name="description" content="12/1・12/2号に続き、v2.1.334のリリースノートから見落としていた5本。ローカルレビューの対象フォルダ拡大とVS Codeでの差分確認に加え、日常的に使うGlob/Grep・Bashコマンドの地味だが実害のある不具合修正に絞った。">
+<meta property="og:title" content="v2.1.334で`/code-review`が変更箇所の上位フォルダのREVIEW.mdも辿るようになった。VS Code新しい見た目には編集ファイルを1つのdiffタブで見る「Review Session Changes」が追加され、Glob/Grepの`./`始まりパターン・権限ルールやスキルの`paths`でのネスト中括弧展開・`LC_ALL=C grep`等でのBash誤判定という3つの地味な不具合も修正された｜Claude code の PowerUP info">
+<meta property="og:description" content="12/1・12/2号に続き、v2.1.334のリリースノートから見落としていた5本。ローカルレビューの対象フォルダ拡大とVS Codeでの差分確認に加え、日常的に使うGlob/Grep・Bashコマンドの地味だが実害のある不具合修正に絞った。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.75</p>
+      <div class="article__head">
+        <span class="chip">2026.12.03</span>
+        <h1>v2.1.334で`/code-review`が変更箇所の上位フォルダのREVIEW.mdも辿るようになった。VS Code新しい見た目には編集ファイルを1つのdiffタブで見る「Review Session Changes」が追加され、Glob/Grepの`./`始まりパターン・権限ルールやスキルの`paths`でのネスト中括弧展開・`LC_ALL=C grep`等でのBash誤判定という3つの地味な不具合も修正された</h1>
+        <div class="article__date">2026年12月3日(木)公開 ／ VOL.75</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.75</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.03</div>
+      </div></div>
+      <p class="lead">12/1・12/2号に続き、v2.1.334のリリースノートから見落としていた5本。ローカルレビューの対象フォルダ拡大とVS Codeでの差分確認に加え、日常的に使うGlob/Grep・Bashコマンドの地味だが実害のある不具合修正に絞った。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">`/code-review`がサブディレクトリのREVIEW.mdも辿って読むようになった</a></li><li><a href="#item-2">VS Code新しい見た目に、セッション内の編集ファイルを1つのdiffタブでまとめて見る「Review Session Changes」</a></li><li><a href="#item-3">GlobとGrepで`./`始まりのパターンが何も見つけられない不具合が修正</a></li><li><a href="#item-4">deny/askルールやスキルの`paths`で、ネストした中括弧パターンの展開が修正</a></li><li><a href="#item-5">`LC_ALL=C grep`など変数を前置したBashコマンドが、マッチなしで誤って失敗扱いになる不具合が修正</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">ワークフロー</span>
+      <h2>`/code-review`がサブディレクトリのREVIEW.mdも辿って読むようになった</h2>
+      <p>v2.1.334で、ローカルの<code>/code-review</code>実行時に、変更されたファイルから見て上位にあるフォルダのREVIEW.mdも合わせて読み込むようになった。これまではリポジトリ直下（デフォルトブランチ）のREVIEW.mdだけが対象だったが、モノレポなどでサブプロジェクトごとに異なるレビュー基準を置けるようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>モノレポの各サブプロジェクト配下（例: <code>services/billing/REVIEW.md</code>）にそのディレクトリ固有のレビュー観点を書いておくと、配下のファイルを変更したときの<code>/code-review</code>がそれも踏まえてレビューする</li><li>全体共通のルールはリポジトリ直下のREVIEW.mdに、サブプロジェクト固有のルールは各フォルダのREVIEW.mdに分けて置く</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog#2-1-334" target="_blank" rel="noopener">Claude Code changelog — 2.1.334</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">Tips</span>
+      <h2>VS Code新しい見た目に、セッション内の編集ファイルを1つのdiffタブでまとめて見る「Review Session Changes」</h2>
+      <p>v2.1.334で、VS Code拡張の新しい見た目（new look）のチャットヘッダーに変更行数の表示が加わり、「Review Session Changes」コマンドが追加された。このコマンドを実行すると、そのセッションでClaudeが編集したファイルをまとめて1つのdiffタブで開ける。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>VS Code拡張の新しい見た目を使っている場合、セッションの最後にコマンドパレットから「Review Session Changes」を実行すると、ファイルを1つずつ開き直さずに変更点をまとめて確認できる</li><li>チャットヘッダーの変更行数表示を見て、レビューにどれくらい時間がかかりそうか先に把握しておく</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog#2-1-334" target="_blank" rel="noopener">Claude Code changelog — 2.1.334</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">注意点</span>
+      <h2>GlobとGrepで`./`始まりのパターンが何も見つけられない不具合が修正</h2>
+      <p>v2.1.334より前は、GlobツールやGrepツールに<code>./src/*.ts</code>のように<code>./</code>で始まるパターンを渡すと、該当するファイルがあっても何も見つからないことがあった。合わせて、Grepで<code>*.{ts,tsx},*.js</code>のようにブレースパターンを含むリストを指定したときの不具合も修正されている。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>./</code>始まりのパスパターンを使っていて結果が空になっていた場合、最新版に更新すれば解消する可能性がある</li><li>複数拡張子をブレースパターンとリストで同時に指定する書き方（<code>*.{ts,tsx},*.js</code>など）も、最新版なら正しく動く</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog#2-1-334" target="_blank" rel="noopener">Claude Code changelog — 2.1.334</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">注意点</span>
+      <h2>deny/askルールやスキルの`paths`で、ネストした中括弧パターンの展開が修正</h2>
+      <p>v2.1.334より前は、<code>src/{a,b/{c,d}}/*.ts</code>のようにブレース展開が入れ子になったパスパターンを権限ルール（deny/ask）やスキルの<code>paths</code>に書いた場合、展開が正しく行われず、意図したファイルの一部にマッチしないことがあった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>権限設定やスキル定義で入れ子のブレース展開を使っているなら、最新版に上げたうえで対象ファイルが想定どおりマッチしているか確認し直す</li><li>複雑な入れ子を書くより、素直に複数のパターンを並べて書く方が今のところ安全</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog#2-1-334" target="_blank" rel="noopener">Claude Code changelog — 2.1.334</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">注意点</span>
+      <h2>`LC_ALL=C grep`など変数を前置したBashコマンドが、マッチなしで誤って失敗扱いになる不具合が修正</h2>
+      <p>v2.1.334より前は、Bashツールで<code>LC_ALL=C grep ...</code>のように環境変数を前置した<code>grep</code>・<code>rg</code>・<code>diff</code>・<code>git diff</code>が、該当なしで終了コード1を返したとき（<code>&amp;&amp;</code>の後を除く）、Claude Codeが実行失敗として扱ってしまうことがあった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>環境変数を前置したgrep系コマンドを多用するフック・スクリプトを書いている場合、最新版に更新すればこの誤判定は解消する</li><li>更新できない環境では、<code>env LC_ALL=C grep ...</code>のように<code>env</code>経由で変数を渡すか、コマンド末尾に<code>; true</code>を付けて回避する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog#2-1-334" target="_blank" rel="noopener">Claude Code changelog — 2.1.334</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-02.html">v2.1.334でオートコンパクトの目標サイズが約400Kに変更され`/config`から確認・調整できるように。Grepは一部セッションでignoreファイルの適用が減り、`/model`には25件超で検索ボックスが追加。Claude Code on the webのスケジュールタスクに「One-time」「Custom」頻度が、VS Code拡張のnew lookにはMermaid図のレンダリングが加わった</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
