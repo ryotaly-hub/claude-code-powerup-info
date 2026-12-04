@@ -29,22 +29,33 @@
 
   <div class="wrap">
     <section class="hero">
-      <a class="hero__thumb" href="posts/2026-12-03.html"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
+      <a class="hero__thumb" href="posts/2026-12-04.html"><div class="thumb" style="background:linear-gradient(135deg,#0f6b52 0%,#57b894 100%)">
         <div class="thumb__deco"></div>
-        <div class="thumb__issue">POWERUP INFO / VOL.75</div>
-        <div class="thumb__date" style="font-size:38px">2026.12.03</div>
+        <div class="thumb__issue">POWERUP INFO / VOL.76</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.04</div>
       </div></a>
       <div class="hero__body">
         <span class="chip">最新号</span>
-        <h1>v2.1.334で`/code-review`が変更箇所の上位フォルダのREVIEW.mdも辿るようになった。VS Code新しい見た目には編集ファイルを1つのdiffタブで見る「Review Session Changes」が追加され、Glob/Grepの`./`始まりパターン・権限ルールやスキルの`paths`でのネスト中括弧展開・`LC_ALL=C grep`等でのBash誤判定という3つの地味な不具合も修正された</h1>
-        <p>12/1・12/2号に続き、v2.1.334のリリースノートから見落としていた5本。ローカルレビューの対象フォルダ拡大とVS Codeでの差分確認に加え、日常的に使うGlob/Grep・Bashコマンドの地味だが実害のある不具合修正に絞った。</p>
-        <a class="readmore" href="posts/2026-12-03.html">この号を読む</a>
+        <h1>v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをclaude.aiコネクタとして追加できるようになり、フルスクリーン表示ではファイルパスをクリックして会話横にファイルを表示できるように。`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数にTab補完が追加され、v2.1.336ではGlobが`src/**/*.ts`のようなフォルダ指定パターンでそのフォルダだけを検索して高速化。WebFetchは30秒データが来ないと中断するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、`claude plugin validate`はマーケットプレイスが受け付けない`bin/`内ファイルを警告するように</h1>
+        <p>v2.1.335・336では、MCPコネクタ追加・ファイルプレビュー・Tab補完・Glob高速化など、日々の作業を速くする変更が複数入った。WebFetchのタイムアウト変更とプラグイン検証の強化にも注意したい。</p>
+        <a class="readmore" href="posts/2026-12-04.html">この号を読む</a>
       </div>
     </section>
   </div>
   <div class="wrap">
     <div class="section-head"><h2>バックナンバー</h2><span>ARCHIVE</span></div>
     <div class="cards">
+      <a class="card" href="posts/2026-12-03.html">
+        <div class="card__thumb"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.75</div>
+        <div class="thumb__date">2026.12.03</div>
+      </div></div>
+        <span class="chip">VOL.75</span>
+        <div class="card__title">v2.1.334で`/code-review`が変更箇所の上位フォルダのREVIEW.mdも辿るようになった。VS Code新しい見た目には編集ファイルを1つのdiffタブで見る「Review Session Changes」が追加され、Glob/Grepの`./`始まりパターン・権限ルールやスキルの`paths`でのネスト中括弧展開・`LC_ALL=C grep`等でのBash誤判定という3つの地味な不具合も修正された</div>
+        <p class="card__excerpt">12/1・12/2号に続き、v2.1.334のリリースノートから見落としていた5本。ローカルレビューの対象フォルダ拡大とVS Codeで…</p>
+        <div class="card__meta">2026年12月3日(木)</div>
+      </a>
       <a class="card" href="posts/2026-12-02.html">
         <div class="card__thumb"><div class="thumb" style="background:linear-gradient(135deg,#e6002d 0%,#7a0038 100%)">
         <div class="thumb__deco"></div>

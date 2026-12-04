@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをclaude.aiコネクタとして追加できるようになり、フルスクリーン表示ではファイルパスをクリックして会話横にファイルを表示できるように。`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数にTab補完が追加され、v2.1.336ではGlobが`src/**/*.ts`のようなフォルダ指定パターンでそのフォルダだけを検索して高速化。WebFetchは30秒データが来ないと中断するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、`claude plugin validate`はマーケットプレイスが受け付けない`bin/`内ファイルを警告するように｜Claude code の PowerUP info</title>
+<meta name="description" content="v2.1.335・336では、MCPコネクタ追加・ファイルプレビュー・Tab補完・Glob高速化など、日々の作業を速くする変更が複数入った。WebFetchのタイムアウト変更とプラグイン検証の強化にも注意したい。">
+<meta property="og:title" content="v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをclaude.aiコネクタとして追加できるようになり、フルスクリーン表示ではファイルパスをクリックして会話横にファイルを表示できるように。`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数にTab補完が追加され、v2.1.336ではGlobが`src/**/*.ts`のようなフォルダ指定パターンでそのフォルダだけを検索して高速化。WebFetchは30秒データが来ないと中断するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、`claude plugin validate`はマーケットプレイスが受け付けない`bin/`内ファイルを警告するように｜Claude code の PowerUP info">
+<meta property="og:description" content="v2.1.335・336では、MCPコネクタ追加・ファイルプレビュー・Tab補完・Glob高速化など、日々の作業を速くする変更が複数入った。WebFetchのタイムアウト変更とプラグイン検証の強化にも注意したい。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.76</p>
+      <div class="article__head">
+        <span class="chip">2026.12.04</span>
+        <h1>v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをclaude.aiコネクタとして追加できるようになり、フルスクリーン表示ではファイルパスをクリックして会話横にファイルを表示できるように。`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数にTab補完が追加され、v2.1.336ではGlobが`src/**/*.ts`のようなフォルダ指定パターンでそのフォルダだけを検索して高速化。WebFetchは30秒データが来ないと中断するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、`claude plugin validate`はマーケットプレイスが受け付けない`bin/`内ファイルを警告するように</h1>
+        <div class="article__date">2026年12月4日(金)公開 ／ VOL.76</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f6b52 0%,#57b894 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.76</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.04</div>
+      </div></div>
+      <p class="lead">v2.1.335・336では、MCPコネクタ追加・ファイルプレビュー・Tab補完・Glob高速化など、日々の作業を速くする変更が複数入った。WebFetchのタイムアウト変更とプラグイン検証の強化にも注意したい。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">`claude mcp add --web`でリモートMCPサーバーをclaude.aiコネクタとして追加できるように</a></li><li><a href="#item-2">フルスクリーン表示で、ファイルパスをクリックすると会話の横にそのファイルを表示できるように</a></li><li><a href="#item-3">`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数でTab補完が使えるように</a></li><li><a href="#item-4">Globがフォルダ指定パターンでそのフォルダだけを検索するようになり高速化</a></li><li><a href="#item-5">WebFetchは、取得先から30秒データが来ないと中断するように</a></li><li><a href="#item-6">`claude plugin validate`が、マーケットプレイスが受け付けない`bin/`内ファイルを警告するように</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">新機能</span>
+      <h2>`claude mcp add --web`でリモートMCPサーバーをclaude.aiコネクタとして追加できるように</h2>
+      <p>有料プランのユーザーは、<code>claude mcp add --web</code>でリモートMCPサーバーをclaude.aiのコネクタとして登録できるようになった。これまでローカルの<code>.mcp.json</code>で管理していた設定を、claude.ai側のコネクタ管理に統合できる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>有料プランで<code>claude mcp add --web &lt;name&gt; &lt;url&gt;</code>を実行すると、そのMCPサーバーがclaude.aiコネクタとして登録される</li><li>登録後はclaude.aiの設定画面からも有効・無効を切り替えられる</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">ワークフロー</span>
+      <h2>フルスクリーン表示で、ファイルパスをクリックすると会話の横にそのファイルを表示できるように</h2>
+      <p>ウィンドウ幅110列以上のフルスクリーン表示で、gitリポジトリ内なら、会話中に出てきたファイルパスをクリックしてそのファイルを横のパネルに開けるようになった。Claudeが編集中のファイルの内容を、会話を止めずに確認できる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>ターミナルの幅を110列以上に広げてフルスクリーン表示にする</li><li>会話テキスト中のファイルパスをクリックすると、横のパネルにそのファイルが開く</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">Tips</span>
+      <h2>`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数でTab補完が使えるように</h2>
+      <p>これらのコマンドの引数を途中まで入力してTabキーを押すと、候補が補完されるようになった。モデル名やテーマ名を正確に覚えていなくても、入力途中から選択肢を出せる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>例えば<code>/model son</code>まで打ってTabを押すと、候補名が補完される</li><li><code>/color</code>や<code>/tui</code>でテーマ名を調べる手間も省ける</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">Tips</span>
+      <h2>Globがフォルダ指定パターンでそのフォルダだけを検索するようになり高速化</h2>
+      <p>Globが<code>src/**/*.ts</code>のようにフォルダ名を先頭に書いたパターンで、そのフォルダだけを検索するようになった。大規模リポジトリでの検索が速くなる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>検索対象のフォルダが決まっているときは、<code>**/*.ts</code>ではなく<code>src/**/*.ts</code>のようにフォルダ名から書く</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">注意点</span>
+      <h2>WebFetchは、取得先から30秒データが来ないと中断するように</h2>
+      <p>WebFetchは、取得先のサイトから30秒間データが来ない場合、ハングしたままになる代わりに中断するようになった。重いページや遅いサイトを調べているときに、意図せず途中で止まることがある。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>中断が困るときは、環境変数<code>CLAUDE_CODE_WEBFETCH_SILENCE_MS</code>でタイムアウトを延ばせる（0で無効化）</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">エコシステム</span>
+      <h2>`claude plugin validate`が、マーケットプレイスが受け付けない`bin/`内ファイルを警告するように</h2>
+      <p><code>claude plugin validate</code>が、claude.aiのプラグインマーケットプレイスが受け付けない<code>bin/</code>フォルダ内のファイルを警告するようになった。<code>--strict</code>オプション付きで実行すると、この警告はエラーとして扱われ検証が失敗する。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>プラグインを公開する前に<code>claude plugin validate --strict</code>を実行し、<code>bin/</code>配下にマーケットプレイスが拒否するファイルが残っていないか確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-03.html">v2.1.334で`/code-review`が変更箇所の上位フォルダのREVIEW.mdも辿るようになった。VS Code新しい見た目には編集ファイルを1つのdiffタブで見る「Review Session Changes」が追加され、Glob/Grepの`./`始まりパターン・権限ルールやスキルの`paths`でのネスト中括弧展開・`LC_ALL=C grep`等でのBash誤判定という3つの地味な不具合も修正された</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

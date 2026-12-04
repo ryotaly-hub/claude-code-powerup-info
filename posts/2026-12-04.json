@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-04",
+  "headline": "v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをclaude.aiコネクタとして追加できるようになり、フルスクリーン表示ではファイルパスをクリックして会話横にファイルを表示できるように。`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数にTab補完が追加され、v2.1.336ではGlobが`src/**/*.ts`のようなフォルダ指定パターンでそのフォルダだけを検索して高速化。WebFetchは30秒データが来ないと中断するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、`claude plugin validate`はマーケットプレイスが受け付けない`bin/`内ファイルを警告するように",
+  "lead": "v2.1.335・336では、MCPコネクタ追加・ファイルプレビュー・Tab補完・Glob高速化など、日々の作業を速くする変更が複数入った。WebFetchのタイムアウト変更とプラグイン検証の強化にも注意したい。",
+  "items": [
+    {
+      "category": "新機能",
+      "title": "`claude mcp add --web`でリモートMCPサーバーをclaude.aiコネクタとして追加できるように",
+      "body": "有料プランのユーザーは、`claude mcp add --web`でリモートMCPサーバーをclaude.aiのコネクタとして登録できるようになった。これまでローカルの`.mcp.json`で管理していた設定を、claude.ai側のコネクタ管理に統合できる。",
+      "howto": [
+        "有料プランで`claude mcp add --web <name> <url>`を実行すると、そのMCPサーバーがclaude.aiコネクタとして登録される",
+        "登録後はclaude.aiの設定画面からも有効・無効を切り替えられる"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "フルスクリーン表示で、ファイルパスをクリックすると会話の横にそのファイルを表示できるように",
+      "body": "ウィンドウ幅110列以上のフルスクリーン表示で、gitリポジトリ内なら、会話中に出てきたファイルパスをクリックしてそのファイルを横のパネルに開けるようになった。Claudeが編集中のファイルの内容を、会話を止めずに確認できる。",
+      "howto": [
+        "ターミナルの幅を110列以上に広げてフルスクリーン表示にする",
+        "会話テキスト中のファイルパスをクリックすると、横のパネルにそのファイルが開く"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数でTab補完が使えるように",
+      "body": "これらのコマンドの引数を途中まで入力してTabキーを押すと、候補が補完されるようになった。モデル名やテーマ名を正確に覚えていなくても、入力途中から選択肢を出せる。",
+      "howto": [
+        "例えば`/model son`まで打ってTabを押すと、候補名が補完される",
+        "`/color`や`/tui`でテーマ名を調べる手間も省ける"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "Globがフォルダ指定パターンでそのフォルダだけを検索するようになり高速化",
+      "body": "Globが`src/**/*.ts`のようにフォルダ名を先頭に書いたパターンで、そのフォルダだけを検索するようになった。大規模リポジトリでの検索が速くなる。",
+      "howto": [
+        "検索対象のフォルダが決まっているときは、`**/*.ts`ではなく`src/**/*.ts`のようにフォルダ名から書く"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "WebFetchは、取得先から30秒データが来ないと中断するように",
+      "body": "WebFetchは、取得先のサイトから30秒間データが来ない場合、ハングしたままになる代わりに中断するようになった。重いページや遅いサイトを調べているときに、意図せず途中で止まることがある。",
+      "howto": [
+        "中断が困るときは、環境変数`CLAUDE_CODE_WEBFETCH_SILENCE_MS`でタイムアウトを延ばせる（0で無効化）"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "`claude plugin validate`が、マーケットプレイスが受け付けない`bin/`内ファイルを警告するように",
+      "body": "`claude plugin validate`が、claude.aiのプラグインマーケットプレイスが受け付けない`bin/`フォルダ内のファイルを警告するようになった。`--strict`オプション付きで実行すると、この警告はエラーとして扱われ検証が失敗する。",
+      "howto": [
+        "プラグインを公開する前に`claude plugin validate --strict`を実行し、`bin/`配下にマーケットプレイスが拒否するファイルが残っていないか確認する"
+      ],
+      "links": [
+        { "label": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
