@@ -29,22 +29,33 @@
 
   <div class="wrap">
     <section class="hero">
-      <a class="hero__thumb" href="posts/2026-12-04.html"><div class="thumb" style="background:linear-gradient(135deg,#0f6b52 0%,#57b894 100%)">
+      <a class="hero__thumb" href="posts/2026-12-05.html"><div class="thumb" style="background:linear-gradient(135deg,#4b2a7a 0%,#a35bd1 100%)">
         <div class="thumb__deco"></div>
-        <div class="thumb__issue">POWERUP INFO / VOL.76</div>
-        <div class="thumb__date" style="font-size:38px">2026.12.04</div>
+        <div class="thumb__issue">POWERUP INFO / VOL.77</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.05</div>
       </div></a>
       <div class="hero__body">
         <span class="chip">最新号</span>
-        <h1>v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをclaude.aiコネクタとして追加できるようになり、フルスクリーン表示ではファイルパスをクリックして会話横にファイルを表示できるように。`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数にTab補完が追加され、v2.1.336ではGlobが`src/**/*.ts`のようなフォルダ指定パターンでそのフォルダだけを検索して高速化。WebFetchは30秒データが来ないと中断するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、`claude plugin validate`はマーケットプレイスが受け付けない`bin/`内ファイルを警告するように</h1>
-        <p>v2.1.335・336では、MCPコネクタ追加・ファイルプレビュー・Tab補完・Glob高速化など、日々の作業を速くする変更が複数入った。WebFetchのタイムアウト変更とプラグイン検証の強化にも注意したい。</p>
-        <a class="readmore" href="posts/2026-12-04.html">この号を読む</a>
+        <h1>v2.1.337で`/plugin install`にgitアドレスを直接貼ってプラグインを即インストールできるようになり、実行中のスキルをバックグラウンドに回せるように。`claude -p`・SDK実行はauto modeがアクションを確認できないとexit 1で終了するようになり、v2.1.336では`BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`でバックグラウンドBashの既定タイムアウトを延ばせるように、`/help`のコマンド一覧にも検索が付いた</h1>
+        <p>v2.1.336・337では、プラグイン導入とスキル実行周りが使いやすくなった一方、`claude -p`やSDKをCIで使っている場合は終了コードの挙動変更に注意したい。</p>
+        <a class="readmore" href="posts/2026-12-05.html">この号を読む</a>
       </div>
     </section>
   </div>
   <div class="wrap">
     <div class="section-head"><h2>バックナンバー</h2><span>ARCHIVE</span></div>
     <div class="cards">
+      <a class="card" href="posts/2026-12-04.html">
+        <div class="card__thumb"><div class="thumb" style="background:linear-gradient(135deg,#0f6b52 0%,#57b894 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.76</div>
+        <div class="thumb__date">2026.12.04</div>
+      </div></div>
+        <span class="chip">VOL.76</span>
+        <div class="card__title">v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをclaude.aiコネクタとして追加できるようになり、フルスクリーン表示ではファイルパスをクリックして会話横にファイルを表示できるように。`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数にTab補完が追加され、v2.1.336ではGlobが`src/**/*.ts`のようなフォルダ指定パターンでそのフォルダだけを検索して高速化。WebFetchは30秒データが来ないと中断するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、`claude plugin validate`はマーケットプレイスが受け付けない`bin/`内ファイルを警告するように</div>
+        <p class="card__excerpt">v2.1.335・336では、MCPコネクタ追加・ファイルプレビュー・Tab補完・Glob高速化など、日々の作業を速くする変更が複数入っ…</p>
+        <div class="card__meta">2026年12月4日(金)</div>
+      </a>
       <a class="card" href="posts/2026-12-03.html">
         <div class="card__thumb"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
         <div class="thumb__deco"></div>
