@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-06",
+  "headline": "v2.1.335で追加された`Interrupt`フックイベントは、ターンの中断が人・別セッション・システムのどれによるものかを伝えるように。v2.1.336では起動時の`--add-dir`確認で「No」を選んでも対象ディレクトリなしでセッションがそのまま始まり、auto modeはBash・PowerShellコマンドをより多く確認対象にするようになった。v2.1.334では管理対象`PostToolUse`フックの書き換え失敗がClaudeにエラーとして伝わるようになり、`claude gateway --config <file> --check config`でGateway設定を起動前に検証できるようになった",
+  "lead": "直近の v2.1.334〜v2.1.336 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。フック開発・auto mode運用・Gateway設定の人に関係する内容が中心。",
+  "items": [
+    {
+      "category": "ワークフロー",
+      "title": "`Interrupt`フックイベントで、ターン中断の原因を人・別セッション・システムで判別できるように",
+      "body": "v2.1.335（12/3）で`Interrupt`フックイベントが追加された。ターンが中断されたときに発火し、停止させたのが人間か、別のClaude Codeセッションか、システムかをイベントに含めて伝える。これまでフック側には中断の理由を知る手段がなかった。",
+      "howto": [
+        "hooks設定に`Interrupt`イベントを登録し、中断元に応じて処理を分ける。例えば人間による停止はそのまま、システムによる停止だけ通知やログに残すといった使い分けができる。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "起動時`--add-dir`の信頼確認で「No」を選んでも、セッションが終了しなくなった",
+      "body": "v2.1.336（12/3）から、起動時に出る`--add-dir`の信頼確認プロンプトで「No」を選んだ場合、そのディレクトリを含めずにセッションがそのまま始まるようになった。以前は「No」を選ぶとセッション自体が終了していた。終了させたい場合はEscキーが今も使える。",
+      "howto": [
+        "複数ディレクトリを`--add-dir`で指定して起動し、一部だけ信頼したくないときは該当の確認で「No」を選べば、そのディレクトリを除いてそのまま作業を始められる。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "auto modeがBash・PowerShellコマンドをより多く確認対象にするようになった",
+      "body": "v2.1.336（12/3）でauto modeの判定が変更され、これまで自動で実行されていたBash・PowerShellコマンドの一部が、確認を求められるようになった。",
+      "howto": [
+        "auto modeで動かしているセッションで、これまで確認なしで通っていたコマンドが急に確認を求めてきても不具合ではない。頻発する場合はdeny/askルールの見直しを検討する。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "管理対象の`PostToolUse`フックが書き換えに失敗すると、Claudeにエラーとして伝わるように",
+      "body": "v2.1.334（12/1）から、管理対象（managed）の`PostToolUse`フックがツール結果を書き換えられなかった場合、Claudeにエラーが返り、Claudeがその旨を応答で伝えるようになった。書き換えを有効にしたままにするには、フックがツール自身の出力形式をそのまま返す必要がある。",
+      "howto": [
+        "自作の管理対象PostToolUseフックがある場合、返す値がツール本来の出力形式（スキーマ）と一致しているか確認する。形式がずれていると書き換えが失敗し、Claude側にエラーが表示される。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "`claude gateway --config <file> --check config`でGateway設定を起動前に検証できるように",
+      "body": "v2.1.334（12/1）で、Gatewayを実際に起動せずに設定ファイルを検証できる`--check config`オプションが追加された。不正な管理ポリシーがある場合も、Postgresへの接続前に検出して報告するようになった。",
+      "howto": [
+        "Gatewayの設定ファイルを変更したら、反映前に`claude gateway --config <file> --check config`を実行し、構文や管理ポリシーのミスを本番投入前に見つける。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "`/access`で、claude.aiアカウントが参加している検証プログラムを確認できるように",
+      "body": "v2.1.335（12/3）で追加された`/access`コマンドは、自分のclaude.aiアカウントがCyber Verification Programなどの検証プログラムに参加しているかどうかをその場で確認できる。",
+      "howto": [
+        "ターミナルで`/access`と打つだけで、アカウントが参加している検証プログラムの一覧が表示される。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}

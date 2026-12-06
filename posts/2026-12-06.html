@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2.1.335で追加された`Interrupt`フックイベントは、ターンの中断が人・別セッション・システムのどれによるものかを伝えるように。v2.1.336では起動時の`--add-dir`確認で「No」を選んでも対象ディレクトリなしでセッションがそのまま始まり、auto modeはBash・PowerShellコマンドをより多く確認対象にするようになった。v2.1.334では管理対象`PostToolUse`フックの書き換え失敗がClaudeにエラーとして伝わるようになり、`claude gateway --config &lt;file&gt; --check config`でGateway設定を起動前に検証できるようになった｜Claude code の PowerUP info</title>
+<meta name="description" content="直近の v2.1.334〜v2.1.336 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。フック開発・auto mode運用・Gateway設定の人に関係する内容が中心。">
+<meta property="og:title" content="v2.1.335で追加された`Interrupt`フックイベントは、ターンの中断が人・別セッション・システムのどれによるものかを伝えるように。v2.1.336では起動時の`--add-dir`確認で「No」を選んでも対象ディレクトリなしでセッションがそのまま始まり、auto modeはBash・PowerShellコマンドをより多く確認対象にするようになった。v2.1.334では管理対象`PostToolUse`フックの書き換え失敗がClaudeにエラーとして伝わるようになり、`claude gateway --config &lt;file&gt; --check config`でGateway設定を起動前に検証できるようになった｜Claude code の PowerUP info">
+<meta property="og:description" content="直近の v2.1.334〜v2.1.336 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。フック開発・auto mode運用・Gateway設定の人に関係する内容が中心。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.78</p>
+      <div class="article__head">
+        <span class="chip">2026.12.06</span>
+        <h1>v2.1.335で追加された`Interrupt`フックイベントは、ターンの中断が人・別セッション・システムのどれによるものかを伝えるように。v2.1.336では起動時の`--add-dir`確認で「No」を選んでも対象ディレクトリなしでセッションがそのまま始まり、auto modeはBash・PowerShellコマンドをより多く確認対象にするようになった。v2.1.334では管理対象`PostToolUse`フックの書き換え失敗がClaudeにエラーとして伝わるようになり、`claude gateway --config &lt;file&gt; --check config`でGateway設定を起動前に検証できるようになった</h1>
+        <div class="article__date">2026年12月6日(日)公開 ／ VOL.78</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#c2410c 0%,#f0a02b 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.78</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.06</div>
+      </div></div>
+      <p class="lead">直近の v2.1.334〜v2.1.336 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。フック開発・auto mode運用・Gateway設定の人に関係する内容が中心。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">`Interrupt`フックイベントで、ターン中断の原因を人・別セッション・システムで判別できるように</a></li><li><a href="#item-2">起動時`--add-dir`の信頼確認で「No」を選んでも、セッションが終了しなくなった</a></li><li><a href="#item-3">auto modeがBash・PowerShellコマンドをより多く確認対象にするようになった</a></li><li><a href="#item-4">管理対象の`PostToolUse`フックが書き換えに失敗すると、Claudeにエラーとして伝わるように</a></li><li><a href="#item-5">`claude gateway --config &lt;file&gt; --check config`でGateway設定を起動前に検証できるように</a></li><li><a href="#item-6">`/access`で、claude.aiアカウントが参加している検証プログラムを確認できるように</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">ワークフロー</span>
+      <h2>`Interrupt`フックイベントで、ターン中断の原因を人・別セッション・システムで判別できるように</h2>
+      <p>v2.1.335（12/3）で<code>Interrupt</code>フックイベントが追加された。ターンが中断されたときに発火し、停止させたのが人間か、別のClaude Codeセッションか、システムかをイベントに含めて伝える。これまでフック側には中断の理由を知る手段がなかった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>hooks設定に<code>Interrupt</code>イベントを登録し、中断元に応じて処理を分ける。例えば人間による停止はそのまま、システムによる停止だけ通知やログに残すといった使い分けができる。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">Tips</span>
+      <h2>起動時`--add-dir`の信頼確認で「No」を選んでも、セッションが終了しなくなった</h2>
+      <p>v2.1.336（12/3）から、起動時に出る<code>--add-dir</code>の信頼確認プロンプトで「No」を選んだ場合、そのディレクトリを含めずにセッションがそのまま始まるようになった。以前は「No」を選ぶとセッション自体が終了していた。終了させたい場合はEscキーが今も使える。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>複数ディレクトリを<code>--add-dir</code>で指定して起動し、一部だけ信頼したくないときは該当の確認で「No」を選べば、そのディレクトリを除いてそのまま作業を始められる。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">注意点</span>
+      <h2>auto modeがBash・PowerShellコマンドをより多く確認対象にするようになった</h2>
+      <p>v2.1.336（12/3）でauto modeの判定が変更され、これまで自動で実行されていたBash・PowerShellコマンドの一部が、確認を求められるようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>auto modeで動かしているセッションで、これまで確認なしで通っていたコマンドが急に確認を求めてきても不具合ではない。頻発する場合はdeny/askルールの見直しを検討する。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">注意点</span>
+      <h2>管理対象の`PostToolUse`フックが書き換えに失敗すると、Claudeにエラーとして伝わるように</h2>
+      <p>v2.1.334（12/1）から、管理対象（managed）の<code>PostToolUse</code>フックがツール結果を書き換えられなかった場合、Claudeにエラーが返り、Claudeがその旨を応答で伝えるようになった。書き換えを有効にしたままにするには、フックがツール自身の出力形式をそのまま返す必要がある。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>自作の管理対象PostToolUseフックがある場合、返す値がツール本来の出力形式（スキーマ）と一致しているか確認する。形式がずれていると書き換えが失敗し、Claude側にエラーが表示される。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">エコシステム</span>
+      <h2>`claude gateway --config &lt;file&gt; --check config`でGateway設定を起動前に検証できるように</h2>
+      <p>v2.1.334（12/1）で、Gatewayを実際に起動せずに設定ファイルを検証できる<code>--check config</code>オプションが追加された。不正な管理ポリシーがある場合も、Postgresへの接続前に検出して報告するようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>Gatewayの設定ファイルを変更したら、反映前に<code>claude gateway --config &lt;file&gt; --check config</code>を実行し、構文や管理ポリシーのミスを本番投入前に見つける。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">Tips</span>
+      <h2>`/access`で、claude.aiアカウントが参加している検証プログラムを確認できるように</h2>
+      <p>v2.1.335（12/3）で追加された<code>/access</code>コマンドは、自分のclaude.aiアカウントがCyber Verification Programなどの検証プログラムに参加しているかどうかをその場で確認できる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>ターミナルで<code>/access</code>と打つだけで、アカウントが参加している検証プログラムの一覧が表示される。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-05.html">v2.1.337で`/plugin install`にgitアドレスを直接貼ってプラグインを即インストールできるようになり、実行中のスキルをバックグラウンドに回せるように。`claude -p`・SDK実行はauto modeがアクションを確認できないとexit 1で終了するようになり、v2.1.336では`BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`でバックグラウンドBashの既定タイムアウトを延ばせるように、`/help`のコマンド一覧にも検索が付いた</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
