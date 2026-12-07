@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-07",
+  "headline": "v2.1.335で`/claude-api harness-audit`が追加され、古いモデル向けに書かれたエージェントのループ制限・コンテキスト管理などを検出してdiffで修正案を出せるようになった。同バージョンでLinuxでも`/desktop`・`claude --desktop`が使えるようになり、computer useの承認は操作がないまま2時間（クリップボード・システムショートカットは30分）で失効、承認後24時間でも必ず失効するように。v2.1.336ではArtifactツールの一覧に最後に開いた時間が表示され、VS Code新しい見た目のMCPツール呼び出し行に送信内容を見る「Request」ボタンが付いた。`claude plugin list --json`には組織が必須にしているプラグインかどうかを示す`requiredByOrganization`が追加された",
+  "lead": "直近の v2.1.335〜v2.1.336 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。SDK/エージェント開発、Linux・VS Code・computer useの運用に関係する内容が中心。",
+  "items": [
+    {
+      "category": "新機能",
+      "title": "`/claude-api harness-audit`で、古いモデル向けに書かれたエージェントハーネスのコードを検出してdiffで修正案を出せるように",
+      "body": "v2.1.335（12/3）で`/claude-api`スキルに`harness-audit`サブコマンドが追加された。ループ回数の制限、サブエージェントの呼び方、コンテキスト管理、注入されたリマインダー、セッション開始時の処理など、以前のモデル向けに書かれたまま更新されていないエージェント実装のコードを探し、修正案をdiff形式で提示する。",
+      "howto": [
+        "自作のSDK実装やカスタムエージェントのコードベースで`/claude-api harness-audit`を実行し、提示されたdiffを見て古い制約（例: 固定のループ上限）が今も必要か判断して適用する。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "Linuxデスクトップでも`/desktop`・`claude --desktop`が使えるように",
+      "body": "v2.1.335（12/3）で、これまでmacOS中心だったDesktopアプリ関連の起動コマンドがLinuxデスクトップでも使えるようになった。ターミナルから`/desktop`または`claude --desktop`と実行する。",
+      "howto": [
+        "Linux環境で`claude --desktop`と打つと、Desktopアプリの画面に切り替わる。computer useなどDesktopアプリ側の機能をLinuxでも試せる。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "computer useの承認は、操作がないまま2時間（クリップボード・システムショートカットは30分）で失効し、承認から24時間後には必ず失効するように",
+      "body": "v2.1.335（12/3）でcomputer useの承認の有効期限が変更された。操作をしていない状態が2時間続くと承認が切れる（クリップボードとシステムショートカットの操作は30分）。さらに、操作の有無にかかわらず承認してから24時間経つと必ず失効する。",
+      "howto": [
+        "長時間のcomputer useタスクを流すときは、途中で承認が切れて再承認を求められることを前提にしておく。日をまたぐような長時間セッションでは24時間での失効も意識する。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "VS Code新しい見た目で、MCPツール呼び出し行に送信内容を見る「Request」ボタンが追加",
+      "body": "v2.1.336（12/3）で、VS Code拡張の新しい見た目（new look）にあるMCPツール呼び出しの行に「Request」コントロールが追加され、Claudeがそのツールに何を送ったかをその場で確認できるようになった。",
+      "howto": [
+        "VS Code新しい見た目で、MCPツール呼び出しの行にある「Request」を押すと、Claudeがサーバーに渡したパラメータの内容を確認できる。意図しない値が渡っていないかのチェックに使える。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "Artifactツールの一覧に「最後に開いた時間」が表示され、Claudeが最近開いたartifactを見つけやすくなった",
+      "body": "v2.1.336（12/3）で、Artifactツールが持つartifact一覧に、自分が最後にそのartifactを開いた時間が追加された。Claude側からも参照できるため、複数のartifactを扱っているときに「さっき見ていたもの」を探しやすくなる。",
+      "howto": [
+        "複数のartifactを作っているセッションで「さっき開いていたダッシュボードを更新して」のように頼むと、最後に開いた時間を手がかりにClaudeが対象を特定しやすくなる。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "`claude plugin list --json`に、組織が必須にしているプラグインかどうかを示す`requiredByOrganization`が追加",
+      "body": "v2.1.335（12/3）で、`claude plugin list --json`の出力に`requiredByOrganization`フィールドが追加された。そのプラグインが組織の管理設定で必須指定されているかどうかをプラグインごとに確認できる。",
+      "howto": [
+        "組織でプラグインを必須化している場合、`claude plugin list --json`の出力を`requiredByOrganization`でフィルタすれば、必須プラグインが各メンバーの環境に入っているかをスクリプトで確認できる。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}

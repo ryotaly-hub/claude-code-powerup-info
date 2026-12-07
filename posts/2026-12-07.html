@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2.1.335で`/claude-api harness-audit`が追加され、古いモデル向けに書かれたエージェントのループ制限・コンテキスト管理などを検出してdiffで修正案を出せるようになった。同バージョンでLinuxでも`/desktop`・`claude --desktop`が使えるようになり、computer useの承認は操作がないまま2時間（クリップボード・システムショートカットは30分）で失効、承認後24時間でも必ず失効するように。v2.1.336ではArtifactツールの一覧に最後に開いた時間が表示され、VS Code新しい見た目のMCPツール呼び出し行に送信内容を見る「Request」ボタンが付いた。`claude plugin list --json`には組織が必須にしているプラグインかどうかを示す`requiredByOrganization`が追加された｜Claude code の PowerUP info</title>
+<meta name="description" content="直近の v2.1.335〜v2.1.336 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。SDK/エージェント開発、Linux・VS Code・computer useの運用に関係する内容が中心。">
+<meta property="og:title" content="v2.1.335で`/claude-api harness-audit`が追加され、古いモデル向けに書かれたエージェントのループ制限・コンテキスト管理などを検出してdiffで修正案を出せるようになった。同バージョンでLinuxでも`/desktop`・`claude --desktop`が使えるようになり、computer useの承認は操作がないまま2時間（クリップボード・システムショートカットは30分）で失効、承認後24時間でも必ず失効するように。v2.1.336ではArtifactツールの一覧に最後に開いた時間が表示され、VS Code新しい見た目のMCPツール呼び出し行に送信内容を見る「Request」ボタンが付いた。`claude plugin list --json`には組織が必須にしているプラグインかどうかを示す`requiredByOrganization`が追加された｜Claude code の PowerUP info">
+<meta property="og:description" content="直近の v2.1.335〜v2.1.336 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。SDK/エージェント開発、Linux・VS Code・computer useの運用に関係する内容が中心。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.79</p>
+      <div class="article__head">
+        <span class="chip">2026.12.07</span>
+        <h1>v2.1.335で`/claude-api harness-audit`が追加され、古いモデル向けに書かれたエージェントのループ制限・コンテキスト管理などを検出してdiffで修正案を出せるようになった。同バージョンでLinuxでも`/desktop`・`claude --desktop`が使えるようになり、computer useの承認は操作がないまま2時間（クリップボード・システムショートカットは30分）で失効、承認後24時間でも必ず失効するように。v2.1.336ではArtifactツールの一覧に最後に開いた時間が表示され、VS Code新しい見た目のMCPツール呼び出し行に送信内容を見る「Request」ボタンが付いた。`claude plugin list --json`には組織が必須にしているプラグインかどうかを示す`requiredByOrganization`が追加された</h1>
+        <div class="article__date">2026年12月7日(月)公開 ／ VOL.79</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f172a 0%,#475569 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.79</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.07</div>
+      </div></div>
+      <p class="lead">直近の v2.1.335〜v2.1.336 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。SDK/エージェント開発、Linux・VS Code・computer useの運用に関係する内容が中心。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">`/claude-api harness-audit`で、古いモデル向けに書かれたエージェントハーネスのコードを検出してdiffで修正案を出せるように</a></li><li><a href="#item-2">Linuxデスクトップでも`/desktop`・`claude --desktop`が使えるように</a></li><li><a href="#item-3">computer useの承認は、操作がないまま2時間（クリップボード・システムショートカットは30分）で失効し、承認から24時間後には必ず失効するように</a></li><li><a href="#item-4">VS Code新しい見た目で、MCPツール呼び出し行に送信内容を見る「Request」ボタンが追加</a></li><li><a href="#item-5">Artifactツールの一覧に「最後に開いた時間」が表示され、Claudeが最近開いたartifactを見つけやすくなった</a></li><li><a href="#item-6">`claude plugin list --json`に、組織が必須にしているプラグインかどうかを示す`requiredByOrganization`が追加</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">新機能</span>
+      <h2>`/claude-api harness-audit`で、古いモデル向けに書かれたエージェントハーネスのコードを検出してdiffで修正案を出せるように</h2>
+      <p>v2.1.335（12/3）で<code>/claude-api</code>スキルに<code>harness-audit</code>サブコマンドが追加された。ループ回数の制限、サブエージェントの呼び方、コンテキスト管理、注入されたリマインダー、セッション開始時の処理など、以前のモデル向けに書かれたまま更新されていないエージェント実装のコードを探し、修正案をdiff形式で提示する。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>自作のSDK実装やカスタムエージェントのコードベースで<code>/claude-api harness-audit</code>を実行し、提示されたdiffを見て古い制約（例: 固定のループ上限）が今も必要か判断して適用する。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">ワークフロー</span>
+      <h2>Linuxデスクトップでも`/desktop`・`claude --desktop`が使えるように</h2>
+      <p>v2.1.335（12/3）で、これまでmacOS中心だったDesktopアプリ関連の起動コマンドがLinuxデスクトップでも使えるようになった。ターミナルから<code>/desktop</code>または<code>claude --desktop</code>と実行する。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>Linux環境で<code>claude --desktop</code>と打つと、Desktopアプリの画面に切り替わる。computer useなどDesktopアプリ側の機能をLinuxでも試せる。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">注意点</span>
+      <h2>computer useの承認は、操作がないまま2時間（クリップボード・システムショートカットは30分）で失効し、承認から24時間後には必ず失効するように</h2>
+      <p>v2.1.335（12/3）でcomputer useの承認の有効期限が変更された。操作をしていない状態が2時間続くと承認が切れる（クリップボードとシステムショートカットの操作は30分）。さらに、操作の有無にかかわらず承認してから24時間経つと必ず失効する。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>長時間のcomputer useタスクを流すときは、途中で承認が切れて再承認を求められることを前提にしておく。日をまたぐような長時間セッションでは24時間での失効も意識する。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">Tips</span>
+      <h2>VS Code新しい見た目で、MCPツール呼び出し行に送信内容を見る「Request」ボタンが追加</h2>
+      <p>v2.1.336（12/3）で、VS Code拡張の新しい見た目（new look）にあるMCPツール呼び出しの行に「Request」コントロールが追加され、Claudeがそのツールに何を送ったかをその場で確認できるようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>VS Code新しい見た目で、MCPツール呼び出しの行にある「Request」を押すと、Claudeがサーバーに渡したパラメータの内容を確認できる。意図しない値が渡っていないかのチェックに使える。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">Tips</span>
+      <h2>Artifactツールの一覧に「最後に開いた時間」が表示され、Claudeが最近開いたartifactを見つけやすくなった</h2>
+      <p>v2.1.336（12/3）で、Artifactツールが持つartifact一覧に、自分が最後にそのartifactを開いた時間が追加された。Claude側からも参照できるため、複数のartifactを扱っているときに「さっき見ていたもの」を探しやすくなる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>複数のartifactを作っているセッションで「さっき開いていたダッシュボードを更新して」のように頼むと、最後に開いた時間を手がかりにClaudeが対象を特定しやすくなる。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">エコシステム</span>
+      <h2>`claude plugin list --json`に、組織が必須にしているプラグインかどうかを示す`requiredByOrganization`が追加</h2>
+      <p>v2.1.335（12/3）で、<code>claude plugin list --json</code>の出力に<code>requiredByOrganization</code>フィールドが追加された。そのプラグインが組織の管理設定で必須指定されているかどうかをプラグインごとに確認できる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>組織でプラグインを必須化している場合、<code>claude plugin list --json</code>の出力を<code>requiredByOrganization</code>でフィルタすれば、必須プラグインが各メンバーの環境に入っているかをスクリプトで確認できる。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-06.html">v2.1.335で追加された`Interrupt`フックイベントは、ターンの中断が人・別セッション・システムのどれによるものかを伝えるように。v2.1.336では起動時の`--add-dir`確認で「No」を選んでも対象ディレクトリなしでセッションがそのまま始まり、auto modeはBash・PowerShellコマンドをより多く確認対象にするようになった。v2.1.334では管理対象`PostToolUse`フックの書き換え失敗がClaudeにエラーとして伝わるようになり、`claude gateway --config &lt;file&gt; --check config`でGateway設定を起動前に検証できるようになった</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
