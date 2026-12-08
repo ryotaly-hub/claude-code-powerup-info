@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをターミナルからclaude.aiコネクタとして追加できるようになり、`/model`・`/effort`などの引数にTab補完が追加された。v2.1.336ではWebFetchがサイト無応答30秒で失敗するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、v2.1.339では別アカウント・組織での会話継続時に確認ダイアログが入り（`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`で無効化可）、入力中のメッセージがある間は許可プロンプトが待つようになった。`disableRemoteControl`の読み方も変わり、有効に戻すには設定から`disableRemoteControl: true`を削除する必要がある｜Claude code の PowerUP info</title>
+<meta name="description" content="直近の v2.1.335〜v2.1.339 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。MCP連携・WebFetchの挙動・複数アカウント運用・Remote Control設定に関係する内容が中心。">
+<meta property="og:title" content="v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをターミナルからclaude.aiコネクタとして追加できるようになり、`/model`・`/effort`などの引数にTab補完が追加された。v2.1.336ではWebFetchがサイト無応答30秒で失敗するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、v2.1.339では別アカウント・組織での会話継続時に確認ダイアログが入り（`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`で無効化可）、入力中のメッセージがある間は許可プロンプトが待つようになった。`disableRemoteControl`の読み方も変わり、有効に戻すには設定から`disableRemoteControl: true`を削除する必要がある｜Claude code の PowerUP info">
+<meta property="og:description" content="直近の v2.1.335〜v2.1.339 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。MCP連携・WebFetchの挙動・複数アカウント運用・Remote Control設定に関係する内容が中心。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.80</p>
+      <div class="article__head">
+        <span class="chip">2026.12.08</span>
+        <h1>v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをターミナルからclaude.aiコネクタとして追加できるようになり、`/model`・`/effort`などの引数にTab補完が追加された。v2.1.336ではWebFetchがサイト無応答30秒で失敗するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、v2.1.339では別アカウント・組織での会話継続時に確認ダイアログが入り（`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`で無効化可）、入力中のメッセージがある間は許可プロンプトが待つようになった。`disableRemoteControl`の読み方も変わり、有効に戻すには設定から`disableRemoteControl: true`を削除する必要がある</h1>
+        <div class="article__date">2026年12月8日(火)公開 ／ VOL.80</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#e6002d 0%,#7a0038 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.80</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.08</div>
+      </div></div>
+      <p class="lead">直近の v2.1.335〜v2.1.339 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。MCP連携・WebFetchの挙動・複数アカウント運用・Remote Control設定に関係する内容が中心。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">`claude mcp add --web`で、リモートMCPサーバーをターミナルからclaude.aiコネクタとして追加できるように</a></li><li><a href="#item-2">会話を別アカウント・組織で続けようとすると確認が入るように。「次から聞かない」設定や無効化も可能</a></li><li><a href="#item-3">手動の許可プロンプトや質問は、未送信のメッセージがある間は表示を待つように</a></li><li><a href="#item-4">`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数でTab補完が使えるように</a></li><li><a href="#item-5">WebFetchが、サイトから30秒データが来ないと待たずに失敗するように</a></li><li><a href="#item-6">`disableRemoteControl`の読み方が変更。Remote Controlを有効に戻すには設定ファイルから`disableRemoteControl: true`を削除する</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">新機能</span>
+      <h2>`claude mcp add --web`で、リモートMCPサーバーをターミナルからclaude.aiコネクタとして追加できるように</h2>
+      <p>v2.1.335（12/3）で、ターミナルから<code>claude mcp add --web</code>を実行するだけで、リモートMCPサーバーをclaude.aiのコネクタとして追加できるようになった。有料プラン限定の機能で、これまでブラウザ側の設定画面を開く必要があった作業がターミナルだけで完結する。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>ターミナルで<code>claude mcp add --web</code>を実行し、表示される案内に従うとリモートMCPサーバーがclaude.aiのコネクタとして登録される（有料プランが必要）。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">ワークフロー</span>
+      <h2>会話を別アカウント・組織で続けようとすると確認が入るように。「次から聞かない」設定や無効化も可能</h2>
+      <p>v2.1.339（12/7）で、セッション開始時と異なるアカウントや組織で会話を続けようとした場合に、ターミナルで確認が入るようになった。選択肢は終了・ログインを変える・コピーして続行の3つ。既存の「このセッションは別のアカウントのもの」という確認ダイアログには「次から聞かない」の選択肢も追加され、<code>CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1</code>を設定すればダイアログ自体を無効化できる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>複数アカウント・複数組織を使い分けている場合、確認が出たら用途に応じて終了／ログイン変更／コピーして続行を選ぶ。</li><li>毎回の確認が不要なら環境変数<code>CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1</code>を設定するか、ダイアログの「次から聞かない」を選ぶ。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">Tips</span>
+      <h2>手動の許可プロンプトや質問は、未送信のメッセージがある間は表示を待つように</h2>
+      <p>v2.1.339（12/7）で、入力中（未送信）のメッセージがあるときは許可プロンプトや質問の表示を待つようになった。送信するか、クリアするか、Ctrl+Sで退避（stash）すると、そこで保留されていた確認が表示される。これまでは入力中に許可プロンプトが割り込んで入力が中断されることがあった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>文章を入力している最中に許可プロンプトが出そうな場面でも、今は入力が割り込まれない。送信・クリア・Ctrl+Sでの退避のいずれかをすると、保留されていた確認が表示される。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">Tips</span>
+      <h2>`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数でTab補完が使えるように</h2>
+      <p>v2.1.335（12/3）で、これらのスラッシュコマンドの引数にTab補完が追加された。これらと<code>/plugin</code>・<code>/config</code>のメニューでは、行を矢印キーで選ばない限りEnterで入力した文字列がそのまま実行される。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>/model </code>まで入力してTabを押すとモデル名の補完候補が出る。矢印キーで候補を選んでからEnterを押さないと、入力した文字列のまま実行されてしまうので注意する。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">Tips</span>
+      <h2>WebFetchが、サイトから30秒データが来ないと待たずに失敗するように</h2>
+      <p>v2.1.336（12/3）で、WebFetchツールの挙動が変わり、アクセス先から30秒間データが来ない場合は（以前の1分以上から短縮されて）失敗するようになった。この上限は環境変数<code>CLAUDE_CODE_WEBFETCH_SILENCE_MS</code>で変更でき、0に設定すると無効化できる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>反応の遅いサイトを扱う作業で30秒では短すぎる場合は、<code>CLAUDE_CODE_WEBFETCH_SILENCE_MS</code>にミリ秒単位で上限を設定する（0で無効化）。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">注意点</span>
+      <h2>`disableRemoteControl`の読み方が変更。Remote Controlを有効に戻すには設定ファイルから`disableRemoteControl: true`を削除する</h2>
+      <p>v2.1.339（12/7）で<code>disableRemoteControl</code>設定の解釈が変わった。Remote Controlが今オフになっている場合、元に戻すには設定ファイルの<code>disableRemoteControl: true</code>という行そのものを削除する必要がある。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>settings.json</code>などに<code>disableRemoteControl: true</code>を書いていてRemote Controlがオフになっている場合、単に<code>false</code>に書き換えるのではなく、その行自体を削除する。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-07.html">v2.1.335で`/claude-api harness-audit`が追加され、古いモデル向けに書かれたエージェントのループ制限・コンテキスト管理などを検出してdiffで修正案を出せるようになった。同バージョンでLinuxでも`/desktop`・`claude --desktop`が使えるようになり、computer useの承認は操作がないまま2時間（クリップボード・システムショートカットは30分）で失効、承認後24時間でも必ず失効するように。v2.1.336ではArtifactツールの一覧に最後に開いた時間が表示され、VS Code新しい見た目のMCPツール呼び出し行に送信内容を見る「Request」ボタンが付いた。`claude plugin list --json`には組織が必須にしているプラグインかどうかを示す`requiredByOrganization`が追加された</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

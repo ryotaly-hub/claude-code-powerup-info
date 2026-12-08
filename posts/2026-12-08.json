@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-08",
+  "headline": "v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをターミナルからclaude.aiコネクタとして追加できるようになり、`/model`・`/effort`などの引数にTab補完が追加された。v2.1.336ではWebFetchがサイト無応答30秒で失敗するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、v2.1.339では別アカウント・組織での会話継続時に確認ダイアログが入り（`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`で無効化可）、入力中のメッセージがある間は許可プロンプトが待つようになった。`disableRemoteControl`の読み方も変わり、有効に戻すには設定から`disableRemoteControl: true`を削除する必要がある",
+  "lead": "直近の v2.1.335〜v2.1.339 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。MCP連携・WebFetchの挙動・複数アカウント運用・Remote Control設定に関係する内容が中心。",
+  "items": [
+    {
+      "category": "新機能",
+      "title": "`claude mcp add --web`で、リモートMCPサーバーをターミナルからclaude.aiコネクタとして追加できるように",
+      "body": "v2.1.335（12/3）で、ターミナルから`claude mcp add --web`を実行するだけで、リモートMCPサーバーをclaude.aiのコネクタとして追加できるようになった。有料プラン限定の機能で、これまでブラウザ側の設定画面を開く必要があった作業がターミナルだけで完結する。",
+      "howto": [
+        "ターミナルで`claude mcp add --web`を実行し、表示される案内に従うとリモートMCPサーバーがclaude.aiのコネクタとして登録される（有料プランが必要）。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "会話を別アカウント・組織で続けようとすると確認が入るように。「次から聞かない」設定や無効化も可能",
+      "body": "v2.1.339（12/7）で、セッション開始時と異なるアカウントや組織で会話を続けようとした場合に、ターミナルで確認が入るようになった。選択肢は終了・ログインを変える・コピーして続行の3つ。既存の「このセッションは別のアカウントのもの」という確認ダイアログには「次から聞かない」の選択肢も追加され、`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1`を設定すればダイアログ自体を無効化できる。",
+      "howto": [
+        "複数アカウント・複数組織を使い分けている場合、確認が出たら用途に応じて終了／ログイン変更／コピーして続行を選ぶ。",
+        "毎回の確認が不要なら環境変数`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1`を設定するか、ダイアログの「次から聞かない」を選ぶ。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "手動の許可プロンプトや質問は、未送信のメッセージがある間は表示を待つように",
+      "body": "v2.1.339（12/7）で、入力中（未送信）のメッセージがあるときは許可プロンプトや質問の表示を待つようになった。送信するか、クリアするか、Ctrl+Sで退避（stash）すると、そこで保留されていた確認が表示される。これまでは入力中に許可プロンプトが割り込んで入力が中断されることがあった。",
+      "howto": [
+        "文章を入力している最中に許可プロンプトが出そうな場面でも、今は入力が割り込まれない。送信・クリア・Ctrl+Sでの退避のいずれかをすると、保留されていた確認が表示される。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数でTab補完が使えるように",
+      "body": "v2.1.335（12/3）で、これらのスラッシュコマンドの引数にTab補完が追加された。これらと`/plugin`・`/config`のメニューでは、行を矢印キーで選ばない限りEnterで入力した文字列がそのまま実行される。",
+      "howto": [
+        "`/model `まで入力してTabを押すとモデル名の補完候補が出る。矢印キーで候補を選んでからEnterを押さないと、入力した文字列のまま実行されてしまうので注意する。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "WebFetchが、サイトから30秒データが来ないと待たずに失敗するように",
+      "body": "v2.1.336（12/3）で、WebFetchツールの挙動が変わり、アクセス先から30秒間データが来ない場合は（以前の1分以上から短縮されて）失敗するようになった。この上限は環境変数`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更でき、0に設定すると無効化できる。",
+      "howto": [
+        "反応の遅いサイトを扱う作業で30秒では短すぎる場合は、`CLAUDE_CODE_WEBFETCH_SILENCE_MS`にミリ秒単位で上限を設定する（0で無効化）。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "`disableRemoteControl`の読み方が変更。Remote Controlを有効に戻すには設定ファイルから`disableRemoteControl: true`を削除する",
+      "body": "v2.1.339（12/7）で`disableRemoteControl`設定の解釈が変わった。Remote Controlが今オフになっている場合、元に戻すには設定ファイルの`disableRemoteControl: true`という行そのものを削除する必要がある。",
+      "howto": [
+        "`settings.json`などに`disableRemoteControl: true`を書いていてRemote Controlがオフになっている場合、単に`false`に書き換えるのではなく、その行自体を削除する。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
