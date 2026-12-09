@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-09",
+  "headline": "v2.1.340（12/8）でacceptEdits運用時に`mv`実行前の確認が入るようになり、ヘッドレス・バックグラウンド実行では`Bash(mv *)`等の許可ルールが必要に。auto modeはPlaywrightクリックなどMCP経由のブラウザ・シミュレータ操作を安全チェックでブロックするようになり、作業ディレクトリ外読み取りの1回限り確認は廃止（`permissions.blockReadsOutsideWorkingDirectories`は継続）。frontmatterが64KBを超えるスキル・コマンド・サブエージェントは読み込まれなくなり`/status`で該当ファイルを確認できる。v2.1.339では`/plugin install <name>@<marketplace>`が即座にユーザースコープでインストールされ、起動中のセッションも`/reload-plugins`なしで新規プラグインを読み込むようになった",
+  "lead": "直近のv2.1.339〜v2.1.340のchangelogから、まだ紹介していない実用的な変更をまとめた。ヘッドレス・auto mode運用、スキル読み込み、プラグイン管理に関する内容が中心。",
+  "items": [
+    {
+      "category": "注意点",
+      "title": "acceptEdits運用で`mv`の実行前にも確認が入るように。ヘッドレス・バックグラウンド実行には許可ルールが必要",
+      "body": "v2.1.340（12/8）で、acceptEditsモード中は`mv`コマンドの実行前にも確認が入るようになった。これまでファイル編集系の操作として自動承認されていたが、今後はヘッドレス実行（`claude -p`）やバックグラウンドサブエージェント、スケジュールタスクでも確認待ちになり、応答者がいないと処理がそこで止まる。\n\nこの「PowerUP info」自身のようにスケジュールタスクで`mv`を使う場合も影響を受ける可能性がある。",
+      "howto": [
+        "ヘッドレス実行・バックグラウンドサブエージェント・スケジュールタスクで`mv`を使う処理がある場合は、`Bash(mv *)`のような許可ルールを設定に追加しておく。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "auto modeが、Playwrightクリックなど MCP経由のブラウザ・シミュレータ操作を安全チェックでブロックするように",
+      "body": "v2.1.340（12/8）で、auto modeはMCPサーバー経由のブラウザ操作（Playwrightのクリックなど）やシミュレータ操作について、安全チェックが疑わしいと判断した場合、許可ルールで許可されていてもブロックするようになった。",
+      "howto": [
+        "MCP経由のブラウザ操作テストをauto modeで動かしていて予期せずブロックされたときは、許可ルールの不足ではなく安全チェック側の判定が原因であることを念頭に置く。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "auto modeで、作業ディレクトリ外の読み取りに関する1回限りの確認が廃止",
+      "body": "v2.1.339（12/7）で、auto modeが作業ディレクトリ外のファイルを読む際に出していた「1回限りの確認」がなくなった。読み取りを制限したい場合は`permissions.blockReadsOutsideWorkingDirectories`設定が引き続き有効。",
+      "howto": [
+        "作業ディレクトリ外の読み取りを制限したい場合は、確認ダイアログに頼らず`permissions.blockReadsOutsideWorkingDirectories`を設定で明示的に有効にしておく。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "スキル・コマンド・サブエージェントのfrontmatterが64KBを超えると読み込まれなくなった。`/status`で該当ファイルを確認",
+      "body": "v2.1.340（12/8）で、プロジェクトやプラグインのスキル・スラッシュコマンド・サブエージェント定義について、frontmatter（ファイル先頭のYAMLヘッダ部分）が64KBを超えるものは読み込まれなくなった。読み込まれなかったファイル名は`/status`に表示される。",
+      "howto": [
+        "カスタムスキルやサブエージェントが急に反応しなくなったら、まず`/status`を確認し、frontmatterが肥大化していないか見る。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "`/plugin install <name>@<marketplace>`が、確認なしで即座にユーザースコープにインストールされるように",
+      "body": "v2.1.339（12/7）で、`/plugin install <name>@<marketplace>`の形式でプラグイン名とマーケットプレイスを指定すると、確認を挟まずユーザースコープへすぐにインストールされるようになった。",
+      "howto": [
+        "既知のマーケットプレイスからプラグインを入れる定型作業は、`/plugin install <プラグイン名>@<マーケットプレイス名>`で一発で済ませる。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "起動中のセッションが、`/reload-plugins`なしで新規インストールのプラグインを読み込むように",
+      "body": "v2.1.339（12/7）で、セッションを開いたまま新しいプラグインをインストールした場合、これまで必要だった`/reload-plugins`の実行なしに、そのセッションで即座に使えるようになった。",
+      "howto": [
+        "作業中のセッションでプラグインを追加した直後は、`/reload-plugins`を打たずそのまま使ってみる。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
