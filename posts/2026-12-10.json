@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-10",
+  "headline": "v2.1.337（12/4）で`/plugin install`がgitアドレス直指定に対応し、実行中のスキルをバックグラウンドへ回せるように。v2.1.336（12/3）では`/help`のコマンド一覧が検索対応し、`BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`でAgent SDK・クラウドセッションのバックグラウンドシェルの既定タイムアウトを延長できるようになった。v2.1.335（12/3）では`Interrupt`フックイベントが追加され、ターンが誰（人・別セッション・システム）に中断されたかをフックから検知できる。v2.1.334（12/1）では`/code-review`がフォルダ単位のREVIEW.mdに対応した",
+  "lead": "直近のv2.1.334〜v2.1.337のchangelogから、まだ紹介していない実用的な変更をまとめた。プラグイン導入、スキルのバックグラウンド実行、`/help`検索、コードレビューのルールファイルが中心。",
+  "items": [
+    {
+      "category": "新機能",
+      "title": "`/plugin install <git address>`で、gitアドレスを直接指定してプラグインを即インストールできるように",
+      "body": "v2.1.337（12/4）で、ターミナルの`/plugin install`が`git@...`・`https://...`・`owner/repo`形式のアドレスをそのまま受け取れるようになった。これまではマーケットプレイス経由（`<name>@<marketplace>`）の指定が必要だったが、GitHub上の任意のプラグインリポジトリを見つけたら、マーケットプレイス登録を待たずにその場で試せる。",
+      "howto": [
+        "試したいプラグインのリポジトリが見つかったら、`/plugin install owner/repo`（または`https://github.com/owner/repo`）とそのまま打つ。",
+        "社内限定のプライベートリポジトリでも`git@`形式のSSHアドレスを渡せば同様に動く。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "実行中のスキルを「バックグラウンドで実行」に切り替えられるように",
+      "body": "v2.1.337（12/4）で、Desktop・クラウド・Remote Controlのセッションにおいて、実行中のスキルに「Run in background」操作が追加された（サードパーティプロバイダーでは利用不可）。時間のかかるスキルを会話から外してバックグラウンドに回せる。逆にバックグラウンド化させたくないスキルは、frontmatterに`background: false`と書いておけば常に会話内に残る。",
+      "howto": [
+        "長時間かかるスキルを動かしている最中にDesktop・クラウド・Remote Controlで「Run in background」を選び、他の作業を並行して進める。",
+        "常に会話内で完結させたい自作スキルには、frontmatterに`background: false`を追加しておく。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "`/help`のコマンド一覧が検索対応に",
+      "body": "v2.1.336（12/3）で、`/help`が表示するコマンド一覧に検索機能が加わった。検索欄はボックス表示から1行表示に変わっている。コマンド名を覚えていなくても、キーワードで目的のコマンドを探せる。",
+      "howto": [
+        "`/help`を開いたら、そのまま目的のキーワード（例: `review`や`plugin`）を入力してコマンドを絞り込む。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "`/code-review`が、上位フォルダのREVIEW.mdもまとめて参照するように",
+      "body": "v2.1.334（12/1）で、`/code-review`がフォルダ単位のREVIEW.mdに対応した。レビュー対象ファイルから見て上位にあるフォルダのREVIEW.mdも合わせて読み込まれるため、モノレポでディレクトリごとに異なるレビュー基準を置いても、ローカルレビューがそれらをすべて反映する。",
+      "howto": [
+        "モノレポの各パッケージ・サービスのディレクトリ直下にREVIEW.mdを置いて、そのディレクトリ固有のレビュー観点（命名規則・禁止パターンなど）を書いておく。",
+        "`/code-review`を実行すると、対象ファイルの親ディレクトリを遡って見つかったREVIEW.mdが自動的に効く。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "`BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`で、Agent SDK・クラウドセッションのバックグラウンドシェルの既定タイムアウトを延長できるように",
+      "body": "v2.1.336（12/3）で追加された環境変数。Agent SDKやクラウドセッションでBashをバックグラウンド実行する際の既定タイムアウトを、この変数で長くできる。フォアグラウンド実行のタイムアウトには影響しない。長時間かかるビルドやテストをバックグラウンドで動かすAgent SDKベースの自作ツールで、タイムアウトによる中断を避けられる。",
+      "howto": [
+        "Agent SDKやクラウドセッションで長めのバックグラウンドコマンドを頻繁に打ち切られる場合、環境変数`BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`にミリ秒で長めの値を設定する。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "新機能",
+      "title": "`Interrupt`フックイベントが追加。誰がターンを止めたかをフックから判定できるように",
+      "body": "v2.1.335（12/3）で、ターンが中断されたときに発火する`Interrupt`フックイベントが追加された。人が止めたのか、別セッションが止めたのか、システムが止めたのかをフック側で区別できる。中断のたびにログを残したり、特定の中断元のときだけ後処理を走らせたりするフックを書けるようになった。",
+      "howto": [
+        "`.claude/settings.json`のhooksに`Interrupt`イベントのエントリを追加すると、中断の主体（人・別セッション・システム）を受け取って分岐処理ができる。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
