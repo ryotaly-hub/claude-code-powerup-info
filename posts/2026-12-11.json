@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-11",
+  "headline": "v2.1.345（12/10）で`/workflows`から失敗・停止したワークフローを再開できるようになり、`/release-notes`は検索対応の`/changelog`に改称。同バージョンでauto modeがスキル・コマンド・サブエージェントのフックからの承認を無視するようになった。v2.1.341（12/9）ではサンドボックス実行時に保存済みSSH・クラウド認証情報をデフォルトで読めなくなり、auto modeが停止できるのは自分が起動したプログラムのみに。npm経由インストールでNode.js 18/20環境に古いビルドが入る不具合も修正",
+  "lead": "直近のv2.1.341・v2.1.345のchangelogから、まだ紹介していない実用的な変更をまとめた。ワークフローの再開、コマンド改称、auto modeの承認・停止の挙動変更、サンドボックスの認証情報扱いが中心。",
+  "items": [
+    {
+      "category": "ワークフロー",
+      "title": "失敗・停止したワークフローを`/workflows`から再開できるように",
+      "body": "v2.1.345（12/10）で、`/workflows`画面で対象のワークフローを選び`p`キーを押すと、失敗したワークフローや自分で停止したワークフローを再開できるようになった。すでに完了しているエージェントは再実行されず、未完了だった箇所から続きが走る。多数のサブエージェントを動かすワークフローの途中でエラーや中断が起きても、最初からやり直す必要がなくなった。",
+      "howto": [
+        "`/workflows`を開き、失敗または停止状態のワークフローを選んで`p`を押すと、完了済みエージェントの再実行なしで続きから再開する。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "新機能",
+      "title": "`/release-notes`が検索対応の`/changelog`に改称",
+      "body": "v2.1.345（12/10）で、`/release-notes`コマンドが`/changelog`に改称された。旧名も引き続き使えるが、新しいコマンドは自分が最後に更新した時点からの変更点を表示し、キーワードで検索もできる。毎回全履歴を読み返さなくても、自分の未確認分だけを素早く追える。",
+      "howto": [
+        "`/changelog`を実行すると、自分が最後に更新してから入った変更だけが表示される。続けてキーワードを入力すると該当項目に絞り込める。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "auto modeが、スキル・コマンド・サブエージェントのフックからの承認を無視するように",
+      "body": "v2.1.345（12/10）で、auto modeの挙動が変わった。スキル・コマンド・サブエージェントに付随するフックが出す承認は無視されるようになり、ユーザー・プロジェクトの`settings.json`やプラグインのフックからの承認だけが引き続き有効になる。スキル側のフックで権限を自動承認する作りにしていた場合、auto mode下では効かなくなる。",
+      "howto": [
+        "自作スキル・コマンドのフックで許可を自動化していた処理がauto modeで効かなくなったら、その承認ロジックをプロジェクト／ユーザーの`settings.json`かプラグインのフックに移す。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "サンドボックス実行時、保存済みSSH・クラウド認証情報をデフォルトで読めなくなった",
+      "body": "v2.1.341（12/9）で、サンドボックス化されたコマンドはデフォルトで保存済みのSSHキーやクラウドCLIのログイン情報を読めなくなった。個別のパスだけ許可したい場合は`sandbox.filesystem.allowRead`に追加し、サンドボックス自体を無効化したい場合は`sandbox.credentials.preset`を`\"none\"`に設定する。サンドボックスモードでgit pushやクラウドCLIが急に認証エラーになったら、この変更が原因のことがある。",
+      "howto": [
+        "サンドボックス実行中にgit pushやgcloud・aws等のCLIが認証エラーになったら、必要なパスを`sandbox.filesystem.allowRead`に追加するか、`sandbox.credentials.preset: \"none\"`を設定する。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "auto modeが停止できるのは、自分が起動したプログラムだけに",
+      "body": "v2.1.341（12/9）で、auto modeの動作が変わり、Claudeが停止できるのは自分自身が起動したプログラムに限られるようになった。すでに動いていた開発サーバーなど、自分が起動していないプロセスを止めたい場合は、明示的にそう指示する必要がある。",
+      "howto": [
+        "自分で起動していないdevサーバーやプロセスを止めてほしいときは、「〇〇のプロセスを停止して」と明示的に依頼する。auto modeは黙って既存プロセスを止めなくなった。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "npm経由インストールで、Node.js 18/20環境に古いビルドが入る不具合を修正",
+      "body": "v2.1.345（12/10）で、npmで`claude-code`をインストールした際にNode.js 18・20環境だと2026年6月のビルド（v2.1.197）が入ってしまう不具合が修正された。バージョンを明示的に指定していない場合に発生していた問題で、最新機能やこの号で紹介した変更が反映されないまま使っていた可能性がある。",
+      "howto": [
+        "npmでインストール・更新する際は`npm install -g @anthropic-ai/claude-code@latest`のようにバージョンを明示するか、一度アンインストールしてv2.1.345以降を入れ直し、実際のバージョンを`claude --version`で確認する。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
