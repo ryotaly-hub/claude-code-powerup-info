@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2.1.346（12/11）でmacOSサンドボックス内でのgitリポジトリclone・初期化が`sandbox.allowNewRepositories`で許可可能になり、Linuxサンドボックスは`PATH`上の他バージョンではなくシステムの`bwrap`・`socat`を使うようになった（breaking change）。バックグラウンドMCPツールの結果が5万文字を超えるとファイル保存に切り替わり、`claude mcp get`はシークレットのheader・env値を`[REDACTED]`表示するように。`claude -p`はスキル・カスタムコマンドのプロンプト構築に失敗すると終了コード1を返すようになった｜Claude code の PowerUP info</title>
+<meta name="description" content="undefined">
+<meta property="og:title" content="v2.1.346（12/11）でmacOSサンドボックス内でのgitリポジトリclone・初期化が`sandbox.allowNewRepositories`で許可可能になり、Linuxサンドボックスは`PATH`上の他バージョンではなくシステムの`bwrap`・`socat`を使うようになった（breaking change）。バックグラウンドMCPツールの結果が5万文字を超えるとファイル保存に切り替わり、`claude mcp get`はシークレットのheader・env値を`[REDACTED]`表示するように。`claude -p`はスキル・カスタムコマンドのプロンプト構築に失敗すると終了コード1を返すようになった｜Claude code の PowerUP info">
+<meta property="og:description" content="undefined">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.84</p>
+      <div class="article__head">
+        <span class="chip">2026.12.12</span>
+        <h1>v2.1.346（12/11）でmacOSサンドボックス内でのgitリポジトリclone・初期化が`sandbox.allowNewRepositories`で許可可能になり、Linuxサンドボックスは`PATH`上の他バージョンではなくシステムの`bwrap`・`socat`を使うようになった（breaking change）。バックグラウンドMCPツールの結果が5万文字を超えるとファイル保存に切り替わり、`claude mcp get`はシークレットのheader・env値を`[REDACTED]`表示するように。`claude -p`はスキル・カスタムコマンドのプロンプト構築に失敗すると終了コード1を返すようになった</h1>
+        <div class="article__date">2026年12月12日(土)公開 ／ VOL.84</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#c2410c 0%,#f0a02b 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.84</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.12</div>
+      </div></div>
+      <p class="lead">undefined</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">macOSサンドボックスで`sandbox.allowNewRepositories`を有効にすると、サンドボックス内のコマンドからgitリポジトリをclone・初期化できるように</a></li><li><a href="#item-2">Linuxサンドボックスが、`PATH`上の他バージョンではなくシステムの`bwrap`・`socat`を使うようになった（breaking change）</a></li><li><a href="#item-3">バックグラウンドMCPツールの結果が5万文字を超えると自動でファイル保存に切り替わる</a></li><li><a href="#item-4">`claude mcp get`が、登録済みMCPサーバーのシークレットなheader・env値を`[REDACTED]`表示するように</a></li><li><a href="#item-5">`claude -p`が、スキル・カスタムコマンドのプロンプト構築に失敗すると終了コード1を返すように</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">新機能</span>
+      <h2>macOSサンドボックスで`sandbox.allowNewRepositories`を有効にすると、サンドボックス内のコマンドからgitリポジトリをclone・初期化できるように</h2>
+      <p>これまでサンドボックス実行時はプロジェクト内に新しいgitリポジトリを作る操作（<code>git clone</code>や<code>git init</code>）がブロックされていた。v2.1.346でmacOS向けの設定<code>sandbox.allowNewRepositories</code>が追加され、これを有効にするとサンドボックス内のコマンドからプロジェクト内に新規リポジトリをclone・作成できるようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>settings.json</code>（または managed settings）に <code>&quot;sandbox&quot;: { &quot;allowNewRepositories&quot;: true }</code> を追加する</li><li>サブモジュールやテンプレートリポジトリをサンドボックス実行中にcloneするワークフローで使う</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">注意点</span>
+      <h2>Linuxサンドボックスが、`PATH`上の他バージョンではなくシステムの`bwrap`・`socat`を使うようになった（breaking change）</h2>
+      <p>v2.1.346で、Linux版サンドボックスの挙動が変更された。これまでは<code>PATH</code>上で最初に見つかった<code>bwrap</code>（bubblewrap）や<code>socat</code>が使われていたが、今後はシステムにインストールされたものが優先して使われる。公式に破壊的変更（breaking change）として明記されている。独自ビルドの<code>bwrap</code>・<code>socat</code>を<code>PATH</code>に通して使っていた環境では、サンドボックス実行時の挙動が変わる可能性がある。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>カスタムビルドの<code>bwrap</code>/<code>socat</code>に依存したサンドボックス設定をしている場合は、アップデート後に<code>claude doctor</code>でサンドボックスの動作を確認する</li><li>システムパッケージ側の<code>bubblewrap</code>・<code>socat</code>のバージョンが古い場合は先にOS側を更新しておく</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">ワークフロー</span>
+      <h2>バックグラウンドMCPツールの結果が5万文字を超えると自動でファイル保存に切り替わる</h2>
+      <p>v2.1.346で、バックグラウンドで実行したMCPツールの結果が50,000文字を超える場合、その場に出力する代わりにファイルへ保存されるようになった。長いログやダンプを返すMCPツールをバックグラウンドで動かしていても、コンテキストを圧迫しにくくなる。上限はツール側の設定で変更できる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>MCPサーバー側のツール定義で<code>anthropic/maxResultSizeChars</code>を指定すると、ファイル保存に切り替わる閾値（上限）を個別に上げられる</li><li>長大な結果を返す自作MCPツールをバックグラウンド実行で使う場合は、保存先ファイルのパスが結果に含まれる前提でハンドリングする</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">Tips</span>
+      <h2>`claude mcp get`が、登録済みMCPサーバーのシークレットなheader・env値を`[REDACTED]`表示するように</h2>
+      <p>v2.1.346で<code>claude mcp get</code>の出力が変わり、MCPサーバー設定に含まれるシークレットなHTTPヘッダーや環境変数の値は実際の値ではなく<code>[REDACTED]</code>と表示されるようになった。画面共有や録画をしながらMCPサーバーの設定を確認する場面でも、トークンやAPIキーをそのまま表示してしまう事故を防げる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>設定確認時は<code>claude mcp get &lt;server名&gt;</code>をそのまま使ってよい。値そのものを見たい場合は設定ファイル（<code>.mcp.json</code>など）を直接開く必要がある</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">注意点</span>
+      <h2>`claude -p`が、スキル・カスタムコマンドのプロンプト構築に失敗すると終了コード1を返すように</h2>
+      <p>v2.1.346で、ヘッドレスモード（<code>claude -p</code>）実行中にスキルやカスタムコマンドのプロンプト構築（frontmatter読み込みなど）が失敗した場合、これまでは終了コード0（成功扱い）で処理が続いていたが、終了コード1（失敗）を返すように変更された。CIやスクリプトから<code>claude -p</code>を呼び出し、終了コードで成否判定している場合は挙動が変わる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>CI上で<code>claude -p</code>の終了コードを見てパイプラインを分岐させている場合、スキル・カスタムコマンド読み込み失敗がこれまで検知されていなかった可能性があるので、最新版への更新後にジョブの成否判定を見直す</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-11.html">v2.1.345（12/10）で`/workflows`から失敗・停止したワークフローを再開できるようになり、`/release-notes`は検索対応の`/changelog`に改称。同バージョンでauto modeがスキル・コマンド・サブエージェントのフックからの承認を無視するようになった。v2.1.341（12/9）ではサンドボックス実行時に保存済みSSH・クラウド認証情報をデフォルトで読めなくなり、auto modeが停止できるのは自分が起動したプログラムのみに。npm経由インストールでNode.js 18/20環境に古いビルドが入る不具合も修正</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
