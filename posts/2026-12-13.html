@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2.1.339（12/7）で`/effort`を引数なしで実行するとモデルピッカーが開くようになり、v2.1.345（12/10）ではフルスクリーン表示でのシフトクリックによるテキスト選択に対応した。v2.1.346（12/11）ではmacOS組み込みの`rg`が`~/Library/Containers`・`~/Library/Group Containers`をスキップしてホームフォルダ検索時の確認ダイアログが減り、クラウドセッションはネットワーク設定がブロックしたサイトの代わりに許可済みの公式ソースを使うように。v2.1.340（12/8）ではWindowsのBashツールのバックスラッシュの扱いがGit Bash準拠になり、v2.1.337（12/4）では`allowedMcpServers`が組み込みのArtifactsサーバーをブロックしなくなった｜Claude code の PowerUP info</title>
+<meta name="description" content="直近のv2.1.337〜v2.1.346のchangelogから、これまでの号で紹介していない実用的な変更をまとめた。モデルピッカーの開き方、テキスト選択、macOSの確認ダイアログ軽減、Windows・MCPサーバー関連の変更が中心。">
+<meta property="og:title" content="v2.1.339（12/7）で`/effort`を引数なしで実行するとモデルピッカーが開くようになり、v2.1.345（12/10）ではフルスクリーン表示でのシフトクリックによるテキスト選択に対応した。v2.1.346（12/11）ではmacOS組み込みの`rg`が`~/Library/Containers`・`~/Library/Group Containers`をスキップしてホームフォルダ検索時の確認ダイアログが減り、クラウドセッションはネットワーク設定がブロックしたサイトの代わりに許可済みの公式ソースを使うように。v2.1.340（12/8）ではWindowsのBashツールのバックスラッシュの扱いがGit Bash準拠になり、v2.1.337（12/4）では`allowedMcpServers`が組み込みのArtifactsサーバーをブロックしなくなった｜Claude code の PowerUP info">
+<meta property="og:description" content="直近のv2.1.337〜v2.1.346のchangelogから、これまでの号で紹介していない実用的な変更をまとめた。モデルピッカーの開き方、テキスト選択、macOSの確認ダイアログ軽減、Windows・MCPサーバー関連の変更が中心。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.85</p>
+      <div class="article__head">
+        <span class="chip">2026.12.13</span>
+        <h1>v2.1.339（12/7）で`/effort`を引数なしで実行するとモデルピッカーが開くようになり、v2.1.345（12/10）ではフルスクリーン表示でのシフトクリックによるテキスト選択に対応した。v2.1.346（12/11）ではmacOS組み込みの`rg`が`~/Library/Containers`・`~/Library/Group Containers`をスキップしてホームフォルダ検索時の確認ダイアログが減り、クラウドセッションはネットワーク設定がブロックしたサイトの代わりに許可済みの公式ソースを使うように。v2.1.340（12/8）ではWindowsのBashツールのバックスラッシュの扱いがGit Bash準拠になり、v2.1.337（12/4）では`allowedMcpServers`が組み込みのArtifactsサーバーをブロックしなくなった</h1>
+        <div class="article__date">2026年12月13日(日)公開 ／ VOL.85</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f172a 0%,#475569 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.85</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.13</div>
+      </div></div>
+      <p class="lead">直近のv2.1.337〜v2.1.346のchangelogから、これまでの号で紹介していない実用的な変更をまとめた。モデルピッカーの開き方、テキスト選択、macOSの確認ダイアログ軽減、Windows・MCPサーバー関連の変更が中心。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">`/effort`を引数なしで実行すると、モデルピッカーが開くように</a></li><li><a href="#item-2">macOS: 組み込みの`rg`が`~/Library/Containers`等をスキップし、確認ダイアログが減る</a></li><li><a href="#item-3">Windows: Bashツールのバックスラッシュの扱いがGit Bash準拠に変更</a></li><li><a href="#item-4">フルスクリーン表示で、シフトクリックによるテキスト選択に対応</a></li><li><a href="#item-5">`allowedMcpServers`が、組み込みのArtifactsサーバーをブロックしなくなった</a></li><li><a href="#item-6">クラウドセッションが、ネットワーク制限時に許可済みの公式ソースへ自動で切り替えるように</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">Tips</span>
+      <h2>`/effort`を引数なしで実行すると、モデルピッカーが開くように</h2>
+      <p>v2.1.339（12/7）で、<code>/effort</code>を引数を付けずに実行したときの動きが変わった。モデルピッカーが開き、そこからモデルとエフォートレベルをまとめて選び直せる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>エフォートレベルを変えたいときは、<code>/effort low</code>のように直接指定しなくても、<code>/effort</code>だけ打ってピッカーから選べる。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">Tips</span>
+      <h2>macOS: 組み込みの`rg`が`~/Library/Containers`等をスキップし、確認ダイアログが減る</h2>
+      <p>v2.1.346（12/11）で、macOS版のホームフォルダ全体検索から<code>~/Library/Containers</code>と<code>~/Library/Group Containers</code>が除外されるようになった。これらはサンドボックス化されたアプリの保管領域で、ここを読み取るとmacOSが「他のアプリのデータへのアクセス」確認を出していた。除外によってこの確認が出にくくなる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>macOSで<code>~</code>配下を広く検索するGrep操作をしても、以前より「他のアプリのデータにアクセスしますか」のダイアログが出にくくなった、という前提で作業できる。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">注意点</span>
+      <h2>Windows: Bashツールのバックスラッシュの扱いがGit Bash準拠に変更</h2>
+      <p>v2.1.340（12/8）で、WindowsでBashツールを使うときのバックスラッシュ（<code>\</code>）の解釈が、Git Bashの挙動に合わせて変更された。パスの書き方によって、これまでと解釈結果が変わる可能性がある。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>Windows上でBashツールに<code>\</code>を含むパスを渡すコマンドを書いているなら、挙動が変わっていないか一度動かして確認する。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">Tips</span>
+      <h2>フルスクリーン表示で、シフトクリックによるテキスト選択に対応</h2>
+      <p>v2.1.345（12/10）で、フルスクリーンレンダリングモードでシフトクリックによる範囲選択ができるようになった。クリックで選択開始位置を決め、Shiftを押しながら別の位置をクリックすると、その間を選択範囲にできる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>フルスクリーン表示中に出力をコピーしたいときは、開始位置をクリックしてから終了位置をShift+クリックすると範囲選択できる。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">エコシステム</span>
+      <h2>`allowedMcpServers`が、組み込みのArtifactsサーバーをブロックしなくなった</h2>
+      <p>v2.1.337（12/4）で、<code>allowedMcpServers</code>により利用可能なMCPサーバーを絞り込んでいる環境でも、組み込みのArtifactsサーバーは自動的に許可対象になった。これまでは明示的にリストへ追加しないとArtifacts機能がブロックされていた。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>allowedMcpServers</code>でMCPサーバーを制限している設定でも、Artifacts機能を使うための個別追加は不要になった。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">ワークフロー</span>
+      <h2>クラウドセッションが、ネットワーク制限時に許可済みの公式ソースへ自動で切り替えるように</h2>
+      <p>v2.1.346（12/11）で、クラウドセッションの実行環境でネットワーク設定が特定サイトへのアクセスをブロックしている場合、Claudeは同じ情報を得られる許可済みの公式ソースを代わりに使うか、そのサイトを許可するようユーザーに尋ねるようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>組織のネットワークポリシーでアクセス制限のあるクラウドセッションでも、ブロックされたサイトの代わりに公式ドキュメントなど別ソースから情報を拾ってくれるようになったため、以前より作業が止まりにくい。</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-12.html">v2.1.346（12/11）でmacOSサンドボックス内でのgitリポジトリclone・初期化が`sandbox.allowNewRepositories`で許可可能になり、Linuxサンドボックスは`PATH`上の他バージョンではなくシステムの`bwrap`・`socat`を使うようになった（breaking change）。バックグラウンドMCPツールの結果が5万文字を超えるとファイル保存に切り替わり、`claude mcp get`はシークレットのheader・env値を`[REDACTED]`表示するように。`claude -p`はスキル・カスタムコマンドのプロンプト構築に失敗すると終了コード1を返すようになった</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

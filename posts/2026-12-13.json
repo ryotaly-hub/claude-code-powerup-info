@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-13",
+  "headline": "v2.1.339（12/7）で`/effort`を引数なしで実行するとモデルピッカーが開くようになり、v2.1.345（12/10）ではフルスクリーン表示でのシフトクリックによるテキスト選択に対応した。v2.1.346（12/11）ではmacOS組み込みの`rg`が`~/Library/Containers`・`~/Library/Group Containers`をスキップしてホームフォルダ検索時の確認ダイアログが減り、クラウドセッションはネットワーク設定がブロックしたサイトの代わりに許可済みの公式ソースを使うように。v2.1.340（12/8）ではWindowsのBashツールのバックスラッシュの扱いがGit Bash準拠になり、v2.1.337（12/4）では`allowedMcpServers`が組み込みのArtifactsサーバーをブロックしなくなった",
+  "lead": "直近のv2.1.337〜v2.1.346のchangelogから、これまでの号で紹介していない実用的な変更をまとめた。モデルピッカーの開き方、テキスト選択、macOSの確認ダイアログ軽減、Windows・MCPサーバー関連の変更が中心。",
+  "items": [
+    {
+      "category": "Tips",
+      "title": "`/effort`を引数なしで実行すると、モデルピッカーが開くように",
+      "body": "v2.1.339（12/7）で、`/effort`を引数を付けずに実行したときの動きが変わった。モデルピッカーが開き、そこからモデルとエフォートレベルをまとめて選び直せる。",
+      "howto": [
+        "エフォートレベルを変えたいときは、`/effort low`のように直接指定しなくても、`/effort`だけ打ってピッカーから選べる。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "macOS: 組み込みの`rg`が`~/Library/Containers`等をスキップし、確認ダイアログが減る",
+      "body": "v2.1.346（12/11）で、macOS版のホームフォルダ全体検索から`~/Library/Containers`と`~/Library/Group Containers`が除外されるようになった。これらはサンドボックス化されたアプリの保管領域で、ここを読み取るとmacOSが「他のアプリのデータへのアクセス」確認を出していた。除外によってこの確認が出にくくなる。",
+      "howto": [
+        "macOSで`~`配下を広く検索するGrep操作をしても、以前より「他のアプリのデータにアクセスしますか」のダイアログが出にくくなった、という前提で作業できる。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "Windows: Bashツールのバックスラッシュの扱いがGit Bash準拠に変更",
+      "body": "v2.1.340（12/8）で、WindowsでBashツールを使うときのバックスラッシュ（`\\`）の解釈が、Git Bashの挙動に合わせて変更された。パスの書き方によって、これまでと解釈結果が変わる可能性がある。",
+      "howto": [
+        "Windows上でBashツールに`\\`を含むパスを渡すコマンドを書いているなら、挙動が変わっていないか一度動かして確認する。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "フルスクリーン表示で、シフトクリックによるテキスト選択に対応",
+      "body": "v2.1.345（12/10）で、フルスクリーンレンダリングモードでシフトクリックによる範囲選択ができるようになった。クリックで選択開始位置を決め、Shiftを押しながら別の位置をクリックすると、その間を選択範囲にできる。",
+      "howto": [
+        "フルスクリーン表示中に出力をコピーしたいときは、開始位置をクリックしてから終了位置をShift+クリックすると範囲選択できる。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "`allowedMcpServers`が、組み込みのArtifactsサーバーをブロックしなくなった",
+      "body": "v2.1.337（12/4）で、`allowedMcpServers`により利用可能なMCPサーバーを絞り込んでいる環境でも、組み込みのArtifactsサーバーは自動的に許可対象になった。これまでは明示的にリストへ追加しないとArtifacts機能がブロックされていた。",
+      "howto": [
+        "`allowedMcpServers`でMCPサーバーを制限している設定でも、Artifacts機能を使うための個別追加は不要になった。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "クラウドセッションが、ネットワーク制限時に許可済みの公式ソースへ自動で切り替えるように",
+      "body": "v2.1.346（12/11）で、クラウドセッションの実行環境でネットワーク設定が特定サイトへのアクセスをブロックしている場合、Claudeは同じ情報を得られる許可済みの公式ソースを代わりに使うか、そのサイトを許可するようユーザーに尋ねるようになった。",
+      "howto": [
+        "組織のネットワークポリシーでアクセス制限のあるクラウドセッションでも、ブロックされたサイトの代わりに公式ドキュメントなど別ソースから情報を拾ってくれるようになったため、以前より作業が止まりにくい。"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
