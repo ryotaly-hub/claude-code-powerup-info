@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-14",
+  "headline": "v2.1.345（12/10）でplan modeの挙動が変わり、ClaudeがExplore・Planエージェントを使うか自動判断するように。v2.1.340（12/8）ではaccept editsモードが`mv`実行前に毎回確認を求めるようになり（破壊的変更）、managed settingsに組織全体でeffortレベルを固定する`lockedEffortLevel`が追加された。v2.1.341（12/9）では`claude -p`が別アカウント・APIキーでのセッション継続前に一時停止するようになり、v2.1.346（12/11）では`claude plugin uninstall`がプラグインの未削除シークレットについて警告するように。v2.1.339（12/7）ではBedrock・Vertex・Foundry向け`/model`にHaiku 5.5が追加された",
+  "lead": "plan modeの自動化とaccept editsモードの破壊的変更、CI向けの地味だが見落とすと止まる変更が中心の号。",
+  "items": [
+    {
+      "category": "ワークフロー",
+      "title": "plan modeがExplore・Planエージェントを使うか自動判断するように",
+      "body": "v2.1.345（12/10）で、plan modeの挙動が変わった。これまでplan modeに入ると常にExploreエージェントとPlanエージェントが順番に動いていたが、どちらを使うかをClaudeが都度判断するようになった。あわせて、Claudeが「approachが不明確なとき」だけplan mode自体を提案するようになり、方針が明確な作業では提案されなくなった。",
+      "howto": [
+        "作業内容が明確なときにClaudeからplan modeの提案が来なくなっても、無理に`/plan`を使う必要はない",
+        "設計方針が固まっていない作業では、Claudeからplan modeの提案があったらそれに従うのが効率的",
+        "Explore・Planエージェントの起動が省かれるケースが増えるため、簡単な計画はこれまでより短時間で返ってくる"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.345)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "accept editsモードが`mv`実行前に毎回確認を求めるように（破壊的変更）",
+      "body": "v2.1.340（12/8）で、accept editsモードは`mv`コマンドを実行する前に毎回確認を求めるようになった。ヘッドレス実行・バックグラウンドセッション・スケジュールタスクでaccept editsモードを使っている場合、この確認待ちでそのまま止まってしまう。",
+      "howto": [
+        "自動実行でaccept editsモード中に`mv`を使うワークフローがあるなら、設定の`permissions.allow`に`Bash(mv *)`のようなallowルールを追加しておく",
+        "12/8以降、CIやスケジュールタスクで`mv`を含む処理が確認待ちで止まっていないか確認する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.340)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "`claude -p`が別アカウント・APIキーでのセッション継続前に一時停止するように",
+      "body": "v2.1.341（12/9、順次展開中）で、`claude -p`は起動時と異なるアカウントやAPIキーでセッションを継続しようとすると、確認のため一時停止するようになった。",
+      "howto": [
+        "CIや自動化スクリプトで複数アカウント・APIキーを切り替えながら`claude -p`を使っているなら、`--allow-account-switch`フラグを付けるか、環境変数`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1`を設定して継続を許可する",
+        "何も対処しないと、アカウントが変わるたびにスクリプトが止まる可能性があるため、該当する運用がないか確認する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.341)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "`claude plugin uninstall`がプラグインの未削除シークレットについて警告するように",
+      "body": "v2.1.346（12/11）で、`claude plugin uninstall`や`/plugin`を実行したとき、そのプラグインが保存していたオプションやシークレットが削除されていない可能性がある場合に警告が表示されるようになった。",
+      "howto": [
+        "プラグインをアンインストールしたら、この警告が出ていないか確認する",
+        "警告が出た場合は、画面に表示される次の手順（設定ファイルや保存済み認証情報の手動削除など）に従う"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.346)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "新機能",
+      "title": "Bedrock・Vertex・Foundry向け`/model`にHaiku 5.5が追加",
+      "body": "v2.1.339（12/7）で、Amazon Bedrock・Google Vertex AI・Microsoft Foundry経由のClaude Codeで、`/model`からHaiku 5.5を選べるようになった。",
+      "howto": [
+        "Bedrock・Vertex・Foundry経由でClaude Codeを使っているなら、`/model`を開いてHaiku 5.5が一覧に出ているか確認する",
+        "軽量なサブタスクをHaiku系モデルに振っている場合、5.5への切り替えを検討する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.339)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "managed settingsに組織全体でeffortレベルを固定する`lockedEffortLevel`が追加",
+      "body": "v2.1.340（12/8）で、managed settingsに`lockedEffortLevel`が追加され、組織の管理者がメンバー全員のeffortレベル（モデルの思考の深さの設定）を一括で固定できるようになった。",
+      "howto": [
+        "組織でeffortレベルを統一したい管理者は、managed settingsに`lockedEffortLevel`を設定する",
+        "導入するとメンバー側のeffort設定が一括管理下に置かれるため、適用前にチームへ周知しておく"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.340)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
