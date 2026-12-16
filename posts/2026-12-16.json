@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-16",
+  "headline": "v2.1.347（12/14）でMCPサーバーの長時間ジョブに対応する「MCP Tasks」が追加され、`/eval-builder`（β、有料プラン）で`/code-review`の精度を過去PRで検証できるようになった。同バージョンでMCPサーバー由来のSkills（β）がBedrock・Vertex・Foundryでも使えるようになり、VS Code拡張には`claudeCode.transcriptWidth`設定と「Show older messages」ボタンが追加された。`/logout`・`claude auth logout`は失効できなかったMCPサーバーのログインを警告するようになり、Claude Code on the webには複数ファイルをまとめて落とせる「Download all」ボタンが追加された",
+  "lead": "今号はMCPサーバーまわりの強化と、地味だが運用上見逃せない変更をまとめた。長時間ジョブに対応するMCP Tasks、`/code-review`のチューニングを検証できる`/eval-builder`、ログアウト時のMCPセッション警告などを扱う。",
+  "items": [
+    {
+      "category": "新機能",
+      "title": "MCPサーバーの長時間ツールコールに対応する「MCP Tasks」が追加",
+      "body": "v2.1.347（12/14）で、MCPサーバーが返す長時間実行タスクに Claude Code が対応した。サーバーがジョブIDをすぐに返し、Claude Code側が完了をポーリングする仕組みのため、重い処理の途中でタイムアウトにより打ち切られることがなくなる。",
+      "howto": [
+        "対応済みのMCPサーバーを使っていれば、ユーザー側の操作は特に不要。",
+        "無効化したい場合は環境変数 `CLAUDE_CODE_DISABLE_MCP_TASKS=1` を設定する。"
+      ],
+      "links": [
+        { "label": "Changelog – v2.1.347 (Dec 14, 2026)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "新機能",
+      "title": "`/eval-builder`（β、有料プラン）で`/code-review`の精度を過去PRで検証可能に",
+      "body": "v2.1.347（12/14）で、有料プラン向けにベータ公開された`/eval-builder`は、過去のプルリクエストを使って`/code-review`の挙動をテストし、`REVIEW.md`を変更した場合に指摘の質が実際に上がったかをベースラインと比較できるコマンド。",
+      "howto": [
+        "`REVIEW.md`をチューニングしたら、本番投入前に`/eval-builder`で過去PRへの指摘精度がどう変わるかを確認する。"
+      ],
+      "links": [
+        { "label": "Changelog – v2.1.347 (Dec 14, 2026)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "MCPサーバー由来のSkills（β）がBedrock・Vertex・Foundryでも利用可能に",
+      "body": "v2.1.347（12/14）で、MCPサーバーが提供するSkills（β）が、Bedrock・Vertex・Foundryなど他クラウド経由でも使えるようになった。ただし`claude -p`では、管理者が`disableDirectMcpSkills`を`false`に設定していない限り利用できない。",
+      "howto": [
+        "Bedrock/Vertex/Foundry環境で`claude -p`からMCPサーバーのSkillsを使いたい場合は、管理者に`disableDirectMcpSkills: false`の設定を依頼する。"
+      ],
+      "links": [
+        { "label": "Changelog – v2.1.347 (Dec 14, 2026)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "VS Code拡張に`claudeCode.transcriptWidth`設定と「Show older messages」ボタンが追加",
+      "body": "v2.1.347（12/14）でVS Code拡張に、トランスクリプトの表示幅を固定できる`claudeCode.transcriptWidth`設定、過去メッセージをまとめて読み込む「Show older messages」ボタン、セッション履歴のDeleteボタンが追加された。",
+      "howto": [
+        "横に広いエディタレイアウトでチャット欄が間延びする場合、`claudeCode.transcriptWidth`を設定して読みやすい幅に固定する。"
+      ],
+      "links": [
+        { "label": "Changelog – v2.1.347 (Dec 14, 2026)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "`/logout`・`claude auth logout`が、失効できなかったMCPサーバーのログインを警告するように",
+      "body": "v2.1.347（12/14）で、`/logout`や`claude auth logout`を実行したとき、連携しているMCPサーバー側のログインを失効できなかった場合に警告が表示されるようになった。",
+      "howto": [
+        "共有端末やCIランナーでログアウトする際は、この警告が出ていないか確認し、出ていればMCPサーバー側のセッションも個別に取り消す。"
+      ],
+      "links": [
+        { "label": "Changelog – v2.1.347 (Dec 14, 2026)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "Claude Code on the webに、複数ファイルをまとめて落とせる「Download all」ボタンが追加",
+      "body": "v2.1.347（12/14）で、Claude Code on the webのセッションに、生成・アップロードされた複数ファイルを一括でダウンロードできる「Download all」ボタンが追加された。",
+      "howto": [
+        "ブラウザ上のセッションでClaudeが複数ファイルを出力したときは、1つずつ保存せず「Download all」でまとめて取得する。"
+      ],
+      "links": [
+        { "label": "Changelog – v2.1.347 (Dec 14, 2026)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
