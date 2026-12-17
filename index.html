@@ -29,22 +29,33 @@
 
   <div class="wrap">
     <section class="hero">
-      <a class="hero__thumb" href="posts/2026-12-16.html"><div class="thumb" style="background:linear-gradient(135deg,#0f6b52 0%,#57b894 100%)">
+      <a class="hero__thumb" href="posts/2026-12-17.html"><div class="thumb" style="background:linear-gradient(135deg,#4b2a7a 0%,#a35bd1 100%)">
         <div class="thumb__deco"></div>
-        <div class="thumb__issue">POWERUP INFO / VOL.88</div>
-        <div class="thumb__date" style="font-size:38px">2026.12.16</div>
+        <div class="thumb__issue">POWERUP INFO / VOL.89</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.17</div>
       </div></a>
       <div class="hero__body">
         <span class="chip">最新号</span>
-        <h1>v2.1.347（12/14）でMCPサーバーの長時間ジョブに対応する「MCP Tasks」が追加され、`/eval-builder`（β、有料プラン）で`/code-review`の精度を過去PRで検証できるようになった。同バージョンでMCPサーバー由来のSkills（β）がBedrock・Vertex・Foundryでも使えるようになり、VS Code拡張には`claudeCode.transcriptWidth`設定と「Show older messages」ボタンが追加された。`/logout`・`claude auth logout`は失効できなかったMCPサーバーのログインを警告するようになり、Claude Code on the webには複数ファイルをまとめて落とせる「Download all」ボタンが追加された</h1>
-        <p>今号はMCPサーバーまわりの強化と、地味だが運用上見逃せない変更をまとめた。長時間ジョブに対応するMCP Tasks、`/code-review`のチューニングを検証できる`/eval-builder`、ログアウト時のMCPセッション警告などを扱う。</p>
-        <a class="readmore" href="posts/2026-12-16.html">この号を読む</a>
+        <h1>v2.1.348（12/15）でauto memoryの`MEMORY.md`が「絶対に従うべき指示」としては扱われなくなり、厳格なルールは`CLAUDE.md`に書く必要が出てきた。同バージョンで`/code-review`はOpus 5.5・Fable（max以外のeffort）では見逃しバグを優先し軽微な指摘を隠すようになり（`--include-nits`等で復元可）、auto modeがブロックしたコマンドはパイプや`&amp;&amp;`を含んでいても「このセッションでは常に許可」を選べるように改善された。`xargs`経由のコマンドも許可ルールが対象プログラムを許可していれば直接実行されるよう緩和され、OpenTelemetryの使用量データにサードパーティプラグイン・Skill名が記録されるようになり（`OTEL_LOG_TOOL_DETAILS=0`で抑制可）、`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`で壊れた`~/.claude.json`を自動復旧できるようになった</h1>
+        <p>v2.1.348（12/15）のchangelogから、明日からの作業に直結する変更をまとめた。auto memoryとCLAUDE.mdの役割分担、`/code-review`の表示変更、auto modeの許可フロー改善、`xargs`回りの緩和、OpenTelemetryの可視性向上、壊れた設定ファイルの自動復旧が中心。</p>
+        <a class="readmore" href="posts/2026-12-17.html">この号を読む</a>
       </div>
     </section>
   </div>
   <div class="wrap">
     <div class="section-head"><h2>バックナンバー</h2><span>ARCHIVE</span></div>
     <div class="cards">
+      <a class="card" href="posts/2026-12-16.html">
+        <div class="card__thumb"><div class="thumb" style="background:linear-gradient(135deg,#0f6b52 0%,#57b894 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.88</div>
+        <div class="thumb__date">2026.12.16</div>
+      </div></div>
+        <span class="chip">VOL.88</span>
+        <div class="card__title">v2.1.347（12/14）でMCPサーバーの長時間ジョブに対応する「MCP Tasks」が追加され、`/eval-builder`（β、有料プラン）で`/code-review`の精度を過去PRで検証できるようになった。同バージョンでMCPサーバー由来のSkills（β）がBedrock・Vertex・Foundryでも使えるようになり、VS Code拡張には`claudeCode.transcriptWidth`設定と「Show older messages」ボタンが追加された。`/logout`・`claude auth logout`は失効できなかったMCPサーバーのログインを警告するようになり、Claude Code on the webには複数ファイルをまとめて落とせる「Download all」ボタンが追加された</div>
+        <p class="card__excerpt">今号はMCPサーバーまわりの強化と、地味だが運用上見逃せない変更をまとめた。長時間ジョブに対応するMCP Tasks、`/code-re…</p>
+        <div class="card__meta">2026年12月16日(水)</div>
+      </a>
       <a class="card" href="posts/2026-12-15.html">
         <div class="card__thumb"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
         <div class="thumb__deco"></div>

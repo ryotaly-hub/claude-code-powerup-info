@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2.1.348（12/15）でauto memoryの`MEMORY.md`が「絶対に従うべき指示」としては扱われなくなり、厳格なルールは`CLAUDE.md`に書く必要が出てきた。同バージョンで`/code-review`はOpus 5.5・Fable（max以外のeffort）では見逃しバグを優先し軽微な指摘を隠すようになり（`--include-nits`等で復元可）、auto modeがブロックしたコマンドはパイプや`&amp;&amp;`を含んでいても「このセッションでは常に許可」を選べるように改善された。`xargs`経由のコマンドも許可ルールが対象プログラムを許可していれば直接実行されるよう緩和され、OpenTelemetryの使用量データにサードパーティプラグイン・Skill名が記録されるようになり（`OTEL_LOG_TOOL_DETAILS=0`で抑制可）、`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`で壊れた`~/.claude.json`を自動復旧できるようになった｜Claude code の PowerUP info</title>
+<meta name="description" content="v2.1.348（12/15）のchangelogから、明日からの作業に直結する変更をまとめた。auto memoryとCLAUDE.mdの役割分担、`/code-review`の表示変更、auto modeの許可フロー改善、`xargs`回りの緩和、OpenTelemetryの可視性向上、壊れた設定ファイルの自動復旧が中心。">
+<meta property="og:title" content="v2.1.348（12/15）でauto memoryの`MEMORY.md`が「絶対に従うべき指示」としては扱われなくなり、厳格なルールは`CLAUDE.md`に書く必要が出てきた。同バージョンで`/code-review`はOpus 5.5・Fable（max以外のeffort）では見逃しバグを優先し軽微な指摘を隠すようになり（`--include-nits`等で復元可）、auto modeがブロックしたコマンドはパイプや`&amp;&amp;`を含んでいても「このセッションでは常に許可」を選べるように改善された。`xargs`経由のコマンドも許可ルールが対象プログラムを許可していれば直接実行されるよう緩和され、OpenTelemetryの使用量データにサードパーティプラグイン・Skill名が記録されるようになり（`OTEL_LOG_TOOL_DETAILS=0`で抑制可）、`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`で壊れた`~/.claude.json`を自動復旧できるようになった｜Claude code の PowerUP info">
+<meta property="og:description" content="v2.1.348（12/15）のchangelogから、明日からの作業に直結する変更をまとめた。auto memoryとCLAUDE.mdの役割分担、`/code-review`の表示変更、auto modeの許可フロー改善、`xargs`回りの緩和、OpenTelemetryの可視性向上、壊れた設定ファイルの自動復旧が中心。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.89</p>
+      <div class="article__head">
+        <span class="chip">2026.12.17</span>
+        <h1>v2.1.348（12/15）でauto memoryの`MEMORY.md`が「絶対に従うべき指示」としては扱われなくなり、厳格なルールは`CLAUDE.md`に書く必要が出てきた。同バージョンで`/code-review`はOpus 5.5・Fable（max以外のeffort）では見逃しバグを優先し軽微な指摘を隠すようになり（`--include-nits`等で復元可）、auto modeがブロックしたコマンドはパイプや`&amp;&amp;`を含んでいても「このセッションでは常に許可」を選べるように改善された。`xargs`経由のコマンドも許可ルールが対象プログラムを許可していれば直接実行されるよう緩和され、OpenTelemetryの使用量データにサードパーティプラグイン・Skill名が記録されるようになり（`OTEL_LOG_TOOL_DETAILS=0`で抑制可）、`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`で壊れた`~/.claude.json`を自動復旧できるようになった</h1>
+        <div class="article__date">2026年12月17日(木)公開 ／ VOL.89</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#4b2a7a 0%,#a35bd1 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.89</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.17</div>
+      </div></div>
+      <p class="lead">v2.1.348（12/15）のchangelogから、明日からの作業に直結する変更をまとめた。auto memoryとCLAUDE.mdの役割分担、`/code-review`の表示変更、auto modeの許可フロー改善、`xargs`回りの緩和、OpenTelemetryの可視性向上、壊れた設定ファイルの自動復旧が中心。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">auto memoryの`MEMORY.md`が「絶対に従うべき指示」として提示されなくなった</a></li><li><a href="#item-2">`/code-review`がOpus 5.5・Fable（max以外のeffort）で見逃しバグ重視・軽微な指摘を非表示に変更</a></li><li><a href="#item-3">auto modeがブロックしたコマンドの許可プロンプトが改善。パイプや`&amp;&amp;`を含むコマンドもセッション単位で許可可能に</a></li><li><a href="#item-4">`xargs`経由のコマンドが、許可ルールが対象プログラムを許可していれば直接実行されるよう緩和</a></li><li><a href="#item-5">OpenTelemetryの使用量データにサードパーティプラグイン・Skill名が記録されるように</a></li><li><a href="#item-6">`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`で、壊れた`~/.claude.json`を自動復旧できるように</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">注意点</span>
+      <h2>auto memoryの`MEMORY.md`が「絶対に従うべき指示」として提示されなくなった</h2>
+      <p>v2.1.348（12/15）で、Claude Codeが自動で書き溜める<code>MEMORY.md</code>の扱いが変わった。これまでは<code>MEMORY.md</code>の内容がClaudeに「必ず従うべき指示」として提示されていたが、今後はそうした扱いにならない。絶対に守ってほしいルールがある場合は、<code>MEMORY.md</code>任せにせず<code>CLAUDE.md</code>に明記する必要がある。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>「毎回これだけは必ず守ってほしい」というルールは、auto memoryに書かせたままにせず<code>CLAUDE.md</code>に移す</li><li>既存の<code>MEMORY.md</code>に厳格なルールを書いていた場合、アップデート後にClaudeの挙動が緩くなっていないか確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.348)</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">Tips</span>
+      <h2>`/code-review`がOpus 5.5・Fable（max以外のeffort）で見逃しバグ重視・軽微な指摘を非表示に変更</h2>
+      <p>v2.1.348（12/15）で、ターミナルとクラウドの<code>/code-review</code>は、Opus 5.5とFableをmax以外のeffortで使っているとき、見逃していたバグを探すことを優先し、軽微な指摘は表示しなくなった。これまで通りすべての指摘を見たい場合は、<code>--include-nits</code>または<code>--include-pre-existing</code>を付けて実行する。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>Opus 5.5・Fableで<code>/code-review</code>を実行していて指摘が少なくなったと感じたら、仕様変更であり、全件見たいときは<code>--include-nits --include-pre-existing</code>を付け直す</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.348)</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">ワークフロー</span>
+      <h2>auto modeがブロックしたコマンドの許可プロンプトが改善。パイプや`&amp;&amp;`を含むコマンドもセッション単位で許可可能に</h2>
+      <p>v2.1.348（12/15）で、auto modeがコマンドをブロックして止まったときの許可プロンプトが改善された。これまでパイプ（<code>|</code>）や<code>&amp;&amp;</code>を含む複合コマンドは「今回だけ許可」しか選べなかったが、「このセッションでは常に許可」も選べるようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>パイプや<code>&amp;&amp;</code>でつないだ複合コマンドがauto modeで毎回ブロックされて止まる場合、プロンプトで「このセッションでは常に許可」を選べば、同じセッション内で再度止まらなくなる</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.348)</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">注意点</span>
+      <h2>`xargs`経由のコマンドが、許可ルールが対象プログラムを許可していれば直接実行されるよう緩和</h2>
+      <p>v2.1.348（12/15）で、<code>claude -p</code>と<code>dontAsk</code>モードの挙動が改善された。<code>Bash(rm *)</code>のような許可ルールが対象プログラムを許可しているが<code>xargs</code>経由の呼び出しまではカバーしていない場合、これまではそこで確認待ちになっていたが、今後はClaudeがプログラムを直接実行することで処理を続けられるようになった。前号で触れた「<code>xargs</code>経由のコマンドが許可ルールでカバーされなくなった」（v2.1.347の破壊的変更）の影響を一部緩和する変更。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>xargs</code>経由で<code>rm</code>・<code>sed</code>等を使うCI・自動化スクリプトがv2.1.347以降止まっていた場合、v2.1.348に上げることで一部のケースは再び自動で進むようになる。それでも止まるケースが残っていないか確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.348)</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">エコシステム</span>
+      <h2>OpenTelemetryの使用量データにサードパーティプラグイン・Skill名が記録されるように</h2>
+      <p>v2.1.348（12/15）で、Claudeにサインインして使っている場合、OpenTelemetryで出力されるコスト・トークン数・APIリクエストのデータに、使用したサードパーティプラグインとそのSkillの名前が記録されるようになった。組織のコスト分析がプラグイン単位で可能になる一方、名前を外部に出したくない場合は環境変数で抑制できる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>組織でOpenTelemetryのコストダッシュボードを運用しているなら、プラグイン・Skill別の内訳が見られるようになったか確認する</li><li>プラグイン名・Skill名をテレメトリに出したくない場合は<code>OTEL_LOG_TOOL_DETAILS=0</code>を設定する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.348)</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">新機能</span>
+      <h2>`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`で、壊れた`~/.claude.json`を自動復旧できるように</h2>
+      <p>v2.1.348（12/15）で、環境変数<code>CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP</code>が追加された。これを設定していると、<code>claude -p</code>は起動時に<code>~/.claude.json</code>が壊れていることを検知した場合、そこで終了する代わりに直近の正常なバックアップから自動的に復旧する。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>CI・スケジュールタスクなど無人で<code>claude -p</code>を動かしている環境では、<code>CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP</code>を設定しておくと、設定ファイル破損による起動失敗を自動で回避できる</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.348)</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-16.html">v2.1.347（12/14）でMCPサーバーの長時間ジョブに対応する「MCP Tasks」が追加され、`/eval-builder`（β、有料プラン）で`/code-review`の精度を過去PRで検証できるようになった。同バージョンでMCPサーバー由来のSkills（β）がBedrock・Vertex・Foundryでも使えるようになり、VS Code拡張には`claudeCode.transcriptWidth`設定と「Show older messages」ボタンが追加された。`/logout`・`claude auth logout`は失効できなかったMCPサーバーのログインを警告するようになり、Claude Code on the webには複数ファイルをまとめて落とせる「Download all」ボタンが追加された</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-17",
+  "headline": "v2.1.348（12/15）でauto memoryの`MEMORY.md`が「絶対に従うべき指示」としては扱われなくなり、厳格なルールは`CLAUDE.md`に書く必要が出てきた。同バージョンで`/code-review`はOpus 5.5・Fable（max以外のeffort）では見逃しバグを優先し軽微な指摘を隠すようになり（`--include-nits`等で復元可）、auto modeがブロックしたコマンドはパイプや`&&`を含んでいても「このセッションでは常に許可」を選べるように改善された。`xargs`経由のコマンドも許可ルールが対象プログラムを許可していれば直接実行されるよう緩和され、OpenTelemetryの使用量データにサードパーティプラグイン・Skill名が記録されるようになり（`OTEL_LOG_TOOL_DETAILS=0`で抑制可）、`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`で壊れた`~/.claude.json`を自動復旧できるようになった",
+  "lead": "v2.1.348（12/15）のchangelogから、明日からの作業に直結する変更をまとめた。auto memoryとCLAUDE.mdの役割分担、`/code-review`の表示変更、auto modeの許可フロー改善、`xargs`回りの緩和、OpenTelemetryの可視性向上、壊れた設定ファイルの自動復旧が中心。",
+  "items": [
+    {
+      "category": "注意点",
+      "title": "auto memoryの`MEMORY.md`が「絶対に従うべき指示」として提示されなくなった",
+      "body": "v2.1.348（12/15）で、Claude Codeが自動で書き溜める`MEMORY.md`の扱いが変わった。これまでは`MEMORY.md`の内容がClaudeに「必ず従うべき指示」として提示されていたが、今後はそうした扱いにならない。絶対に守ってほしいルールがある場合は、`MEMORY.md`任せにせず`CLAUDE.md`に明記する必要がある。",
+      "howto": [
+        "「毎回これだけは必ず守ってほしい」というルールは、auto memoryに書かせたままにせず`CLAUDE.md`に移す",
+        "既存の`MEMORY.md`に厳格なルールを書いていた場合、アップデート後にClaudeの挙動が緩くなっていないか確認する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.348)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "`/code-review`がOpus 5.5・Fable（max以外のeffort）で見逃しバグ重視・軽微な指摘を非表示に変更",
+      "body": "v2.1.348（12/15）で、ターミナルとクラウドの`/code-review`は、Opus 5.5とFableをmax以外のeffortで使っているとき、見逃していたバグを探すことを優先し、軽微な指摘は表示しなくなった。これまで通りすべての指摘を見たい場合は、`--include-nits`または`--include-pre-existing`を付けて実行する。",
+      "howto": [
+        "Opus 5.5・Fableで`/code-review`を実行していて指摘が少なくなったと感じたら、仕様変更であり、全件見たいときは`--include-nits --include-pre-existing`を付け直す"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.348)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "auto modeがブロックしたコマンドの許可プロンプトが改善。パイプや`&&`を含むコマンドもセッション単位で許可可能に",
+      "body": "v2.1.348（12/15）で、auto modeがコマンドをブロックして止まったときの許可プロンプトが改善された。これまでパイプ（`|`）や`&&`を含む複合コマンドは「今回だけ許可」しか選べなかったが、「このセッションでは常に許可」も選べるようになった。",
+      "howto": [
+        "パイプや`&&`でつないだ複合コマンドがauto modeで毎回ブロックされて止まる場合、プロンプトで「このセッションでは常に許可」を選べば、同じセッション内で再度止まらなくなる"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.348)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "`xargs`経由のコマンドが、許可ルールが対象プログラムを許可していれば直接実行されるよう緩和",
+      "body": "v2.1.348（12/15）で、`claude -p`と`dontAsk`モードの挙動が改善された。`Bash(rm *)`のような許可ルールが対象プログラムを許可しているが`xargs`経由の呼び出しまではカバーしていない場合、これまではそこで確認待ちになっていたが、今後はClaudeがプログラムを直接実行することで処理を続けられるようになった。前号で触れた「`xargs`経由のコマンドが許可ルールでカバーされなくなった」（v2.1.347の破壊的変更）の影響を一部緩和する変更。",
+      "howto": [
+        "`xargs`経由で`rm`・`sed`等を使うCI・自動化スクリプトがv2.1.347以降止まっていた場合、v2.1.348に上げることで一部のケースは再び自動で進むようになる。それでも止まるケースが残っていないか確認する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.348)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "OpenTelemetryの使用量データにサードパーティプラグイン・Skill名が記録されるように",
+      "body": "v2.1.348（12/15）で、Claudeにサインインして使っている場合、OpenTelemetryで出力されるコスト・トークン数・APIリクエストのデータに、使用したサードパーティプラグインとそのSkillの名前が記録されるようになった。組織のコスト分析がプラグイン単位で可能になる一方、名前を外部に出したくない場合は環境変数で抑制できる。",
+      "howto": [
+        "組織でOpenTelemetryのコストダッシュボードを運用しているなら、プラグイン・Skill別の内訳が見られるようになったか確認する",
+        "プラグイン名・Skill名をテレメトリに出したくない場合は`OTEL_LOG_TOOL_DETAILS=0`を設定する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.348)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "新機能",
+      "title": "`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`で、壊れた`~/.claude.json`を自動復旧できるように",
+      "body": "v2.1.348（12/15）で、環境変数`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`が追加された。これを設定していると、`claude -p`は起動時に`~/.claude.json`が壊れていることを検知した場合、そこで終了する代わりに直近の正常なバックアップから自動的に復旧する。",
+      "howto": [
+        "CI・スケジュールタスクなど無人で`claude -p`を動かしている環境では、`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`を設定しておくと、設定ファイル破損による起動失敗を自動で回避できる"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.348)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
