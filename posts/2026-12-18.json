@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-18",
+  "headline": "v2.1.349（12/16）でMCPサーバーが発行するイベントを購読できる機能が公開ベータで追加され、`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`で有効化できるようになった。同バージョンでClaude APIドキュメントを検索する組み込みプラグイン「Claude Platform」が追加され、1セッションあたりの同時実行サブエージェント数の既定値が20から64（メモリ4GB以下は32）に拡大された。長時間の`sleep`を含むコマンドもブロックされず実行されるようになり、サンドボックスの未許可サイトへの通信は「即座に失敗しターン後にカードで確認」する方式に変わり、`CLAUDE_CODE_WEB_SEARCH_MODEL`でWeb検索の要約に使うモデルを指定できるようになった",
+  "lead": "v2.1.349（12/16）のchangelogから、明日からの作業に直結する変更をまとめた。MCPサーバーのイベント購読、API仕様を調べる組み込みプラグイン、サブエージェントの並列数拡大、長時間コマンドの扱い、サンドボックスのネットワーク許可フロー、Web検索モデルの指定が中心。",
+  "items": [
+    {
+      "category": "新機能",
+      "title": "MCPサーバーが発行する「イベント」を購読できる機能が公開ベータで追加",
+      "body": "v2.1.349（12/16）で、MCPサーバー側が発行するイベントをClaude Codeが購読できる機能が公開ベータとして追加された。Pro・Max・Ultraプランで、Code Modeをオフにしたローカルの対話型ターミナルセッションが対象。auto modeに対応したモデルが必要で、`bypassPermissions`・`dontAsk`権限モードでは購読できない。サーバー側はHTTPまたはstdioでプロトコルrevision 2026-07-28に対応している必要があり、claude.aiコネクタはまだ対象外。公式ドキュメントは、信頼できるサーバーのイベントだけを購読するよう注意している。イベント本文にはプロンプトインジェクションが含まれ得るうえ、Claudeは離席中でもその時点の権限でイベントに反応して動くため。",
+      "howto": [
+        "`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude` でセッションを起動して機能を有効化する",
+        "Claudeに「どんなイベントを購読できるか」と尋ね、`Subscribe to build.finished for the main branch`のように対象を指定して許可プロンプトで承認する",
+        "購読を止めるには、Claudeに停止を頼むか、`/tasks`で対象を選んで`x`を押す。`claude`の終了や`/clear`でも止まる"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.349)", "url": "https://code.claude.com/docs/en/changelog" },
+        { "label": "Claude Code Docs: MCP", "url": "https://code.claude.com/docs/en/mcp" }
+      ]
+    },
+    {
+      "category": "新機能",
+      "title": "Claude APIドキュメントを検索する組み込みプラグイン「Claude Platform」が追加",
+      "body": "v2.1.349（12/16）で、Pro・Max・Ultraの対話型ターミナルセッションに、組み込みプラグイン「Claude Platform」が追加された。ビルド中にClaude API（Messages API等）の仕様が必要になった場面で、このプラグインがドキュメントを検索して参照する。",
+      "howto": [
+        "既定で有効なので、Claude APIの仕様（モデルID・パラメータ等）について聞けば自動的に参照される",
+        "不要なら`/plugin`から「Claude Platform」をオフにできる"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.349)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "同時実行できるサブエージェント数の既定値が20から64に拡大（メモリ4GB以下は32）",
+      "body": "v2.1.349（12/16）で、1セッションあたり同時に動けるサブエージェントの既定上限が20から64に引き上げられた。搭載メモリが4GB以下の環境では32が既定になる。大量のサブエージェントを並列起動するdynamic workflowsなどで、途中から上限待ちが発生しにくくなる。",
+      "howto": [
+        "既定値を変えたい場合は環境変数`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`で任意の上限を指定する",
+        "低メモリ環境で既定の32より増やしたい場合も、同様に明示的に設定する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.349)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "長時間の`sleep`を含むコマンドがブロックされず実行されるように",
+      "body": "v2.1.349（12/16）で、長い`sleep`を含むBashコマンドが、プロバイダーを問わずブロックされずに実行されるようになった。タイムアウトに達するか、次のメッセージを送信したタイミングでバックグラウンドに移行する。ただし`PostToolUse`フックは、バックグラウンドに回った`sleep`コマンドからの出力をほとんど、または全く受け取れなくなる。",
+      "howto": [
+        "長時間待機するスクリプトも、以前のように止まらずそのまま実行できるようになる",
+        "`PostToolUse`フックの出力に依存している場合は`CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1`でバックグラウンド化を止められるが、その代わり全てのバックグラウンドタスクが無効になる点に注意する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.349)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "サンドボックスで未許可サイトへの通信が「即座に失敗→ターン後に確認」する方式に変更",
+      "body": "v2.1.349（12/16）で、サンドボックス内から許可していないサイトへ通信しようとするコマンドの挙動が変わった。これまではその場で確認を求めていたが、今後はコマンドがいったん即座に失敗し、ターンが終わった後にカードで確認を求めるようになった。",
+      "howto": [
+        "カードが出たら`Ctrl+X O`でこのセッション限り許可、`Ctrl+X Y`で常に許可を選べる。許可するとClaudeが自動的にコマンドを再試行する",
+        "サンドボックス運用でネットワークアクセスが絡む自動化がある場合、確認のタイミングが変わったことを前提に動作を見直す"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.349)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "`CLAUDE_CODE_WEB_SEARCH_MODEL`でWeb検索・要約に使うモデルを指定可能に",
+      "body": "v2.1.349（12/16）で、WebSearchツールが検索結果の要約に使うモデルを環境変数で指定できるようになった。",
+      "howto": [
+        "`CLAUDE_CODE_WEB_SEARCH_MODEL=<モデル名>`を設定して起動すると、Web検索時の要約に使うモデルを切り替えられる"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.349)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}

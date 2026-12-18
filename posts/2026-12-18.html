@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2.1.349（12/16）でMCPサーバーが発行するイベントを購読できる機能が公開ベータで追加され、`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`で有効化できるようになった。同バージョンでClaude APIドキュメントを検索する組み込みプラグイン「Claude Platform」が追加され、1セッションあたりの同時実行サブエージェント数の既定値が20から64（メモリ4GB以下は32）に拡大された。長時間の`sleep`を含むコマンドもブロックされず実行されるようになり、サンドボックスの未許可サイトへの通信は「即座に失敗しターン後にカードで確認」する方式に変わり、`CLAUDE_CODE_WEB_SEARCH_MODEL`でWeb検索の要約に使うモデルを指定できるようになった｜Claude code の PowerUP info</title>
+<meta name="description" content="v2.1.349（12/16）のchangelogから、明日からの作業に直結する変更をまとめた。MCPサーバーのイベント購読、API仕様を調べる組み込みプラグイン、サブエージェントの並列数拡大、長時間コマンドの扱い、サンドボックスのネットワーク許可フロー、Web検索モデルの指定が中心。">
+<meta property="og:title" content="v2.1.349（12/16）でMCPサーバーが発行するイベントを購読できる機能が公開ベータで追加され、`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`で有効化できるようになった。同バージョンでClaude APIドキュメントを検索する組み込みプラグイン「Claude Platform」が追加され、1セッションあたりの同時実行サブエージェント数の既定値が20から64（メモリ4GB以下は32）に拡大された。長時間の`sleep`を含むコマンドもブロックされず実行されるようになり、サンドボックスの未許可サイトへの通信は「即座に失敗しターン後にカードで確認」する方式に変わり、`CLAUDE_CODE_WEB_SEARCH_MODEL`でWeb検索の要約に使うモデルを指定できるようになった｜Claude code の PowerUP info">
+<meta property="og:description" content="v2.1.349（12/16）のchangelogから、明日からの作業に直結する変更をまとめた。MCPサーバーのイベント購読、API仕様を調べる組み込みプラグイン、サブエージェントの並列数拡大、長時間コマンドの扱い、サンドボックスのネットワーク許可フロー、Web検索モデルの指定が中心。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.90</p>
+      <div class="article__head">
+        <span class="chip">2026.12.18</span>
+        <h1>v2.1.349（12/16）でMCPサーバーが発行するイベントを購読できる機能が公開ベータで追加され、`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`で有効化できるようになった。同バージョンでClaude APIドキュメントを検索する組み込みプラグイン「Claude Platform」が追加され、1セッションあたりの同時実行サブエージェント数の既定値が20から64（メモリ4GB以下は32）に拡大された。長時間の`sleep`を含むコマンドもブロックされず実行されるようになり、サンドボックスの未許可サイトへの通信は「即座に失敗しターン後にカードで確認」する方式に変わり、`CLAUDE_CODE_WEB_SEARCH_MODEL`でWeb検索の要約に使うモデルを指定できるようになった</h1>
+        <div class="article__date">2026年12月18日(金)公開 ／ VOL.90</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#c2410c 0%,#f0a02b 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.90</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.18</div>
+      </div></div>
+      <p class="lead">v2.1.349（12/16）のchangelogから、明日からの作業に直結する変更をまとめた。MCPサーバーのイベント購読、API仕様を調べる組み込みプラグイン、サブエージェントの並列数拡大、長時間コマンドの扱い、サンドボックスのネットワーク許可フロー、Web検索モデルの指定が中心。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">MCPサーバーが発行する「イベント」を購読できる機能が公開ベータで追加</a></li><li><a href="#item-2">Claude APIドキュメントを検索する組み込みプラグイン「Claude Platform」が追加</a></li><li><a href="#item-3">同時実行できるサブエージェント数の既定値が20から64に拡大（メモリ4GB以下は32）</a></li><li><a href="#item-4">長時間の`sleep`を含むコマンドがブロックされず実行されるように</a></li><li><a href="#item-5">サンドボックスで未許可サイトへの通信が「即座に失敗→ターン後に確認」する方式に変更</a></li><li><a href="#item-6">`CLAUDE_CODE_WEB_SEARCH_MODEL`でWeb検索・要約に使うモデルを指定可能に</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">新機能</span>
+      <h2>MCPサーバーが発行する「イベント」を購読できる機能が公開ベータで追加</h2>
+      <p>v2.1.349（12/16）で、MCPサーバー側が発行するイベントをClaude Codeが購読できる機能が公開ベータとして追加された。Pro・Max・Ultraプランで、Code Modeをオフにしたローカルの対話型ターミナルセッションが対象。auto modeに対応したモデルが必要で、<code>bypassPermissions</code>・<code>dontAsk</code>権限モードでは購読できない。サーバー側はHTTPまたはstdioでプロトコルrevision 2026-07-28に対応している必要があり、claude.aiコネクタはまだ対象外。公式ドキュメントは、信頼できるサーバーのイベントだけを購読するよう注意している。イベント本文にはプロンプトインジェクションが含まれ得るうえ、Claudeは離席中でもその時点の権限でイベントに反応して動くため。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude</code> でセッションを起動して機能を有効化する</li><li>Claudeに「どんなイベントを購読できるか」と尋ね、<code>Subscribe to build.finished for the main branch</code>のように対象を指定して許可プロンプトで承認する</li><li>購読を止めるには、Claudeに停止を頼むか、<code>/tasks</code>で対象を選んで<code>x</code>を押す。<code>claude</code>の終了や<code>/clear</code>でも止まる</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.349)</a></li><li><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude Code Docs: MCP</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">新機能</span>
+      <h2>Claude APIドキュメントを検索する組み込みプラグイン「Claude Platform」が追加</h2>
+      <p>v2.1.349（12/16）で、Pro・Max・Ultraの対話型ターミナルセッションに、組み込みプラグイン「Claude Platform」が追加された。ビルド中にClaude API（Messages API等）の仕様が必要になった場面で、このプラグインがドキュメントを検索して参照する。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>既定で有効なので、Claude APIの仕様（モデルID・パラメータ等）について聞けば自動的に参照される</li><li>不要なら<code>/plugin</code>から「Claude Platform」をオフにできる</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.349)</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">ワークフロー</span>
+      <h2>同時実行できるサブエージェント数の既定値が20から64に拡大（メモリ4GB以下は32）</h2>
+      <p>v2.1.349（12/16）で、1セッションあたり同時に動けるサブエージェントの既定上限が20から64に引き上げられた。搭載メモリが4GB以下の環境では32が既定になる。大量のサブエージェントを並列起動するdynamic workflowsなどで、途中から上限待ちが発生しにくくなる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>既定値を変えたい場合は環境変数<code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code>で任意の上限を指定する</li><li>低メモリ環境で既定の32より増やしたい場合も、同様に明示的に設定する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.349)</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">Tips</span>
+      <h2>長時間の`sleep`を含むコマンドがブロックされず実行されるように</h2>
+      <p>v2.1.349（12/16）で、長い<code>sleep</code>を含むBashコマンドが、プロバイダーを問わずブロックされずに実行されるようになった。タイムアウトに達するか、次のメッセージを送信したタイミングでバックグラウンドに移行する。ただし<code>PostToolUse</code>フックは、バックグラウンドに回った<code>sleep</code>コマンドからの出力をほとんど、または全く受け取れなくなる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>長時間待機するスクリプトも、以前のように止まらずそのまま実行できるようになる</li><li><code>PostToolUse</code>フックの出力に依存している場合は<code>CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1</code>でバックグラウンド化を止められるが、その代わり全てのバックグラウンドタスクが無効になる点に注意する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.349)</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">注意点</span>
+      <h2>サンドボックスで未許可サイトへの通信が「即座に失敗→ターン後に確認」する方式に変更</h2>
+      <p>v2.1.349（12/16）で、サンドボックス内から許可していないサイトへ通信しようとするコマンドの挙動が変わった。これまではその場で確認を求めていたが、今後はコマンドがいったん即座に失敗し、ターンが終わった後にカードで確認を求めるようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>カードが出たら<code>Ctrl+X O</code>でこのセッション限り許可、<code>Ctrl+X Y</code>で常に許可を選べる。許可するとClaudeが自動的にコマンドを再試行する</li><li>サンドボックス運用でネットワークアクセスが絡む自動化がある場合、確認のタイミングが変わったことを前提に動作を見直す</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.349)</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">Tips</span>
+      <h2>`CLAUDE_CODE_WEB_SEARCH_MODEL`でWeb検索・要約に使うモデルを指定可能に</h2>
+      <p>v2.1.349（12/16）で、WebSearchツールが検索結果の要約に使うモデルを環境変数で指定できるようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>CLAUDE_CODE_WEB_SEARCH_MODEL=&lt;モデル名&gt;</code>を設定して起動すると、Web検索時の要約に使うモデルを切り替えられる</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.349)</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-17.html">v2.1.348（12/15）でauto memoryの`MEMORY.md`が「絶対に従うべき指示」としては扱われなくなり、厳格なルールは`CLAUDE.md`に書く必要が出てきた。同バージョンで`/code-review`はOpus 5.5・Fable（max以外のeffort）では見逃しバグを優先し軽微な指摘を隠すようになり（`--include-nits`等で復元可）、auto modeがブロックしたコマンドはパイプや`&amp;&amp;`を含んでいても「このセッションでは常に許可」を選べるように改善された。`xargs`経由のコマンドも許可ルールが対象プログラムを許可していれば直接実行されるよう緩和され、OpenTelemetryの使用量データにサードパーティプラグイン・Skill名が記録されるようになり（`OTEL_LOG_TOOL_DETAILS=0`で抑制可）、`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`で壊れた`~/.claude.json`を自動復旧できるようになった</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
