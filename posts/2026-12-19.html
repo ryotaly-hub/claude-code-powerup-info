@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2.1.352（12/17）で`/code-review --stack`によりスタックしたブランチ群を一括レビューできるようになり、MCPツールのパラメータ単位でdeny/askルールを書けるようになった。カスタム証明書・TLS設定を使うPro/Max/Ultraセッションの一部リクエストが`/v1/messages/`配下のパスに変わり、2027年1月5日以降はプロキシ経由の全有料プランに同様の変更が入る予定。同バージョンでmacOSのサンドボックスから特定のlocalhostポートへ接続できる`sandbox.network.allowLocalPorts`、OpenTelemetryにMCP・Skill・プラグイン名を記録する`OTEL_LOG_TOOL_NAMES`が追加され、usage limitリセット後にworkflowのサブエージェントが最初からやり直さず途中から再開できるよう修正された｜Claude code の PowerUP info</title>
+<meta name="description" content="v2.1.352（12/17）のchangelogから、明日からの作業に直結する変更をまとめた。スタックしたPRの一括レビュー、MCPツールのパラメータ単位の権限設定、プロキシ利用者向けの事前通知、サンドボックスのlocalhostポート許可、OpenTelemetryの可視性向上、workflowの再開まわりの修正が中心。">
+<meta property="og:title" content="v2.1.352（12/17）で`/code-review --stack`によりスタックしたブランチ群を一括レビューできるようになり、MCPツールのパラメータ単位でdeny/askルールを書けるようになった。カスタム証明書・TLS設定を使うPro/Max/Ultraセッションの一部リクエストが`/v1/messages/`配下のパスに変わり、2027年1月5日以降はプロキシ経由の全有料プランに同様の変更が入る予定。同バージョンでmacOSのサンドボックスから特定のlocalhostポートへ接続できる`sandbox.network.allowLocalPorts`、OpenTelemetryにMCP・Skill・プラグイン名を記録する`OTEL_LOG_TOOL_NAMES`が追加され、usage limitリセット後にworkflowのサブエージェントが最初からやり直さず途中から再開できるよう修正された｜Claude code の PowerUP info">
+<meta property="og:description" content="v2.1.352（12/17）のchangelogから、明日からの作業に直結する変更をまとめた。スタックしたPRの一括レビュー、MCPツールのパラメータ単位の権限設定、プロキシ利用者向けの事前通知、サンドボックスのlocalhostポート許可、OpenTelemetryの可視性向上、workflowの再開まわりの修正が中心。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.91</p>
+      <div class="article__head">
+        <span class="chip">2026.12.19</span>
+        <h1>v2.1.352（12/17）で`/code-review --stack`によりスタックしたブランチ群を一括レビューできるようになり、MCPツールのパラメータ単位でdeny/askルールを書けるようになった。カスタム証明書・TLS設定を使うPro/Max/Ultraセッションの一部リクエストが`/v1/messages/`配下のパスに変わり、2027年1月5日以降はプロキシ経由の全有料プランに同様の変更が入る予定。同バージョンでmacOSのサンドボックスから特定のlocalhostポートへ接続できる`sandbox.network.allowLocalPorts`、OpenTelemetryにMCP・Skill・プラグイン名を記録する`OTEL_LOG_TOOL_NAMES`が追加され、usage limitリセット後にworkflowのサブエージェントが最初からやり直さず途中から再開できるよう修正された</h1>
+        <div class="article__date">2026年12月19日(土)公開 ／ VOL.91</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f172a 0%,#475569 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.91</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.19</div>
+      </div></div>
+      <p class="lead">v2.1.352（12/17）のchangelogから、明日からの作業に直結する変更をまとめた。スタックしたPRの一括レビュー、MCPツールのパラメータ単位の権限設定、プロキシ利用者向けの事前通知、サンドボックスのlocalhostポート許可、OpenTelemetryの可視性向上、workflowの再開まわりの修正が中心。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">`/code-review --stack`でスタックしたブランチ群を一括レビューできるように</a></li><li><a href="#item-2">設定ファイルでMCPツールの1パラメータ単位のdeny/askルールが書けるように</a></li><li><a href="#item-3">カスタム証明書・プロキシ利用者は注意。一部リクエストが`/v1/messages/`配下のパスに変更、2027年1月5日以降は全有料プランに拡大予定</a></li><li><a href="#item-4">`sandbox.network.allowLocalPorts`でmacOSのサンドボックスから特定のlocalhostポートへ接続可能に</a></li><li><a href="#item-5">usage limitリセット後、workflowのサブエージェントが最初からやり直さず途中から再開するように修正</a></li><li><a href="#item-6">`OTEL_LOG_TOOL_NAMES`でOpenTelemetryにMCP・Skill・プラグイン名を記録可能に</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">新機能</span>
+      <h2>`/code-review --stack`でスタックしたブランチ群を一括レビューできるように</h2>
+      <p>v2.1.352（12/17）で、<code>/code-review</code>に<code>--stack</code>オプションが追加された。あるブランチと、それがスタックしている（積み重なっている）親ブランチ群をまとめて1回のレビュー実行で確認でき、指摘はブランチごとにグループ化されて表示される。<code>--comment</code>と組み合わせると、各ブランチの指摘はそのブランチに対応するプルリクエストへそれぞれ投稿される。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>stacked PRで開発している場合、ブランチごとに<code>/code-review</code>を個別実行する代わりに<code>/code-review --stack</code>を1回実行すればよい</li><li>指摘をPRに直接残したい場合は<code>/code-review --stack --comment</code>を使うと、各指摘が対応するブランチのPRへ振り分けて投稿される</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.352)</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">新機能</span>
+      <h2>設定ファイルでMCPツールの1パラメータ単位のdeny/askルールが書けるように</h2>
+      <p>v2.1.352（12/17）で、settingsファイルのdeny・askルールが、MCPツールの特定パラメータ1つに対して書けるようになった。たとえば<code>mcp__github__create_pull_request(repo:acme*)</code>のように指定すると、<code>repo</code>パラメータが<code>acme</code>で始まる呼び出しだけを対象にできる。これまでのツール単位の許可・拒否より細かい制御が可能になった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>社内のGitHub MCPサーバー等で「特定のリポジトリへのPR作成だけ確認を求めたい／禁止したい」場合、<code>settings.json</code>のdeny・askルールに<code>mcp__&lt;server&gt;__&lt;tool&gt;(param:value)</code>形式で条件を書く</li><li>ワイルドカード（<code>*</code>）も使えるので、組織名や命名規則でまとめて対象を絞れる</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.352)</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">注意点</span>
+      <h2>カスタム証明書・プロキシ利用者は注意。一部リクエストが`/v1/messages/`配下のパスに変更、2027年1月5日以降は全有料プランに拡大予定</h2>
+      <p>v2.1.352（12/17）で、独自の証明書やTLS設定を使っているPro・Max・Ultraセッションの一部のモデルリクエストが、<code>/v1/messages/</code>配下のパスを使うように変わった。プロキシ側でパスをマッチングしているルールがある場合は<code>/v1/messages</code>プレフィックスに合わせる必要がある。さらにchangelogでは、2027年1月5日以降、プロキシやカスタムCAの背後にある<strong>全ての</strong>有料サブスクリプションで同様に一部リクエストが<code>/v1/messages/</code>配下のパスを使うようになる予定であることが予告されている。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>社内プロキシ・カスタムCA経由でClaude Codeを使っている場合、プロキシのルーティング・ログ解析ルールが特定のパスパターンに依存していないか、年明けまでに確認しておく</li><li>確認すべきは「リクエストパスが<code>/v1/messages</code>プレフィックスにマッチするか」。マッチしないルールが残っていると2027年1月5日以降に影響が出る可能性がある</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.352)</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">Tips</span>
+      <h2>`sandbox.network.allowLocalPorts`でmacOSのサンドボックスから特定のlocalhostポートへ接続可能に</h2>
+      <p>v2.1.352（12/17）で、macOS上のサンドボックス化されたコマンドから、特定のlocalhostポートへの接続を許可する設定<code>sandbox.network.allowLocalPorts</code>が追加された。ローカルで動かしている開発サーバーやDBへ、サンドボックス内のコマンドからアクセスしたい場面で使える。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>サンドボックスを有効にした状態でローカルの開発サーバー（例: <code>localhost:3000</code>）にサンドボックス内のコマンドから繋がらず困っている場合、<code>settings.json</code>の<code>sandbox.network.allowLocalPorts</code>に対象のポート番号を追加する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.352)</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">ワークフロー</span>
+      <h2>usage limitリセット後、workflowのサブエージェントが最初からやり直さず途中から再開するように修正</h2>
+      <p>v2.1.352（12/17）で、dynamic workflowsなどで動くサブエージェントが、usage limitに達してリセットされた後や、workflowを再開したときに、それまでの進捗を無視して最初からやり直してしまう不具合が修正された。今後は中断した地点から再開できる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>usage limitに当たって一時停止したworkflowを再開する場合、サブエージェントが二重に最初から動き直すことはなくなったので、安心してそのまま再開してよい</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.352)</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">エコシステム</span>
+      <h2>`OTEL_LOG_TOOL_NAMES`でOpenTelemetryにMCP・Skill・プラグイン名を記録可能に</h2>
+      <p>v2.1.352（12/17）で、環境変数<code>OTEL_LOG_TOOL_NAMES</code>が追加された。これを設定すると、OpenTelemetryのtoolイベント・<code>skill_activated</code>イベント・<code>plugin_loaded</code>イベントに、使用したMCPサーバー・Skill・プラグインの名前が記録されるようになる。ツールの入力内容までは記録されない。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>組織でOpenTelemetryのコスト・利用状況ダッシュボードを運用していて、MCP・Skill・プラグイン単位の内訳が欲しい場合は<code>OTEL_LOG_TOOL_NAMES</code>を設定する</li><li>ツール入力は記録されないため、入力内容が気になって有効化をためらっていた場合は改めて検討できる</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.352)</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-18.html">v2.1.349（12/16）でMCPサーバーが発行するイベントを購読できる機能が公開ベータで追加され、`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`で有効化できるようになった。同バージョンでClaude APIドキュメントを検索する組み込みプラグイン「Claude Platform」が追加され、1セッションあたりの同時実行サブエージェント数の既定値が20から64（メモリ4GB以下は32）に拡大された。長時間の`sleep`を含むコマンドもブロックされず実行されるようになり、サンドボックスの未許可サイトへの通信は「即座に失敗しターン後にカードで確認」する方式に変わり、`CLAUDE_CODE_WEB_SEARCH_MODEL`でWeb検索の要約に使うモデルを指定できるようになった</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-19",
+  "headline": "v2.1.352（12/17）で`/code-review --stack`によりスタックしたブランチ群を一括レビューできるようになり、MCPツールのパラメータ単位でdeny/askルールを書けるようになった。カスタム証明書・TLS設定を使うPro/Max/Ultraセッションの一部リクエストが`/v1/messages/`配下のパスに変わり、2027年1月5日以降はプロキシ経由の全有料プランに同様の変更が入る予定。同バージョンでmacOSのサンドボックスから特定のlocalhostポートへ接続できる`sandbox.network.allowLocalPorts`、OpenTelemetryにMCP・Skill・プラグイン名を記録する`OTEL_LOG_TOOL_NAMES`が追加され、usage limitリセット後にworkflowのサブエージェントが最初からやり直さず途中から再開できるよう修正された",
+  "lead": "v2.1.352（12/17）のchangelogから、明日からの作業に直結する変更をまとめた。スタックしたPRの一括レビュー、MCPツールのパラメータ単位の権限設定、プロキシ利用者向けの事前通知、サンドボックスのlocalhostポート許可、OpenTelemetryの可視性向上、workflowの再開まわりの修正が中心。",
+  "items": [
+    {
+      "category": "新機能",
+      "title": "`/code-review --stack`でスタックしたブランチ群を一括レビューできるように",
+      "body": "v2.1.352（12/17）で、`/code-review`に`--stack`オプションが追加された。あるブランチと、それがスタックしている（積み重なっている）親ブランチ群をまとめて1回のレビュー実行で確認でき、指摘はブランチごとにグループ化されて表示される。`--comment`と組み合わせると、各ブランチの指摘はそのブランチに対応するプルリクエストへそれぞれ投稿される。",
+      "howto": [
+        "stacked PRで開発している場合、ブランチごとに`/code-review`を個別実行する代わりに`/code-review --stack`を1回実行すればよい",
+        "指摘をPRに直接残したい場合は`/code-review --stack --comment`を使うと、各指摘が対応するブランチのPRへ振り分けて投稿される"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.352)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "新機能",
+      "title": "設定ファイルでMCPツールの1パラメータ単位のdeny/askルールが書けるように",
+      "body": "v2.1.352（12/17）で、settingsファイルのdeny・askルールが、MCPツールの特定パラメータ1つに対して書けるようになった。たとえば`mcp__github__create_pull_request(repo:acme*)`のように指定すると、`repo`パラメータが`acme`で始まる呼び出しだけを対象にできる。これまでのツール単位の許可・拒否より細かい制御が可能になった。",
+      "howto": [
+        "社内のGitHub MCPサーバー等で「特定のリポジトリへのPR作成だけ確認を求めたい／禁止したい」場合、`settings.json`のdeny・askルールに`mcp__<server>__<tool>(param:value)`形式で条件を書く",
+        "ワイルドカード（`*`）も使えるので、組織名や命名規則でまとめて対象を絞れる"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.352)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "カスタム証明書・プロキシ利用者は注意。一部リクエストが`/v1/messages/`配下のパスに変更、2027年1月5日以降は全有料プランに拡大予定",
+      "body": "v2.1.352（12/17）で、独自の証明書やTLS設定を使っているPro・Max・Ultraセッションの一部のモデルリクエストが、`/v1/messages/`配下のパスを使うように変わった。プロキシ側でパスをマッチングしているルールがある場合は`/v1/messages`プレフィックスに合わせる必要がある。さらにchangelogでは、2027年1月5日以降、プロキシやカスタムCAの背後にある**全ての**有料サブスクリプションで同様に一部リクエストが`/v1/messages/`配下のパスを使うようになる予定であることが予告されている。",
+      "howto": [
+        "社内プロキシ・カスタムCA経由でClaude Codeを使っている場合、プロキシのルーティング・ログ解析ルールが特定のパスパターンに依存していないか、年明けまでに確認しておく",
+        "確認すべきは「リクエストパスが`/v1/messages`プレフィックスにマッチするか」。マッチしないルールが残っていると2027年1月5日以降に影響が出る可能性がある"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.352)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "`sandbox.network.allowLocalPorts`でmacOSのサンドボックスから特定のlocalhostポートへ接続可能に",
+      "body": "v2.1.352（12/17）で、macOS上のサンドボックス化されたコマンドから、特定のlocalhostポートへの接続を許可する設定`sandbox.network.allowLocalPorts`が追加された。ローカルで動かしている開発サーバーやDBへ、サンドボックス内のコマンドからアクセスしたい場面で使える。",
+      "howto": [
+        "サンドボックスを有効にした状態でローカルの開発サーバー（例: `localhost:3000`）にサンドボックス内のコマンドから繋がらず困っている場合、`settings.json`の`sandbox.network.allowLocalPorts`に対象のポート番号を追加する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.352)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "usage limitリセット後、workflowのサブエージェントが最初からやり直さず途中から再開するように修正",
+      "body": "v2.1.352（12/17）で、dynamic workflowsなどで動くサブエージェントが、usage limitに達してリセットされた後や、workflowを再開したときに、それまでの進捗を無視して最初からやり直してしまう不具合が修正された。今後は中断した地点から再開できる。",
+      "howto": [
+        "usage limitに当たって一時停止したworkflowを再開する場合、サブエージェントが二重に最初から動き直すことはなくなったので、安心してそのまま再開してよい"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.352)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "`OTEL_LOG_TOOL_NAMES`でOpenTelemetryにMCP・Skill・プラグイン名を記録可能に",
+      "body": "v2.1.352（12/17）で、環境変数`OTEL_LOG_TOOL_NAMES`が追加された。これを設定すると、OpenTelemetryのtoolイベント・`skill_activated`イベント・`plugin_loaded`イベントに、使用したMCPサーバー・Skill・プラグインの名前が記録されるようになる。ツールの入力内容までは記録されない。",
+      "howto": [
+        "組織でOpenTelemetryのコスト・利用状況ダッシュボードを運用していて、MCP・Skill・プラグイン単位の内訳が欲しい場合は`OTEL_LOG_TOOL_NAMES`を設定する",
+        "ツール入力は記録されないため、入力内容が気になって有効化をためらっていた場合は改めて検討できる"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.352)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
