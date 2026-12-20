@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2.1.353（12/18）でMCPサーバー経由のAgent Skills配信が一般提供（GA）になり、auto modeは`permissions.deny`等のdeny/askルールを事前にClaudeへ提示してブロックに当たりにくくなった。ブロックされたサイト・コマンドの確認プロンプトには拒否して次に進める`ctrl+x d`が追加され、Claude Opus 4.1にBedrock（2027年1月8日）・Vertex（2026年9月14日、廃止済み）の廃止警告が付くようになった。v2.1.347（12/14）で追加されていた`/remote-control &lt;message&gt;`によるRemote Control起動と、カスタムスラッシュコマンドの`$N`展開仕様変更（`ID$1`は変換されず`$ARGUMENTS[1]`を使う）も合わせて確認しておきたい｜Claude code の PowerUP info</title>
+<meta name="description" content="v2.1.353（12/18）とv2.1.347（12/14）のchangelogから、明日からの作業に直結する変更をまとめた。MCPサーバー経由のSkill配信のGA化、auto modeのブロック回避、確認プロンプトの拒否ショートカット、Opus 4.1の廃止予告、Remote Controlの起動方法、カスタムコマンドの引数展開仕様変更が中心。">
+<meta property="og:title" content="v2.1.353（12/18）でMCPサーバー経由のAgent Skills配信が一般提供（GA）になり、auto modeは`permissions.deny`等のdeny/askルールを事前にClaudeへ提示してブロックに当たりにくくなった。ブロックされたサイト・コマンドの確認プロンプトには拒否して次に進める`ctrl+x d`が追加され、Claude Opus 4.1にBedrock（2027年1月8日）・Vertex（2026年9月14日、廃止済み）の廃止警告が付くようになった。v2.1.347（12/14）で追加されていた`/remote-control &lt;message&gt;`によるRemote Control起動と、カスタムスラッシュコマンドの`$N`展開仕様変更（`ID$1`は変換されず`$ARGUMENTS[1]`を使う）も合わせて確認しておきたい｜Claude code の PowerUP info">
+<meta property="og:description" content="v2.1.353（12/18）とv2.1.347（12/14）のchangelogから、明日からの作業に直結する変更をまとめた。MCPサーバー経由のSkill配信のGA化、auto modeのブロック回避、確認プロンプトの拒否ショートカット、Opus 4.1の廃止予告、Remote Controlの起動方法、カスタムコマンドの引数展開仕様変更が中心。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.92</p>
+      <div class="article__head">
+        <span class="chip">2026.12.20</span>
+        <h1>v2.1.353（12/18）でMCPサーバー経由のAgent Skills配信が一般提供（GA）になり、auto modeは`permissions.deny`等のdeny/askルールを事前にClaudeへ提示してブロックに当たりにくくなった。ブロックされたサイト・コマンドの確認プロンプトには拒否して次に進める`ctrl+x d`が追加され、Claude Opus 4.1にBedrock（2027年1月8日）・Vertex（2026年9月14日、廃止済み）の廃止警告が付くようになった。v2.1.347（12/14）で追加されていた`/remote-control &lt;message&gt;`によるRemote Control起動と、カスタムスラッシュコマンドの`$N`展開仕様変更（`ID$1`は変換されず`$ARGUMENTS[1]`を使う）も合わせて確認しておきたい</h1>
+        <div class="article__date">2026年12月20日(日)公開 ／ VOL.92</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#e6002d 0%,#7a0038 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.92</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.20</div>
+      </div></div>
+      <p class="lead">v2.1.353（12/18）とv2.1.347（12/14）のchangelogから、明日からの作業に直結する変更をまとめた。MCPサーバー経由のSkill配信のGA化、auto modeのブロック回避、確認プロンプトの拒否ショートカット、Opus 4.1の廃止予告、Remote Controlの起動方法、カスタムコマンドの引数展開仕様変更が中心。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">MCPサーバー経由のAgent Skills配信が一般提供（GA）に</a></li><li><a href="#item-2">auto modeが`permissions.deny`等のdeny/askルールを事前にClaudeへ提示するように</a></li><li><a href="#item-3">ブロックされたサイト・コマンドの確認プロンプトに拒否して次へ進める`ctrl+x d`が追加</a></li><li><a href="#item-4">カスタムスラッシュコマンドの`$N`展開仕様が変更。`ID$1`のような埋め込みは変換されなくなった</a></li><li><a href="#item-5">Claude Opus 4.1に廃止警告。Bedrockは2027年1月8日、Vertexは2026年9月14日に廃止済み</a></li><li><a href="#item-6">`/remote-control &lt;message&gt;`でRemote Controlの起動とメッセージ送信を同時に</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">新機能</span>
+      <h2>MCPサーバー経由のAgent Skills配信が一般提供（GA）に</h2>
+      <p>v2.1.353（12/18）で、MCPサーバーがAgent Skillsを配信する機能が一般提供（GA）になった。この機能はv2.1.332（11/24）でパブリックベータとして追加されたもので、MCPサーバー側がツール・プロンプト・リソースと同様にSkillをセッションへ配信できる仕組み。ベータ期間を経て正式版になった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>ベータ扱いを理由にMCPサーバー経由のSkill配信を様子見していた場合、GA移行を機に本格導入を検討する</li><li>組織でMCPサーバーからのSkill配信を許可するかどうかのポリシーを改めて確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">ワークフロー</span>
+      <h2>auto modeが`permissions.deny`等のdeny/askルールを事前にClaudeへ提示するように</h2>
+      <p>v2.1.353（12/18）で、auto modeは設定の<code>permissions.deny</code>・<code>autoMode.soft_deny</code>・<code>autoMode.hard_deny</code>のルール内容をあらかじめClaudeに示すようになった。何が禁止されているかを把握した上で動くため、実行してからブロックされて止まる、という事態に当たりにくくなる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>auto modeでdeny系ルールを設定している場合、アップデート後にブロックされて止まる頻度が減っているか確認する</li><li>禁止事項を把握した上でClaudeが代替手段を提案してくるようになったかどうかも見ておく</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">Tips</span>
+      <h2>ブロックされたサイト・コマンドの確認プロンプトに拒否して次へ進める`ctrl+x d`が追加</h2>
+      <p>v2.1.353（12/18）で、ブロックされたサイトやコマンドの確認プロンプトに<code>ctrl+x d</code>が追加された。これを押すと、その操作を拒否した上で次のプロンプトに進められる。これまでは「このセッションで許可」「常に許可」のどちらかを選ぶしかなかった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>確認カードが出て今回は許可したくない場合、黙って無視せず<code>ctrl+x d</code>で明示的に拒否して先に進める</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">注意点</span>
+      <h2>カスタムスラッシュコマンドの`$N`展開仕様が変更。`ID$1`のような埋め込みは変換されなくなった</h2>
+      <p>v2.1.347（12/14）で、カスタムスラッシュコマンド内の<code>$N</code>の展開仕様が変更された（破壊的変更）。これまでは<code>ID$1</code>のように識別子の一部に埋め込んでも<code>$1</code>が展開されていたが、今後はそうした埋め込みは変換されない。引数を文字列の一部として埋め込みたい場合は<code>$ARGUMENTS[1]</code>という書き方を使う必要がある。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>自作のカスタムスラッシュコマンドで<code>ID$1</code>のように<code>$N</code>を他の文字列にくっつけて書いている箇所がないか洗い出す</li><li>見つかった場合は<code>$ARGUMENTS[1]</code>のような書き方に直し、アップデート後に引数が展開されているか確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.347)</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">注意点</span>
+      <h2>Claude Opus 4.1に廃止警告。Bedrockは2027年1月8日、Vertexは2026年9月14日に廃止済み</h2>
+      <p>v2.1.353（12/18）で、Claude Opus 4.1に対する廃止警告が追加された。Amazon Bedrockでは2027年1月8日に廃止予定、Google Vertex AIでは2026年9月14日にすでに廃止済みであることが表示される。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>BedrockやVertex経由でOpus 4.1を使っている場合、<code>/model</code>で別のモデルへの切り替えを検討する</li><li>Bedrockなら2027年1月8日より前に移行を済ませる。Vertexはすでに廃止済みなので使えていない可能性がある</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">Tips</span>
+      <h2>`/remote-control &lt;message&gt;`でRemote Controlの起動とメッセージ送信を同時に</h2>
+      <p>v2.1.347（12/14）で、<code>/remote-control &lt;message&gt;</code>というコマンドが追加された。これを実行するとRemote Controlが起動すると同時に、指定したメッセージがその場で送信される。停止する場合は<code>/remote-control off</code>を使う。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>Remote Controlを起動してからメッセージを打つ、という2ステップの代わりに<code>/remote-control &lt;message&gt;</code>で一度に済ませる</li><li>止めたいときは<code>/remote-control off</code>を実行する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.347)</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-19.html">v2.1.352（12/17）で`/code-review --stack`によりスタックしたブランチ群を一括レビューできるようになり、MCPツールのパラメータ単位でdeny/askルールを書けるようになった。カスタム証明書・TLS設定を使うPro/Max/Ultraセッションの一部リクエストが`/v1/messages/`配下のパスに変わり、2027年1月5日以降はプロキシ経由の全有料プランに同様の変更が入る予定。同バージョンでmacOSのサンドボックスから特定のlocalhostポートへ接続できる`sandbox.network.allowLocalPorts`、OpenTelemetryにMCP・Skill・プラグイン名を記録する`OTEL_LOG_TOOL_NAMES`が追加され、usage limitリセット後にworkflowのサブエージェントが最初からやり直さず途中から再開できるよう修正された</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
