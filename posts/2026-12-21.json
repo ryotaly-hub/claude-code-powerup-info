@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-21",
+  "headline": "v2.1.353（12/18）で、相対パスを伴う単独の`rm -rf`実行時に対象フォルダを表示するようBash権限プロンプトが改善され、`find`で`-prune`と`-delete`を併用するコマンドは誤って刈り込みフォルダ内を削除する不具合があったため拒否されるようになった。同バージョンで`claude -p --output-format json`にバックグラウンド作業の前のターンの回答を含む`earlier_results`が追加され、`/claude-api`スキルはC#のManaged Agentsガイドと、Ruby・Rustのバッチ/ファイルガイドが加わり現行のAnthropic SDKに沿った内容に更新された。2027年1月6日以降はネイティブインストールのリリースチャンネルを古いリリースに戻してもバージョンが巻き戻らなくなる予定なので、ダウングレード運用をしている場合は確認しておきたい",
+  "items": [
+    {
+      "category": "Tips",
+      "title": "Bashの権限プロンプトが改善。相対パスを伴う単独の`rm -r`では実行フォルダを表示",
+      "body": "v2.1.353で、`rm -rf build`のように相対パスを伴う単独の`rm -r`系コマンドを実行しようとすると、権限確認ダイアログにそのコマンドが**実行されるフォルダ**が表示されるようになった。\n\nworktreeや複数のサブディレクトリを行き来しながら作業していると、カレントディレクトリを勘違いしたまま削除系コマンドを承認してしまう事故が起きやすい。この表示はその場で気づけるようにするためのものだ。",
+      "howto": [
+        "`rm -rf` 系の承認ダイアログが出たら、コマンド文字列だけでなく表示された実行フォルダのパスも必ず確認してから承認する",
+        "worktreeを複数切り替えて作業する時は特にこの表示を見る癖をつける"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "auto modeがコマンドをブロックした後のプロンプトを改善。Claudeによる説明を表示",
+      "body": "auto modeがコマンドをブロックした後に出る確認プロンプトに、**Claudeがそのコマンドについて行った説明**が表示されるようになった。表示されるのは、auto modeがブロックの理由を示した場合のみ。\n\nこれまではブロックされたコマンド自体しか見えず、なぜ実行しようとしたのか・何のためのコマンドなのかを確認するにはチャット欄を遡る必要があった。",
+      "howto": [
+        "auto modeでブロックされた時は、コマンドの横に出るClaudeの説明を読んでから「このセッションでは常に許可」や拒否を選ぶ",
+        "説明が妥当でも理由が表示されない場合は、手元でコマンドの意図を確認してから判断する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "`find`で`-prune`と`-delete`を併用するコマンドは拒否されるように",
+      "body": "Bashツールの`find`コマンドで`-prune`と`-delete`を併用すると、本来除外したいはずの刈り込みフォルダの中身まで削除されてしまう不具合がmacOS・Linuxにあった。v2.1.353でこの不具合を修正するのと同時に、このパターンのコマンド自体が**拒否される**ようになった。",
+      "howto": [
+        "`find . -path ./node_modules -prune -delete` のような一括削除スクリプトを使っている場合は動かなくなるので、`-prune -o ... -delete` のように除外対象を明示する書き方に直す",
+        "大量削除が目的なら、対象ディレクトリを先に絞り込んでから`rm -rf`する方が安全で分かりやすい"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "新機能",
+      "title": "`claude -p --output-format json` に `earlier_results` が追加",
+      "body": "`claude -p --output-format json` の出力に `earlier_results` フィールドが追加された。バックグラウンド作業の完了などで別のターンが始まったとき、**以前のターンの回答**がここに含まれる。\n\nCI連携や自動化スクリプトで `-p` の出力をパースしている場合、これまでは途中のターンの結果が出力から欠けることがあったはずだ。",
+      "howto": [
+        "`-p --output-format json` でバックグラウンドタスクを扱うスクリプトを書いているなら、最終出力の `earlier_results` も読んで途中ターンの回答を取りこぼさないようにする"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "`/claude-api` スキルにC#のManaged AgentsガイドとRuby・Rustのバッチ/ファイルガイドが追加",
+      "body": "組み込みの `/claude-api` スキルが更新され、C#向けのManaged Agentsガイド、RubyとRust向けのバッチ処理・ファイル操作ガイドが追加された。あわせて、サンプルコードが現行のAnthropic SDKとその組み込みヘルパーに沿った内容になった。",
+      "howto": [
+        "Claude APIを呼ぶコードを書く時は、まず `/claude-api` を実行して対象言語の最新サンプルを確認してから実装に入る",
+        "C#でManaged Agentsを使う予定がある場合、このガイドが追加された`/claude-api`から着手すると手順を把握しやすい"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "2027年1月6日以降、ネイティブインストールはリリースチャンネルを古いリリースに戻してもバージョンが巻き戻らなくなる",
+      "body": "ネイティブインストール版のClaude Codeは、2027年1月6日以降、リリースチャンネルが2.1.353より前のリリースに戻っても**現在のバージョンのまま**になる仕様に変わる予定。明示的に古いバージョンを使いたい場合は、引き続き `claude install <version>` でインストールできる。",
+      "howto": [
+        "リリースチャンネルの切り替えでバージョンのダウングレードを運用している場合は、2027年1月6日までに `claude install <version>` を使った明示的なピン留め運用に切り替える"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}

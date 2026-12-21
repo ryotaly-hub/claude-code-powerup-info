@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v2.1.353（12/18）で、相対パスを伴う単独の`rm -rf`実行時に対象フォルダを表示するようBash権限プロンプトが改善され、`find`で`-prune`と`-delete`を併用するコマンドは誤って刈り込みフォルダ内を削除する不具合があったため拒否されるようになった。同バージョンで`claude -p --output-format json`にバックグラウンド作業の前のターンの回答を含む`earlier_results`が追加され、`/claude-api`スキルはC#のManaged Agentsガイドと、Ruby・Rustのバッチ/ファイルガイドが加わり現行のAnthropic SDKに沿った内容に更新された。2027年1月6日以降はネイティブインストールのリリースチャンネルを古いリリースに戻してもバージョンが巻き戻らなくなる予定なので、ダウングレード運用をしている場合は確認しておきたい｜Claude code の PowerUP info</title>
+<meta name="description" content="undefined">
+<meta property="og:title" content="v2.1.353（12/18）で、相対パスを伴う単独の`rm -rf`実行時に対象フォルダを表示するようBash権限プロンプトが改善され、`find`で`-prune`と`-delete`を併用するコマンドは誤って刈り込みフォルダ内を削除する不具合があったため拒否されるようになった。同バージョンで`claude -p --output-format json`にバックグラウンド作業の前のターンの回答を含む`earlier_results`が追加され、`/claude-api`スキルはC#のManaged Agentsガイドと、Ruby・Rustのバッチ/ファイルガイドが加わり現行のAnthropic SDKに沿った内容に更新された。2027年1月6日以降はネイティブインストールのリリースチャンネルを古いリリースに戻してもバージョンが巻き戻らなくなる予定なので、ダウングレード運用をしている場合は確認しておきたい｜Claude code の PowerUP info">
+<meta property="og:description" content="undefined">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.93</p>
+      <div class="article__head">
+        <span class="chip">2026.12.21</span>
+        <h1>v2.1.353（12/18）で、相対パスを伴う単独の`rm -rf`実行時に対象フォルダを表示するようBash権限プロンプトが改善され、`find`で`-prune`と`-delete`を併用するコマンドは誤って刈り込みフォルダ内を削除する不具合があったため拒否されるようになった。同バージョンで`claude -p --output-format json`にバックグラウンド作業の前のターンの回答を含む`earlier_results`が追加され、`/claude-api`スキルはC#のManaged Agentsガイドと、Ruby・Rustのバッチ/ファイルガイドが加わり現行のAnthropic SDKに沿った内容に更新された。2027年1月6日以降はネイティブインストールのリリースチャンネルを古いリリースに戻してもバージョンが巻き戻らなくなる予定なので、ダウングレード運用をしている場合は確認しておきたい</h1>
+        <div class="article__date">2026年12月21日(月)公開 ／ VOL.93</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.93</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.21</div>
+      </div></div>
+      <p class="lead">undefined</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">Bashの権限プロンプトが改善。相対パスを伴う単独の`rm -r`では実行フォルダを表示</a></li><li><a href="#item-2">auto modeがコマンドをブロックした後のプロンプトを改善。Claudeによる説明を表示</a></li><li><a href="#item-3">`find`で`-prune`と`-delete`を併用するコマンドは拒否されるように</a></li><li><a href="#item-4">`claude -p --output-format json` に `earlier_results` が追加</a></li><li><a href="#item-5">`/claude-api` スキルにC#のManaged AgentsガイドとRuby・Rustのバッチ/ファイルガイドが追加</a></li><li><a href="#item-6">2027年1月6日以降、ネイティブインストールはリリースチャンネルを古いリリースに戻してもバージョンが巻き戻らなくなる</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">Tips</span>
+      <h2>Bashの権限プロンプトが改善。相対パスを伴う単独の`rm -r`では実行フォルダを表示</h2>
+      <p>v2.1.353で、<code>rm -rf build</code>のように相対パスを伴う単独の<code>rm -r</code>系コマンドを実行しようとすると、権限確認ダイアログにそのコマンドが<strong>実行されるフォルダ</strong>が表示されるようになった。</p>
+      <p>worktreeや複数のサブディレクトリを行き来しながら作業していると、カレントディレクトリを勘違いしたまま削除系コマンドを承認してしまう事故が起きやすい。この表示はその場で気づけるようにするためのものだ。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>rm -rf</code> 系の承認ダイアログが出たら、コマンド文字列だけでなく表示された実行フォルダのパスも必ず確認してから承認する</li><li>worktreeを複数切り替えて作業する時は特にこの表示を見る癖をつける</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">ワークフロー</span>
+      <h2>auto modeがコマンドをブロックした後のプロンプトを改善。Claudeによる説明を表示</h2>
+      <p>auto modeがコマンドをブロックした後に出る確認プロンプトに、<strong>Claudeがそのコマンドについて行った説明</strong>が表示されるようになった。表示されるのは、auto modeがブロックの理由を示した場合のみ。</p>
+      <p>これまではブロックされたコマンド自体しか見えず、なぜ実行しようとしたのか・何のためのコマンドなのかを確認するにはチャット欄を遡る必要があった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>auto modeでブロックされた時は、コマンドの横に出るClaudeの説明を読んでから「このセッションでは常に許可」や拒否を選ぶ</li><li>説明が妥当でも理由が表示されない場合は、手元でコマンドの意図を確認してから判断する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">注意点</span>
+      <h2>`find`で`-prune`と`-delete`を併用するコマンドは拒否されるように</h2>
+      <p>Bashツールの<code>find</code>コマンドで<code>-prune</code>と<code>-delete</code>を併用すると、本来除外したいはずの刈り込みフォルダの中身まで削除されてしまう不具合がmacOS・Linuxにあった。v2.1.353でこの不具合を修正するのと同時に、このパターンのコマンド自体が<strong>拒否される</strong>ようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>find . -path ./node_modules -prune -delete</code> のような一括削除スクリプトを使っている場合は動かなくなるので、<code>-prune -o ... -delete</code> のように除外対象を明示する書き方に直す</li><li>大量削除が目的なら、対象ディレクトリを先に絞り込んでから<code>rm -rf</code>する方が安全で分かりやすい</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">新機能</span>
+      <h2>`claude -p --output-format json` に `earlier_results` が追加</h2>
+      <p><code>claude -p --output-format json</code> の出力に <code>earlier_results</code> フィールドが追加された。バックグラウンド作業の完了などで別のターンが始まったとき、<strong>以前のターンの回答</strong>がここに含まれる。</p>
+      <p>CI連携や自動化スクリプトで <code>-p</code> の出力をパースしている場合、これまでは途中のターンの結果が出力から欠けることがあったはずだ。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>-p --output-format json</code> でバックグラウンドタスクを扱うスクリプトを書いているなら、最終出力の <code>earlier_results</code> も読んで途中ターンの回答を取りこぼさないようにする</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">エコシステム</span>
+      <h2>`/claude-api` スキルにC#のManaged AgentsガイドとRuby・Rustのバッチ/ファイルガイドが追加</h2>
+      <p>組み込みの <code>/claude-api</code> スキルが更新され、C#向けのManaged Agentsガイド、RubyとRust向けのバッチ処理・ファイル操作ガイドが追加された。あわせて、サンプルコードが現行のAnthropic SDKとその組み込みヘルパーに沿った内容になった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>Claude APIを呼ぶコードを書く時は、まず <code>/claude-api</code> を実行して対象言語の最新サンプルを確認してから実装に入る</li><li>C#でManaged Agentsを使う予定がある場合、このガイドが追加された<code>/claude-api</code>から着手すると手順を把握しやすい</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">注意点</span>
+      <h2>2027年1月6日以降、ネイティブインストールはリリースチャンネルを古いリリースに戻してもバージョンが巻き戻らなくなる</h2>
+      <p>ネイティブインストール版のClaude Codeは、2027年1月6日以降、リリースチャンネルが2.1.353より前のリリースに戻っても<strong>現在のバージョンのまま</strong>になる仕様に変わる予定。明示的に古いバージョンを使いたい場合は、引き続き <code>claude install &lt;version&gt;</code> でインストールできる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>リリースチャンネルの切り替えでバージョンのダウングレードを運用している場合は、2027年1月6日までに <code>claude install &lt;version&gt;</code> を使った明示的なピン留め運用に切り替える</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-20.html">v2.1.353（12/18）でMCPサーバー経由のAgent Skills配信が一般提供（GA）になり、auto modeは`permissions.deny`等のdeny/askルールを事前にClaudeへ提示してブロックに当たりにくくなった。ブロックされたサイト・コマンドの確認プロンプトには拒否して次に進める`ctrl+x d`が追加され、Claude Opus 4.1にBedrock（2027年1月8日）・Vertex（2026年9月14日、廃止済み）の廃止警告が付くようになった。v2.1.347（12/14）で追加されていた`/remote-control &lt;message&gt;`によるRemote Control起動と、カスタムスラッシュコマンドの`$N`展開仕様変更（`ID$1`は変換されず`$ARGUMENTS[1]`を使う）も合わせて確認しておきたい</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
