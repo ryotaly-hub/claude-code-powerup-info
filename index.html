@@ -29,22 +29,33 @@
 
   <div class="wrap">
     <section class="hero">
-      <a class="hero__thumb" href="posts/2026-12-21.html"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
+      <a class="hero__thumb" href="posts/2026-12-22.html"><div class="thumb" style="background:linear-gradient(135deg,#0f6b52 0%,#57b894 100%)">
         <div class="thumb__deco"></div>
-        <div class="thumb__issue">POWERUP INFO / VOL.93</div>
-        <div class="thumb__date" style="font-size:38px">2026.12.21</div>
+        <div class="thumb__issue">POWERUP INFO / VOL.94</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.22</div>
       </div></a>
       <div class="hero__body">
         <span class="chip">最新号</span>
-        <h1>v2.1.353（12/18）で、相対パスを伴う単独の`rm -rf`実行時に対象フォルダを表示するようBash権限プロンプトが改善され、`find`で`-prune`と`-delete`を併用するコマンドは誤って刈り込みフォルダ内を削除する不具合があったため拒否されるようになった。同バージョンで`claude -p --output-format json`にバックグラウンド作業の前のターンの回答を含む`earlier_results`が追加され、`/claude-api`スキルはC#のManaged Agentsガイドと、Ruby・Rustのバッチ/ファイルガイドが加わり現行のAnthropic SDKに沿った内容に更新された。2027年1月6日以降はネイティブインストールのリリースチャンネルを古いリリースに戻してもバージョンが巻き戻らなくなる予定なので、ダウングレード運用をしている場合は確認しておきたい</h1>
-        <p>undefined</p>
-        <a class="readmore" href="posts/2026-12-21.html">この号を読む</a>
+        <h1>v2.1.353（12/18）で、`ANTHROPIC_AUTH_TOKEN`と独自`ANTHROPIC_BASE_URL`を使う構成では`x-api-key`ヘッダーが自動設定されなくなり、プロキシが401を返す場合は`ANTHROPIC_API_KEY`・`apiKeyHelper`・カスタムヘッダーのいずれかを明示的に設定する必要が出てきた。Claude Code on the webのクラウドセッションがDSAまたは旧来のDiffie-Hellmanのみに対応したサーバーへ接続する経路は2027年1月4日以降に終了予定で、`mcp_tool`フックはMCPサーバーとの接続・セッションが切れている場合にガード対象の操作をブロックするようになった（`onFailure: &quot;continue&quot;`で従来どおり進められる）。同バージョンで`claude doctor`にClaude in Chromeが組織ポリシーで無効化されているかを表示するセクションが加わり、GhosttyとkittyのフルスクリーンターミナルにはClaude Codeの会話内画像のサムネイル表示とリンクのホバー表示が追加された。v2.1.352（12/17）で追加されたGoogle Cloud版Claude ModelsでのOpus 5.5・最新Fable向けfast modeも合わせて確認しておきたい</h1>
+        <p>v2.1.353（12/18）とv2.1.352（12/17）のchangelogから、明日からの作業に直結する変更をまとめた。カスタムプロキシの認証ヘッダー変更、レガシー暗号接続の廃止予告、MCPフックの挙動変更、`claude doctor`でのChrome拡張の可視化、フルスクリーン表示の改善、Google CloudでのFable fast modeが中心。</p>
+        <a class="readmore" href="posts/2026-12-22.html">この号を読む</a>
       </div>
     </section>
   </div>
   <div class="wrap">
     <div class="section-head"><h2>バックナンバー</h2><span>ARCHIVE</span></div>
     <div class="cards">
+      <a class="card" href="posts/2026-12-21.html">
+        <div class="card__thumb"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.93</div>
+        <div class="thumb__date">2026.12.21</div>
+      </div></div>
+        <span class="chip">VOL.93</span>
+        <div class="card__title">v2.1.353（12/18）で、相対パスを伴う単独の`rm -rf`実行時に対象フォルダを表示するようBash権限プロンプトが改善され、`find`で`-prune`と`-delete`を併用するコマンドは誤って刈り込みフォルダ内を削除する不具合があったため拒否されるようになった。同バージョンで`claude -p --output-format json`にバックグラウンド作業の前のターンの回答を含む`earlier_results`が追加され、`/claude-api`スキルはC#のManaged Agentsガイドと、Ruby・Rustのバッチ/ファイルガイドが加わり現行のAnthropic SDKに沿った内容に更新された。2027年1月6日以降はネイティブインストールのリリースチャンネルを古いリリースに戻してもバージョンが巻き戻らなくなる予定なので、ダウングレード運用をしている場合は確認しておきたい</div>
+        <p class="card__excerpt">v2.1.353（12/18）のchangelogから、明日からの作業に直結する変更をまとめた。Bash権限プロンプトの改善、`find…</p>
+        <div class="card__meta">2026年12月21日(月)</div>
+      </a>
       <a class="card" href="posts/2026-12-20.html">
         <div class="card__thumb"><div class="thumb" style="background:linear-gradient(135deg,#e6002d 0%,#7a0038 100%)">
         <div class="thumb__deco"></div>

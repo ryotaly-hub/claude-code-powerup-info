@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>v2.1.353（12/18）で、相対パスを伴う単独の`rm -rf`実行時に対象フォルダを表示するようBash権限プロンプトが改善され、`find`で`-prune`と`-delete`を併用するコマンドは誤って刈り込みフォルダ内を削除する不具合があったため拒否されるようになった。同バージョンで`claude -p --output-format json`にバックグラウンド作業の前のターンの回答を含む`earlier_results`が追加され、`/claude-api`スキルはC#のManaged Agentsガイドと、Ruby・Rustのバッチ/ファイルガイドが加わり現行のAnthropic SDKに沿った内容に更新された。2027年1月6日以降はネイティブインストールのリリースチャンネルを古いリリースに戻してもバージョンが巻き戻らなくなる予定なので、ダウングレード運用をしている場合は確認しておきたい｜Claude code の PowerUP info</title>
-<meta name="description" content="undefined">
+<meta name="description" content="v2.1.353（12/18）のchangelogから、明日からの作業に直結する変更をまとめた。Bash権限プロンプトの改善、`find`の危険な組み合わせの拒否、auto modeのブロック説明表示、`claude -p`のJSON出力拡張、`/claude-api`スキルの更新、ネイティブインストールのダウングレード仕様変更が中心。">
 <meta property="og:title" content="v2.1.353（12/18）で、相対パスを伴う単独の`rm -rf`実行時に対象フォルダを表示するようBash権限プロンプトが改善され、`find`で`-prune`と`-delete`を併用するコマンドは誤って刈り込みフォルダ内を削除する不具合があったため拒否されるようになった。同バージョンで`claude -p --output-format json`にバックグラウンド作業の前のターンの回答を含む`earlier_results`が追加され、`/claude-api`スキルはC#のManaged Agentsガイドと、Ruby・Rustのバッチ/ファイルガイドが加わり現行のAnthropic SDKに沿った内容に更新された。2027年1月6日以降はネイティブインストールのリリースチャンネルを古いリリースに戻してもバージョンが巻き戻らなくなる予定なので、ダウングレード運用をしている場合は確認しておきたい｜Claude code の PowerUP info">
-<meta property="og:description" content="undefined">
+<meta property="og:description" content="v2.1.353（12/18）のchangelogから、明日からの作業に直結する変更をまとめた。Bash権限プロンプトの改善、`find`の危険な組み合わせの拒否、auto modeのブロック説明表示、`claude -p`のJSON出力拡張、`/claude-api`スキルの更新、ネイティブインストールのダウングレード仕様変更が中心。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
@@ -40,7 +40,7 @@
         <div class="thumb__issue">POWERUP INFO / VOL.93</div>
         <div class="thumb__date" style="font-size:38px">2026.12.21</div>
       </div></div>
-      <p class="lead">undefined</p>
+      <p class="lead">v2.1.353（12/18）のchangelogから、明日からの作業に直結する変更をまとめた。Bash権限プロンプトの改善、`find`の危険な組み合わせの拒否、auto modeのブロック説明表示、`claude -p`のJSON出力拡張、`/claude-api`スキルの更新、ネイティブインストールのダウングレード仕様変更が中心。</p>
       <nav class="toc">
       <h2>この号の内容</h2>
       <ol><li><a href="#item-1">Bashの権限プロンプトが改善。相対パスを伴う単独の`rm -r`では実行フォルダを表示</a></li><li><a href="#item-2">auto modeがコマンドをブロックした後のプロンプトを改善。Claudeによる説明を表示</a></li><li><a href="#item-3">`find`で`-prune`と`-delete`を併用するコマンドは拒否されるように</a></li><li><a href="#item-4">`claude -p --output-format json` に `earlier_results` が追加</a></li><li><a href="#item-5">`/claude-api` スキルにC#のManaged AgentsガイドとRuby・Rustのバッチ/ファイルガイドが追加</a></li><li><a href="#item-6">2027年1月6日以降、ネイティブインストールはリリースチャンネルを古いリリースに戻してもバージョンが巻き戻らなくなる</a></li></ol>

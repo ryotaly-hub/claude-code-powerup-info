@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-22",
+  "headline": "v2.1.353（12/18）で、`ANTHROPIC_AUTH_TOKEN`と独自`ANTHROPIC_BASE_URL`を使う構成では`x-api-key`ヘッダーが自動設定されなくなり、プロキシが401を返す場合は`ANTHROPIC_API_KEY`・`apiKeyHelper`・カスタムヘッダーのいずれかを明示的に設定する必要が出てきた。Claude Code on the webのクラウドセッションがDSAまたは旧来のDiffie-Hellmanのみに対応したサーバーへ接続する経路は2027年1月4日以降に終了予定で、`mcp_tool`フックはMCPサーバーとの接続・セッションが切れている場合にガード対象の操作をブロックするようになった（`onFailure: \"continue\"`で従来どおり進められる）。同バージョンで`claude doctor`にClaude in Chromeが組織ポリシーで無効化されているかを表示するセクションが加わり、GhosttyとkittyのフルスクリーンターミナルにはClaude Codeの会話内画像のサムネイル表示とリンクのホバー表示が追加された。v2.1.352（12/17）で追加されたGoogle Cloud版Claude ModelsでのOpus 5.5・最新Fable向けfast modeも合わせて確認しておきたい",
+  "lead": "v2.1.353（12/18）とv2.1.352（12/17）のchangelogから、明日からの作業に直結する変更をまとめた。カスタムプロキシの認証ヘッダー変更、レガシー暗号接続の廃止予告、MCPフックの挙動変更、`claude doctor`でのChrome拡張の可視化、フルスクリーン表示の改善、Google CloudでのFable fast modeが中心。",
+  "items": [
+    {
+      "category": "注意点",
+      "title": "`ANTHROPIC_AUTH_TOKEN`＋独自`ANTHROPIC_BASE_URL`構成では`x-api-key`が自動設定されなくなった",
+      "body": "v2.1.353で、`ANTHROPIC_AUTH_TOKEN`と独自の`ANTHROPIC_BASE_URL`を組み合わせて使っている場合のリクエストヘッダーの扱いが変わった。これまでは`x-api-key`ヘッダーが自動的に設定されることがあったが、今後は`ANTHROPIC_API_KEY`・`apiKeyHelper`・カスタムヘッダーのいずれかを明示的に使った場合のみ`x-api-key`が設定される。\n\n社内プロキシ・ゲートウェイ側で`x-api-key`の有無をチェックしている場合、このアップデート後にプロキシが401を返すようになる可能性がある。",
+      "howto": [
+        "独自`ANTHROPIC_BASE_URL`を使う構成でアップデート後に401エラーが出るようになったら、まずこの変更を疑う",
+        "対処は`ANTHROPIC_API_KEY`を設定するか、`apiKeyHelper`、またはプロキシ向けのカスタムヘッダーのいずれかで明示的に認証情報を渡すこと"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "Claude Code on the webのクラウドセッションから、DSAまたは旧来のDiffie-Hellmanのみ対応のサーバーへの接続が2027年1月4日以降終了予定",
+      "body": "v2.1.353で、Claude Code on the webのクラウドセッションが、DSA鍵または元のDiffie-Hellman鍵交換のみに対応したサーバーへ接続する経路の廃止が予告された。対象の接続は2027年1月4日以降に終了する。",
+      "howto": [
+        "クラウドセッションから接続しているサーバー（git remoteやMCPサーバーなど）が古い鍵方式のみに対応していないか、年明けまでに確認しておく",
+        "対応が必要な場合は、サーバー側でより新しい鍵交換方式・鍵形式をサポートするよう更新する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "`mcp_tool`フックが、MCPサーバーとの接続・セッション切断時にガード対象の操作をブロックするように変更",
+      "body": "v2.1.353で、`mcp_tool`フックの挙動が変わった。フックが監視しているMCPサーバーとの接続やセッションが切れている場合、これまでは素通りしていたケースがあったが、今後はガード対象の操作自体がブロックされるようになった。\n\nこれまで通り、接続が切れていてもフックの判定を待たずに操作を進めたい場合は、フックの設定で`\"onFailure\": \"continue\"`を指定する必要がある。",
+      "howto": [
+        "`mcp_tool`フックを使って特定のMCPツール呼び出しを監視・制御している場合、サーバー切断時に意図せず操作がブロックされていないか確認する",
+        "切断時も従来どおり処理を続けたい場合は、そのフックの設定に`\"onFailure\": \"continue\"`を追加する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "`claude doctor`にClaude in Chromeが組織ポリシーで無効化されているかを表示するセクションが追加",
+      "body": "v2.1.353で、`claude doctor`の診断結果にClaude in Chrome（Chrome拡張機能）に関するセクションが追加された。組織のポリシーによってClaude in Chromeが無効化されている場合、そのことと、無効化の原因になっているポリシーキーの名前が表示される。",
+      "howto": [
+        "Claude in Chromeが使えずに困ったら、まず`claude doctor`を実行し、追加されたセクションで組織ポリシーによる無効化がないかを確認する",
+        "ポリシーキーが表示された場合は、その設定を管理している組織の管理者に確認する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "GhosttyとkittyのフルスクリーンターミナルでAIメッセージ内の画像サムネイル表示・リンクのホバー表示が可能に",
+      "body": "v2.1.353で、フルスクリーンモードのレンダリングに2つの表示改善が加わった。GhosttyとkittyのターミナルではClaude Codeとの会話内に含まれる画像がサムネイル表示され、クリックすると拡大できる。また、フルスクリーン表示中はリンクにカーソルを合わせるとそのリンク先アドレスがツールチップで表示されるようになった。どちらもサードパーティのモデルプロバイダーを使っている場合は対象外。",
+      "howto": [
+        "GhosttyまたはkittyでClaude Codeをフルスクリーン表示している場合、会話に含まれる画像がサムネイル表示されるようになっているはずなので確認する",
+        "サムネイル表示が不要なら環境変数`CLAUDE_CODE_IMAGE_THUMBNAILS=0`を設定して無効化できる"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "新機能",
+      "title": "Google Cloud版Claude ModelsでOpus 5.5・最新Fableにfast modeが追加",
+      "body": "v2.1.352（12/17）で、Google Cloud上のClaude Models経由でOpus 5.5と最新のFableを使う場合に、fast mode（`/fast`）が利用できるようになった。これまでfast modeを使うにはAnthropic直契約プランが必要な場面があったが、Google Cloud経由の利用でも選べる対象が広がった。",
+      "howto": [
+        "Google Cloud版Claude Models経由でOpus 5.5・最新Fableを使っている場合、`/fast`でfast modeに切り替えられるか試す",
+        "レスポンス速度を優先したい作業では、このfast modeへの切り替えを検討する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.352)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
