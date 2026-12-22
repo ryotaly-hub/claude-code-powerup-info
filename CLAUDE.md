@@ -8,7 +8,7 @@
 ビルドツール・npm 依存・テストフレームワークは**一切使っていない**。素の Node.js スクリプト 2 本だけで動く。
 
 - `node build.js` — `posts/*.json` を読んで `index.html`・`posts/*.html`・`assets/search-index.js`（ヘッダ検索用）を生成する
-- `node slack.js YYYY-MM-DD` — その号の Slack 投稿文（mrkdwn）を標準出力に出す
+- `node slack.js YYYY-MM-DD` — その号の Slack 投稿文（標準 Markdown）を標準出力に出す
 
 `index.html`・`posts/*.html`・`assets/search-index.js` は**生成物**。手で編集してはいけない（次のビルドで消える）。
 編集してよいのは `posts/*.json`、`build.js`、`slack.js`、`assets/style.css`、`assets/search.js` のみ。
