@@ -1,6 +1,6 @@
 {
   "date": "2026-10-17",
-  "headline": "fork subagent が claude -p・SDK・デスクトップ・VS Code 拡張でもデフォルト有効に。サードパーティプロバイダーでの権限モード既定値の変更にも注意",
+  "headline": "fork subagent が claude -p や VS Code 拡張でもデフォルト有効に",
   "lead": "v2.1.295〜302 の見落とし分を中心に紹介する。fork subagent がターミナル以外でも標準で有効になった一方、claude -p や Agent SDK をサードパーティプロバイダー上で権限モード未指定のまま動かしている場合は、起動時の既定モードが変わる点に注意したい。",
   "items": [
     {

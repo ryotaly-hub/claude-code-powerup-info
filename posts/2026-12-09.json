@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "headline": "v2.1.340（12/8）でacceptEdits運用時に`mv`実行前の確認が入るようになり、ヘッドレス・バックグラウンド実行では`Bash(mv *)`等の許可ルールが必要に。auto modeはPlaywrightクリックなどMCP経由のブラウザ・シミュレータ操作を安全チェックでブロックするようになり、作業ディレクトリ外読み取りの1回限り確認は廃止（`permissions.blockReadsOutsideWorkingDirectories`は継続）。frontmatterが64KBを超えるスキル・コマンド・サブエージェントは読み込まれなくなり`/status`で該当ファイルを確認できる。v2.1.339では`/plugin install <name>@<marketplace>`が即座にユーザースコープでインストールされ、起動中のセッションも`/reload-plugins`なしで新規プラグインを読み込むようになった",
+  "headline": "acceptEdits でも mv の実行前に確認が入るように",
   "lead": "直近のv2.1.339〜v2.1.340のchangelogから、まだ紹介していない実用的な変更をまとめた。ヘッドレス・auto mode運用、スキル読み込み、プラグイン管理に関する内容が中心。",
   "items": [
     {

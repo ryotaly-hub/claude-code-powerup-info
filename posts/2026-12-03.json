@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "headline": "v2.1.334で`/code-review`が変更箇所の上位フォルダのREVIEW.mdも辿るようになった。VS Code新しい見た目には編集ファイルを1つのdiffタブで見る「Review Session Changes」が追加され、Glob/Grepの`./`始まりパターン・権限ルールやスキルの`paths`でのネスト中括弧展開・`LC_ALL=C grep`等でのBash誤判定という3つの地味な不具合も修正された",
+  "headline": "/code-review が上位フォルダの REVIEW.md も辿るように",
   "lead": "12/1・12/2号に続き、v2.1.334のリリースノートから見落としていた5本。ローカルレビューの対象フォルダ拡大とVS Codeでの差分確認に加え、日常的に使うGlob/Grep・Bashコマンドの地味だが実害のある不具合修正に絞った。",
   "items": [
     {

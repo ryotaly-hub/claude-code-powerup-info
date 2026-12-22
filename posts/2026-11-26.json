@@ -1,6 +1,6 @@
 {
   "date": "2026-11-26",
-  "headline": "Opus 4.8のfast modeは11/30に削除されるため早めの切替が必要。v2.1.332ではMCPサーバー提供のSkillが`server:skill`表示でbeta対応し、Skillのインラインシェルコマンドを拒否できる`PreSkillShellCommand`フックが追加。`/permissions`は起動時に無視されるルールを拒否するようになり、computer use有効時は`computer-use`という名前のSkill・コマンドが予約語に",
+  "headline": "Opus 4.8 の fast mode は11/30に削除、MCP提供のSkillもbeta対応",
   "lead": "11/25リリースのv2.1.332の変更と、Opus 4.8のfast mode終了という期限付きの注意点を合わせて6本。fast modeを使っている人は11/30までの対応が必要。",
   "items": [
     {

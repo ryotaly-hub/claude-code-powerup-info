@@ -1,6 +1,6 @@
 {
   "date": "2026-11-18",
-  "headline": "v2.1.327。`claude mcp add-json <name> -`でMCPサーバーのJSONをstdinから渡せるようになりトークンがコマンド履歴に残らなくなった。`/status`に設定・フックの診断項目が追加され、`.mcp.json`を壊さない安全策や、Bashの初回実行を速くする`CLAUDE_CODE_DISABLE_SHELL_HEAD_START`も登場",
+  "headline": "claude mcp add-json が stdin 対応、トークンが履歴に残らない",
   "lead": "11月17日リリースのv2.1.327から、設定ファイルの安全性と診断系の改善を中心に選んだ。MCPサーバーをスクリプトから登録している場合や、`.mcp.json`をプロジェクトで共有している場合は特に関係が深い。",
   "items": [
     {

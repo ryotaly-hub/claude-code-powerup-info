@@ -36,7 +36,7 @@
       </div></a>
       <div class="hero__body">
         <span class="chip">最新号</span>
-        <h1>v2.1.353（12/18）で、`ANTHROPIC_AUTH_TOKEN`と独自`ANTHROPIC_BASE_URL`を使う構成では`x-api-key`ヘッダーが自動設定されなくなり、プロキシが401を返す場合は`ANTHROPIC_API_KEY`・`apiKeyHelper`・カスタムヘッダーのいずれかを明示的に設定する必要が出てきた。Claude Code on the webのクラウドセッションがDSAまたは旧来のDiffie-Hellmanのみに対応したサーバーへ接続する経路は2027年1月4日以降に終了予定で、`mcp_tool`フックはMCPサーバーとの接続・セッションが切れている場合にガード対象の操作をブロックするようになった（`onFailure: &quot;continue&quot;`で従来どおり進められる）。同バージョンで`claude doctor`にClaude in Chromeが組織ポリシーで無効化されているかを表示するセクションが加わり、GhosttyとkittyのフルスクリーンターミナルにはClaude Codeの会話内画像のサムネイル表示とリンクのホバー表示が追加された。v2.1.352（12/17）で追加されたGoogle Cloud版Claude ModelsでのOpus 5.5・最新Fable向けfast modeも合わせて確認しておきたい</h1>
+        <h1>独自プロキシ構成で x-api-key が自動設定されなくなった</h1>
         <p>v2.1.353（12/18）とv2.1.352（12/17）のchangelogから、明日からの作業に直結する変更をまとめた。カスタムプロキシの認証ヘッダー変更、レガシー暗号接続の廃止予告、MCPフックの挙動変更、`claude doctor`でのChrome拡張の可視化、フルスクリーン表示の改善、Google CloudでのFable fast modeが中心。</p>
         <a class="readmore" href="posts/2026-12-22.html">この号を読む</a>
       </div>
@@ -52,7 +52,7 @@
         <div class="thumb__date">2026.12.21</div>
       </div></div>
         <span class="chip">VOL.93</span>
-        <div class="card__title">v2.1.353（12/18）で、相対パスを伴う単独の`rm -rf`実行時に対象フォルダを表示するようBash権限プロンプトが改善され、`find`で`-prune`と`-delete`を併用するコマンドは誤って刈り込みフォルダ内を削除する不具合があったため拒否されるようになった。同バージョンで`claude -p --output-format json`にバックグラウンド作業の前のターンの回答を含む`earlier_results`が追加され、`/claude-api`スキルはC#のManaged Agentsガイドと、Ruby・Rustのバッチ/ファイルガイドが加わり現行のAnthropic SDKに沿った内容に更新された。2027年1月6日以降はネイティブインストールのリリースチャンネルを古いリリースに戻してもバージョンが巻き戻らなくなる予定なので、ダウングレード運用をしている場合は確認しておきたい</div>
+        <div class="card__title">Bashの権限プロンプトが改善、rm -r の実行フォルダを表示</div>
         <p class="card__excerpt">v2.1.353（12/18）のchangelogから、明日からの作業に直結する変更をまとめた。Bash権限プロンプトの改善、`find…</p>
         <div class="card__meta">2026年12月21日(月)</div>
       </a>
@@ -63,7 +63,7 @@
         <div class="thumb__date">2026.12.20</div>
       </div></div>
         <span class="chip">VOL.92</span>
-        <div class="card__title">v2.1.353（12/18）でMCPサーバー経由のAgent Skills配信が一般提供（GA）になり、auto modeは`permissions.deny`等のdeny/askルールを事前にClaudeへ提示してブロックに当たりにくくなった。ブロックされたサイト・コマンドの確認プロンプトには拒否して次に進める`ctrl+x d`が追加され、Claude Opus 4.1にBedrock（2027年1月8日）・Vertex（2026年9月14日、廃止済み）の廃止警告が付くようになった。v2.1.347（12/14）で追加されていた`/remote-control &lt;message&gt;`によるRemote Control起動と、カスタムスラッシュコマンドの`$N`展開仕様変更（`ID$1`は変換されず`$ARGUMENTS[1]`を使う）も合わせて確認しておきたい</div>
+        <div class="card__title">MCPサーバー経由の Agent Skills 配信が一般提供（GA）に</div>
         <p class="card__excerpt">v2.1.353（12/18）とv2.1.347（12/14）のchangelogから、明日からの作業に直結する変更をまとめた。MCPサ…</p>
         <div class="card__meta">2026年12月20日(日)</div>
       </a>
@@ -74,7 +74,7 @@
         <div class="thumb__date">2026.12.19</div>
       </div></div>
         <span class="chip">VOL.91</span>
-        <div class="card__title">v2.1.352（12/17）で`/code-review --stack`によりスタックしたブランチ群を一括レビューできるようになり、MCPツールのパラメータ単位でdeny/askルールを書けるようになった。カスタム証明書・TLS設定を使うPro/Max/Ultraセッションの一部リクエストが`/v1/messages/`配下のパスに変わり、2027年1月5日以降はプロキシ経由の全有料プランに同様の変更が入る予定。同バージョンでmacOSのサンドボックスから特定のlocalhostポートへ接続できる`sandbox.network.allowLocalPorts`、OpenTelemetryにMCP・Skill・プラグイン名を記録する`OTEL_LOG_TOOL_NAMES`が追加され、usage limitリセット後にworkflowのサブエージェントが最初からやり直さず途中から再開できるよう修正された</div>
+        <div class="card__title">/code-review --stack でスタックしたブランチ群を一括レビュー</div>
         <p class="card__excerpt">v2.1.352（12/17）のchangelogから、明日からの作業に直結する変更をまとめた。スタックしたPRの一括レビュー、MCPツ…</p>
         <div class="card__meta">2026年12月19日(土)</div>
       </a>
@@ -85,7 +85,7 @@
         <div class="thumb__date">2026.12.18</div>
       </div></div>
         <span class="chip">VOL.90</span>
-        <div class="card__title">v2.1.349（12/16）でMCPサーバーが発行するイベントを購読できる機能が公開ベータで追加され、`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`で有効化できるようになった。同バージョンでClaude APIドキュメントを検索する組み込みプラグイン「Claude Platform」が追加され、1セッションあたりの同時実行サブエージェント数の既定値が20から64（メモリ4GB以下は32）に拡大された。長時間の`sleep`を含むコマンドもブロックされず実行されるようになり、サンドボックスの未許可サイトへの通信は「即座に失敗しターン後にカードで確認」する方式に変わり、`CLAUDE_CODE_WEB_SEARCH_MODEL`でWeb検索の要約に使うモデルを指定できるようになった</div>
+        <div class="card__title">MCPサーバーのイベント購読が公開ベータに、サブエージェント同時数は64へ</div>
         <p class="card__excerpt">v2.1.349（12/16）のchangelogから、明日からの作業に直結する変更をまとめた。MCPサーバーのイベント購読、API仕様…</p>
         <div class="card__meta">2026年12月18日(金)</div>
       </a>
@@ -96,7 +96,7 @@
         <div class="thumb__date">2026.12.17</div>
       </div></div>
         <span class="chip">VOL.89</span>
-        <div class="card__title">v2.1.348（12/15）でauto memoryの`MEMORY.md`が「絶対に従うべき指示」としては扱われなくなり、厳格なルールは`CLAUDE.md`に書く必要が出てきた。同バージョンで`/code-review`はOpus 5.5・Fable（max以外のeffort）では見逃しバグを優先し軽微な指摘を隠すようになり（`--include-nits`等で復元可）、auto modeがブロックしたコマンドはパイプや`&amp;&amp;`を含んでいても「このセッションでは常に許可」を選べるように改善された。`xargs`経由のコマンドも許可ルールが対象プログラムを許可していれば直接実行されるよう緩和され、OpenTelemetryの使用量データにサードパーティプラグイン・Skill名が記録されるようになり（`OTEL_LOG_TOOL_DETAILS=0`で抑制可）、`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`で壊れた`~/.claude.json`を自動復旧できるようになった</div>
+        <div class="card__title">MEMORY.md は「絶対の指示」ではなくなる、厳格なルールは CLAUDE.md へ</div>
         <p class="card__excerpt">v2.1.348（12/15）のchangelogから、明日からの作業に直結する変更をまとめた。auto memoryとCLAUDE.m…</p>
         <div class="card__meta">2026年12月17日(木)</div>
       </a>
@@ -107,7 +107,7 @@
         <div class="thumb__date">2026.12.16</div>
       </div></div>
         <span class="chip">VOL.88</span>
-        <div class="card__title">v2.1.347（12/14）でMCPサーバーの長時間ジョブに対応する「MCP Tasks」が追加され、`/eval-builder`（β、有料プラン）で`/code-review`の精度を過去PRで検証できるようになった。同バージョンでMCPサーバー由来のSkills（β）がBedrock・Vertex・Foundryでも使えるようになり、VS Code拡張には`claudeCode.transcriptWidth`設定と「Show older messages」ボタンが追加された。`/logout`・`claude auth logout`は失効できなかったMCPサーバーのログインを警告するようになり、Claude Code on the webには複数ファイルをまとめて落とせる「Download all」ボタンが追加された</div>
+        <div class="card__title">MCPサーバーの長時間ジョブに対応する「MCP Tasks」が追加</div>
         <p class="card__excerpt">今号はMCPサーバーまわりの強化と、地味だが運用上見逃せない変更をまとめた。長時間ジョブに対応するMCP Tasks、`/code-re…</p>
         <div class="card__meta">2026年12月16日(水)</div>
       </a>
@@ -118,7 +118,7 @@
         <div class="thumb__date">2026.12.15</div>
       </div></div>
         <span class="chip">VOL.87</span>
-        <div class="card__title">v2.1.347（12/14）でauto modeがブロックしたアクションを`ctrl+x y`／`ctrl+x o`で後から許可できるようになり、macOS・Linux・WSLにはホームフォルダ・ディスク全体への`rm`を拒否する安全チェックが追加された。同バージョンでBash許可ルール（`Bash(rm *)`等）が`xargs`経由のコマンドをカバーしなくなり、`CLAUDE_CONFIG_DIR`設定時は`~/.claude`のinstructionsが読み込まれなくなる（いずれもbreaking change）。`/code-review`は対象省略時にGraphite・git-townスタックの現在のブランチだけをレビューするようになり、指摘表示も「Important」ラベル廃止でラベルなし＝重要に変わった</div>
+        <div class="card__title">auto mode がブロックしたアクションを、あとから許可できるように</div>
         <p class="card__excerpt">直近公開のv2.1.347（12/14）のchangelogから、まだ紹介していない実用的な変更をまとめた。auto modeの承認フロ…</p>
         <div class="card__meta">2026年12月15日(火)</div>
       </a>
@@ -129,7 +129,7 @@
         <div class="thumb__date">2026.12.14</div>
       </div></div>
         <span class="chip">VOL.86</span>
-        <div class="card__title">v2.1.345（12/10）でplan modeの挙動が変わり、ClaudeがExplore・Planエージェントを使うか自動判断するように。v2.1.340（12/8）ではaccept editsモードが`mv`実行前に毎回確認を求めるようになり（破壊的変更）、managed settingsに組織全体でeffortレベルを固定する`lockedEffortLevel`が追加された。v2.1.341（12/9）では`claude -p`が別アカウント・APIキーでのセッション継続前に一時停止するようになり、v2.1.346（12/11）では`claude plugin uninstall`がプラグインの未削除シークレットについて警告するように。v2.1.339（12/7）ではBedrock・Vertex・Foundry向け`/model`にHaiku 5.5が追加された</div>
+        <div class="card__title">plan mode が Explore・Plan エージェントを使うか自動判断するように</div>
         <p class="card__excerpt">plan modeの自動化とaccept editsモードの破壊的変更、CI向けの地味だが見落とすと止まる変更が中心の号。…</p>
         <div class="card__meta">2026年12月14日(月)</div>
       </a>
@@ -140,7 +140,7 @@
         <div class="thumb__date">2026.12.13</div>
       </div></div>
         <span class="chip">VOL.85</span>
-        <div class="card__title">v2.1.339（12/7）で`/effort`を引数なしで実行するとモデルピッカーが開くようになり、v2.1.345（12/10）ではフルスクリーン表示でのシフトクリックによるテキスト選択に対応した。v2.1.346（12/11）ではmacOS組み込みの`rg`が`~/Library/Containers`・`~/Library/Group Containers`をスキップしてホームフォルダ検索時の確認ダイアログが減り、クラウドセッションはネットワーク設定がブロックしたサイトの代わりに許可済みの公式ソースを使うように。v2.1.340（12/8）ではWindowsのBashツールのバックスラッシュの扱いがGit Bash準拠になり、v2.1.337（12/4）では`allowedMcpServers`が組み込みのArtifactsサーバーをブロックしなくなった</div>
+        <div class="card__title">/effort を引数なしで実行するとモデルピッカーが開くように</div>
         <p class="card__excerpt">直近のv2.1.337〜v2.1.346のchangelogから、これまでの号で紹介していない実用的な変更をまとめた。モデルピッカーの開…</p>
         <div class="card__meta">2026年12月13日(日)</div>
       </a>
@@ -151,7 +151,7 @@
         <div class="thumb__date">2026.12.12</div>
       </div></div>
         <span class="chip">VOL.84</span>
-        <div class="card__title">v2.1.346（12/11）でmacOSサンドボックス内でのgitリポジトリclone・初期化が`sandbox.allowNewRepositories`で許可可能になり、Linuxサンドボックスは`PATH`上の他バージョンではなくシステムの`bwrap`・`socat`を使うようになった（breaking change）。バックグラウンドMCPツールの結果が5万文字を超えるとファイル保存に切り替わり、`claude mcp get`はシークレットのheader・env値を`[REDACTED]`表示するように。`claude -p`はスキル・カスタムコマンドのプロンプト構築に失敗すると終了コード1を返すようになった</div>
+        <div class="card__title">macOSサンドボックス内で git リポジトリの clone・初期化を許可可能に</div>
         <p class="card__excerpt">v2.1.346（12/11）のchangelogから、サンドボックス・MCP・ヘッドレス実行に関わる変更をまとめた。Linuxサンドボ…</p>
         <div class="card__meta">2026年12月12日(土)</div>
       </a>
@@ -162,7 +162,7 @@
         <div class="thumb__date">2026.12.11</div>
       </div></div>
         <span class="chip">VOL.83</span>
-        <div class="card__title">v2.1.345（12/10）で`/workflows`から失敗・停止したワークフローを再開できるようになり、`/release-notes`は検索対応の`/changelog`に改称。同バージョンでauto modeがスキル・コマンド・サブエージェントのフックからの承認を無視するようになった。v2.1.341（12/9）ではサンドボックス実行時に保存済みSSH・クラウド認証情報をデフォルトで読めなくなり、auto modeが停止できるのは自分が起動したプログラムのみに。npm経由インストールでNode.js 18/20環境に古いビルドが入る不具合も修正</div>
+        <div class="card__title">失敗・停止したワークフローを /workflows から再開できるように</div>
         <p class="card__excerpt">直近のv2.1.341・v2.1.345のchangelogから、まだ紹介していない実用的な変更をまとめた。ワークフローの再開、コマンド…</p>
         <div class="card__meta">2026年12月11日(金)</div>
       </a>
@@ -173,7 +173,7 @@
         <div class="thumb__date">2026.12.10</div>
       </div></div>
         <span class="chip">VOL.82</span>
-        <div class="card__title">v2.1.337（12/4）で`/plugin install`がgitアドレス直指定に対応し、実行中のスキルをバックグラウンドへ回せるように。v2.1.336（12/3）では`/help`のコマンド一覧が検索対応し、`BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`でAgent SDK・クラウドセッションのバックグラウンドシェルの既定タイムアウトを延長できるようになった。v2.1.335（12/3）では`Interrupt`フックイベントが追加され、ターンが誰（人・別セッション・システム）に中断されたかをフックから検知できる。v2.1.334（12/1）では`/code-review`がフォルダ単位のREVIEW.mdに対応した</div>
+        <div class="card__title">/help のコマンド一覧が検索対応、実行中スキルのバックグラウンド化も</div>
         <p class="card__excerpt">直近のv2.1.334〜v2.1.337のchangelogから、まだ紹介していない実用的な変更をまとめた。プラグイン導入、スキルのバッ…</p>
         <div class="card__meta">2026年12月10日(木)</div>
       </a>
@@ -184,7 +184,7 @@
         <div class="thumb__date">2026.12.09</div>
       </div></div>
         <span class="chip">VOL.81</span>
-        <div class="card__title">v2.1.340（12/8）でacceptEdits運用時に`mv`実行前の確認が入るようになり、ヘッドレス・バックグラウンド実行では`Bash(mv *)`等の許可ルールが必要に。auto modeはPlaywrightクリックなどMCP経由のブラウザ・シミュレータ操作を安全チェックでブロックするようになり、作業ディレクトリ外読み取りの1回限り確認は廃止（`permissions.blockReadsOutsideWorkingDirectories`は継続）。frontmatterが64KBを超えるスキル・コマンド・サブエージェントは読み込まれなくなり`/status`で該当ファイルを確認できる。v2.1.339では`/plugin install &lt;name&gt;@&lt;marketplace&gt;`が即座にユーザースコープでインストールされ、起動中のセッションも`/reload-plugins`なしで新規プラグインを読み込むようになった</div>
+        <div class="card__title">acceptEdits でも mv の実行前に確認が入るように</div>
         <p class="card__excerpt">直近のv2.1.339〜v2.1.340のchangelogから、まだ紹介していない実用的な変更をまとめた。ヘッドレス・auto mod…</p>
         <div class="card__meta">2026年12月9日(水)</div>
       </a>
@@ -195,7 +195,7 @@
         <div class="thumb__date">2026.12.08</div>
       </div></div>
         <span class="chip">VOL.80</span>
-        <div class="card__title">v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをターミナルからclaude.aiコネクタとして追加できるようになり、`/model`・`/effort`などの引数にTab補完が追加された。v2.1.336ではWebFetchがサイト無応答30秒で失敗するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、v2.1.339では別アカウント・組織での会話継続時に確認ダイアログが入り（`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`で無効化可）、入力中のメッセージがある間は許可プロンプトが待つようになった。`disableRemoteControl`の読み方も変わり、有効に戻すには設定から`disableRemoteControl: true`を削除する必要がある</div>
+        <div class="card__title">会話を別アカウントで続けるときに確認が入るように</div>
         <p class="card__excerpt">直近の v2.1.335〜v2.1.339 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。MCP連携・WebF…</p>
         <div class="card__meta">2026年12月8日(火)</div>
       </a>
@@ -206,7 +206,7 @@
         <div class="thumb__date">2026.12.07</div>
       </div></div>
         <span class="chip">VOL.79</span>
-        <div class="card__title">v2.1.335で`/claude-api harness-audit`が追加され、古いモデル向けに書かれたエージェントのループ制限・コンテキスト管理などを検出してdiffで修正案を出せるようになった。同バージョンでLinuxでも`/desktop`・`claude --desktop`が使えるようになり、computer useの承認は操作がないまま2時間（クリップボード・システムショートカットは30分）で失効、承認後24時間でも必ず失効するように。v2.1.336ではArtifactツールの一覧に最後に開いた時間が表示され、VS Code新しい見た目のMCPツール呼び出し行に送信内容を見る「Request」ボタンが付いた。`claude plugin list --json`には組織が必須にしているプラグインかどうかを示す`requiredByOrganization`が追加された</div>
+        <div class="card__title">/claude-api harness-audit で、古いモデル向けのエージェント設計を検出</div>
         <p class="card__excerpt">直近の v2.1.335〜v2.1.336 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。SDK/エージェント…</p>
         <div class="card__meta">2026年12月7日(月)</div>
       </a>
@@ -217,7 +217,7 @@
         <div class="thumb__date">2026.12.06</div>
       </div></div>
         <span class="chip">VOL.78</span>
-        <div class="card__title">v2.1.335で追加された`Interrupt`フックイベントは、ターンの中断が人・別セッション・システムのどれによるものかを伝えるように。v2.1.336では起動時の`--add-dir`確認で「No」を選んでも対象ディレクトリなしでセッションがそのまま始まり、auto modeはBash・PowerShellコマンドをより多く確認対象にするようになった。v2.1.334では管理対象`PostToolUse`フックの書き換え失敗がClaudeにエラーとして伝わるようになり、`claude gateway --config &lt;file&gt; --check config`でGateway設定を起動前に検証できるようになった</div>
+        <div class="card__title">Interrupt フックで、ターンを中断したのが誰かを判別できる</div>
         <p class="card__excerpt">直近の v2.1.334〜v2.1.336 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。フック開発・auto…</p>
         <div class="card__meta">2026年12月6日(日)</div>
       </a>
@@ -228,7 +228,7 @@
         <div class="thumb__date">2026.12.05</div>
       </div></div>
         <span class="chip">VOL.77</span>
-        <div class="card__title">v2.1.337で`/plugin install`にgitアドレスを直接貼ってプラグインを即インストールできるようになり、実行中のスキルをバックグラウンドに回せるように。`claude -p`・SDK実行はauto modeがアクションを確認できないとexit 1で終了するようになり、v2.1.336では`BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`でバックグラウンドBashの既定タイムアウトを延ばせるように、`/help`のコマンド一覧にも検索が付いた</div>
+        <div class="card__title">/plugin install に git アドレスを直接貼れるように</div>
         <p class="card__excerpt">v2.1.336・337では、プラグイン導入とスキル実行周りが使いやすくなった一方、`claude -p`やSDKをCIで使っている場合…</p>
         <div class="card__meta">2026年12月5日(土)</div>
       </a>
@@ -239,7 +239,7 @@
         <div class="thumb__date">2026.12.04</div>
       </div></div>
         <span class="chip">VOL.76</span>
-        <div class="card__title">v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをclaude.aiコネクタとして追加できるようになり、フルスクリーン表示ではファイルパスをクリックして会話横にファイルを表示できるように。`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数にTab補完が追加され、v2.1.336ではGlobが`src/**/*.ts`のようなフォルダ指定パターンでそのフォルダだけを検索して高速化。WebFetchは30秒データが来ないと中断するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、`claude plugin validate`はマーケットプレイスが受け付けない`bin/`内ファイルを警告するように</div>
+        <div class="card__title">claude mcp add --web でリモートMCPを claude.ai コネクタに追加</div>
         <p class="card__excerpt">v2.1.335・336では、MCPコネクタ追加・ファイルプレビュー・Tab補完・Glob高速化など、日々の作業を速くする変更が複数入っ…</p>
         <div class="card__meta">2026年12月4日(金)</div>
       </a>
@@ -250,7 +250,7 @@
         <div class="thumb__date">2026.12.03</div>
       </div></div>
         <span class="chip">VOL.75</span>
-        <div class="card__title">v2.1.334で`/code-review`が変更箇所の上位フォルダのREVIEW.mdも辿るようになった。VS Code新しい見た目には編集ファイルを1つのdiffタブで見る「Review Session Changes」が追加され、Glob/Grepの`./`始まりパターン・権限ルールやスキルの`paths`でのネスト中括弧展開・`LC_ALL=C grep`等でのBash誤判定という3つの地味な不具合も修正された</div>
+        <div class="card__title">/code-review が上位フォルダの REVIEW.md も辿るように</div>
         <p class="card__excerpt">12/1・12/2号に続き、v2.1.334のリリースノートから見落としていた5本。ローカルレビューの対象フォルダ拡大とVS Codeで…</p>
         <div class="card__meta">2026年12月3日(木)</div>
       </a>
@@ -261,7 +261,7 @@
         <div class="thumb__date">2026.12.02</div>
       </div></div>
         <span class="chip">VOL.74</span>
-        <div class="card__title">v2.1.334でオートコンパクトの目標サイズが約400Kに変更され`/config`から確認・調整できるように。Grepは一部セッションでignoreファイルの適用が減り、`/model`には25件超で検索ボックスが追加。Claude Code on the webのスケジュールタスクに「One-time」「Custom」頻度が、VS Code拡張のnew lookにはMermaid図のレンダリングが加わった</div>
+        <div class="card__title">オートコンパクトの目標サイズが約400Kに、/config で調整可能</div>
         <p class="card__excerpt">v2.1.334の変更から、コンテキスト管理・検索・スケジュールタスク・エディタ表示に関わる5本を選んだ。中でもオートコンパクトのしきい…</p>
         <div class="card__meta">2026年12月2日(水)</div>
       </a>
@@ -272,7 +272,7 @@
         <div class="thumb__date">2026.12.01</div>
       </div></div>
         <span class="chip">VOL.73</span>
-        <div class="card__title">v2.1.333で`/code-review`がリポジトリ直下のREVIEW.mdを読むようになり、レビュー基準をチームで共有できるようになった。`--allowedTools`/`--tools`はカンマ区切りの複数値指定で起動が止まる不具合が修正され、compactionでアップロード済みファイルやツール結果が自動で再添付されなくなった。スケジュールタスクと`/loop`は最大30日まで動作を継続できるようになり、管理対象の`extraKnownMarketplaces`は11/30以降デフォルトで自動更新に切り替わる</div>
+        <div class="card__title">/code-review が REVIEW.md を読み、レビュー基準をチームで共有できる</div>
         <p class="card__excerpt">v2.1.330〜333の変更から、レビュー運用・CLI起動・長時間セッション・プラグイン管理に関わる5本を選んだ。中でも`/code-…</p>
         <div class="card__meta">2026年12月1日(火)</div>
       </a>
@@ -283,7 +283,7 @@
         <div class="thumb__date">2026.11.30</div>
       </div></div>
         <span class="chip">VOL.72</span>
-        <div class="card__title">実験的な「Code Mode」は`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`で有効化でき、ツール呼び出しの背後のJavaScriptは`Ctrl+O`で確認できる。VS Code拡張の「Manage plugins」にはインストール済みプラグインのバージョンが表示されるようになり、Bedrock Mantle・Agent Platform・FoundryでのSonnet 5/5.5セッションは既定でauto modeに。Microsoft Foundryの既定モデルはSonnet 5.5へ、`claude self-hosted-runner setup`は環境キー入力時に内容を隠すように</div>
+        <div class="card__title">実験的な「Code Mode」を環境変数で有効化できる</div>
         <p class="card__excerpt">今号は、これまでの号で詳しく触れていなかった実験的機能Code Modeの具体的な使い方と、v2.1.332でのサードパーティ基盤・VS…</p>
         <div class="card__meta">2026年11月30日(月)</div>
       </a>
@@ -294,7 +294,7 @@
         <div class="thumb__date">2026.11.29</div>
       </div></div>
         <span class="chip">VOL.71</span>
-        <div class="card__title">v2.1.327〜330のさらに見落とし分。チャートを描くビルトインmod「easel」が登場し、`/code-review`は対象なし実行時にブランチ全体をレビューしてバグとCLAUDE.md違反のみ報告するように変更（簡素化の指摘は`/simplify`へ分離）。`/status`に壊れたSkill・Agent・Commandファイルの一覧が追加され、`ExitWorktree`は未保存の変更が残るworktree削除前に確認するように。`/tasks`でスケジュールタスクや`/loop`のwakeupを一覧でき、VS Code拡張には`/fork`・`/workflows`コマンドと新設定が追加</div>
+        <div class="card__title">ビルトインmod「easel」が登場、/code-review はブランチ全体が対象に</div>
         <p class="card__excerpt">ここ数号はv2.1.331・332周辺を中心に取り上げてきたが、少し前のv2.1.327〜330にもまだ拾っていない実用的な変更が残って…</p>
         <div class="card__meta">2026年11月29日(日)</div>
       </a>
@@ -305,7 +305,7 @@
         <div class="thumb__date">2026.11.28</div>
       </div></div>
         <span class="chip">VOL.70</span>
-        <div class="card__title">v2.1.328〜332のさらに見落とし分。`/bug`はYes/No確認を挟んでから送信するよう変更され、連打での誤送信を防止。確認ダイアログではPgUp/HomeがNo側に移動し、computer use(macOS)の安全ルール更新で一部操作が拒否されたり入力が遅くなることがある。Desktop・VS Codeのplan modeでは判断できないコマンドが拒否でなく承認待ちに変わり、VS CodeとDesktopのCode tabには会話の一部が保存できなかった場合に`/compact`で保存する方法を示す警告が追加。`/feedback`のドラフトは「Not now」で開くようになり、レポート単体か文字起こし付きかを選べるように</div>
+        <div class="card__title">/bug が送信前に確認を挟むように、連打での誤送信を防止</div>
         <p class="card__excerpt">今号はv2.1.328〜332の中で、これまでの号で拾っていなかった項目をまとめた。確認ダイアログの誤操作対策から、computer u…</p>
         <div class="card__meta">2026年11月28日(土)</div>
       </a>
@@ -316,7 +316,7 @@
         <div class="thumb__date">2026.11.27</div>
       </div></div>
         <span class="chip">VOL.69</span>
-        <div class="card__title">v2.1.332のさらに見落とし分。`claude auth login`がログイン情報の保存に失敗したときも「成功」と表示していた不具合と、Readツールが名前付きパイプの読み込みでハングする不具合、SSEのMCPサーバーが接続切断後にハングし続ける不具合が修正された。他セッションからの保留メッセージには「Always deliver」オプションが追加され、`--model default`は指定モデルが使えない場合エラーではなく利用可能な旧モデルへ自動フォールバックするように</div>
+        <div class="card__title">claude auth login が保存失敗でも「成功」と表示する不具合を修正</div>
         <p class="card__excerpt">11/25リリースのv2.1.332から、これまでの号で取り上げていなかった修正とワークフロー周りの変更を5本。認証・MCP・モデル指定…</p>
         <div class="card__meta">2026年11月27日(金)</div>
       </a>
@@ -327,7 +327,7 @@
         <div class="thumb__date">2026.11.26</div>
       </div></div>
         <span class="chip">VOL.68</span>
-        <div class="card__title">Opus 4.8のfast modeは11/30に削除されるため早めの切替が必要。v2.1.332ではMCPサーバー提供のSkillが`server:skill`表示でbeta対応し、Skillのインラインシェルコマンドを拒否できる`PreSkillShellCommand`フックが追加。`/permissions`は起動時に無視されるルールを拒否するようになり、computer use有効時は`computer-use`という名前のSkill・コマンドが予約語に</div>
+        <div class="card__title">Opus 4.8 の fast mode は11/30に削除、MCP提供のSkillもbeta対応</div>
         <p class="card__excerpt">11/25リリースのv2.1.332の変更と、Opus 4.8のfast mode終了という期限付きの注意点を合わせて6本。fast m…</p>
         <div class="card__meta">2026年11月26日(木)</div>
       </a>
@@ -338,7 +338,7 @@
         <div class="thumb__date">2026.11.25</div>
       </div></div>
         <span class="chip">VOL.67</span>
-        <div class="card__title">v2.1.329〜331の見落とし分。長い会話を`/compact`した直後に数分間フリーズする不具合とWebFetchのハングが修正され、プラグインの`plugin.json`に`optionalDependencies`が追加された。Code Modeの暴走ループ対策と`PermissionDenied`フックの`retry: true`の意味変更にも注意</div>
+        <div class="card__title">/compact 直後のフリーズと WebFetch のハングを修正</div>
         <p class="card__excerpt">直近の変更点から、まだ取り上げていなかった実務寄りの修正と変更を4本。長い会話の圧縮やWebFetchで固まった経験がある人、プラグイン…</p>
         <div class="card__meta">2026年11月25日(水)</div>
       </a>
@@ -349,7 +349,7 @@
         <div class="thumb__date">2026.11.24</div>
       </div></div>
         <span class="chip">VOL.66</span>
-        <div class="card__title">v2.1.331。Code ModeがAmazon Bedrock・Google CloudのAgent Platform・Microsoft Foundry・AWS上のClaude Platformのターミナルセッションでも使えるようになり、`claude doctor`にAPI接続状況を報告する新セクションが追加。圧縮レスポンスを途中で切ってしまうプロキシ向けに`CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION`が登場し、サブエージェントの確認ダイアログは選択肢の並びがYes先頭に変わった（既定カーソルはNoのまま）。VS Code拡張にはSource Controlの「Add to Chat」や「Fix with Claude Code」などが追加され、11/30からはmanaged設定のプラグインマーケットプレイスが既定で自動更新されるように</div>
+        <div class="card__title">Code Mode が Bedrock・Foundry などのターミナルセッションにも拡大</div>
         <p class="card__excerpt">11/23リリースのv2.1.331から、サードパーティ環境でのCode Mode対応拡大とVS Code拡張の新機能、そして11/30…</p>
         <div class="card__meta">2026年11月24日(火)</div>
       </a>
@@ -360,7 +360,7 @@
         <div class="thumb__date">2026.11.23</div>
       </div></div>
         <span class="chip">VOL.65</span>
-        <div class="card__title">v2.1.330のさらに見落とし分。`claude --teleport`は環境によってgit操作を実行せず表示のみになり、Skillの`model`設定がサブエージェント・フォーク・compaction・`/recap`にも引き継がれるように。Prompt hooksの`model`欄に`haiku`・`sonnet`のエイリアスが使えるようになった</div>
+        <div class="card__title">claude --teleport が環境によって git 操作を実行せず表示のみに</div>
         <p class="card__excerpt">11/18〜22号で取り上げてきたv2.1.326〜330には、まだ拾っていない変更が残っている。モデル指定とgit操作周りを中心に、知…</p>
         <div class="card__meta">2026年11月23日(月)</div>
       </a>
@@ -371,7 +371,7 @@
         <div class="thumb__date">2026.11.22</div>
       </div></div>
         <span class="chip">VOL.64</span>
-        <div class="card__title">v2.1.327〜330の見落とし分。信頼ダイアログがフックの宣言場所を警告するようになり、`/mcp`はリモートMCPサーバーが接続拒否した理由を「Server message」で表示。`ExitWorktree`は未保存の作業があるworktreeを消す前に確認し、`/install-github-app`もリポジトリ変更前に確認が入るように。`deniedMcpServers`は名前指定だと該当コネクタのみを隠す仕様に、`Ctrl+O`で起動時の隠れた通知も見られる</div>
+        <div class="card__title">信頼ダイアログがフックの宣言場所を警告するように</div>
         <p class="card__excerpt">Claude Codeの公式changelog(v2.1.327〜330)から、これまでの号で取り上げていない項目をまとめた。workt…</p>
         <div class="card__meta">2026年11月22日(日)</div>
       </a>
@@ -382,7 +382,7 @@
         <div class="thumb__date">2026.11.21</div>
       </div></div>
         <span class="chip">VOL.63</span>
-        <div class="card__title">v2.1.330。MCPのメトリクス結果などに自動でチャートを描く新モッド「easel」が追加され、`/config`でオフにできる。v2.1.329で廃止された`max_tokens`到達時の自動リトライは撤回されて復活。定期スケジュールタスクと`/loop`の継続期間は7日から30日に延長され、root・home・トップレベルを狙う`rm`コマンドへの確認要求も拡大。VS Code拡張には`/fork`・`/workflows`コマンドと3つの新設定が追加された</div>
+        <div class="card__title">自動でチャートを描く新モッド「easel」が追加</div>
         <p class="card__excerpt">11月20日リリースのv2.1.330から、実際の作業に効いてくるものを選んだ。特にmax_tokensの自動リトライは前日分の記事で「…</p>
         <div class="card__meta">2026年11月21日(土)</div>
       </a>
@@ -393,7 +393,7 @@
         <div class="thumb__date">2026.11.20</div>
       </div></div>
         <span class="chip">VOL.62</span>
-        <div class="card__title">v2.1.328〜329。`/code-review`は既定でバグとCLAUDE.md違反のみを報告しブランチ全体を見るようになり、権限モード未指定のセッションは既定でautoモードで起動するように。`/tasks`でスケジュールタスク・`/loop`・ゴール・フォークを一覧でき、Code ModeのフックエラーもonFailure指定がないと素通りするように変更</div>
+        <div class="card__title">権限モード未指定のセッションが auto モードで起動するように</div>
         <p class="card__excerpt">11月19日リリースのv2.1.328・v2.1.329から、`/code-review`とauto modeの既定動作に関わる変更を中…</p>
         <div class="card__meta">2026年11月20日(金)</div>
       </a>
@@ -404,7 +404,7 @@
         <div class="thumb__date">2026.11.19</div>
       </div></div>
         <span class="chip">VOL.61</span>
-        <div class="card__title">v2.1.326〜327の見落とし分。WebFetchは2,000文字を超えるURLを確認前に拒否するようになり、PowerShellツールはルールで許可済みでも確認を求める場面が増加。autoモードのフォールバック分類器リクエストは将来廃止予定で、Claude in Chromeは一部の資格情報ファイルのアップロードを拒否。`/tui classic`が正式名称になり、リモートMCPサーバーは長時間の切断後も自動で再接続を試みるように</div>
+        <div class="card__title">WebFetch が2,000文字超のURLを確認前に拒否するように</div>
         <p class="card__excerpt">11月16日・17日リリースのv2.1.326・v2.1.327から、これまでの号で触れていなかった項目を拾った。権限確認とサンドボック…</p>
         <div class="card__meta">2026年11月19日(木)</div>
       </a>
@@ -415,7 +415,7 @@
         <div class="thumb__date">2026.11.18</div>
       </div></div>
         <span class="chip">VOL.60</span>
-        <div class="card__title">v2.1.327。`claude mcp add-json &lt;name&gt; -`でMCPサーバーのJSONをstdinから渡せるようになりトークンがコマンド履歴に残らなくなった。`/status`に設定・フックの診断項目が追加され、`.mcp.json`を壊さない安全策や、Bashの初回実行を速くする`CLAUDE_CODE_DISABLE_SHELL_HEAD_START`も登場</div>
+        <div class="card__title">claude mcp add-json が stdin 対応、トークンが履歴に残らない</div>
         <p class="card__excerpt">11月17日リリースのv2.1.327から、設定ファイルの安全性と診断系の改善を中心に選んだ。MCPサーバーをスクリプトから登録している…</p>
         <div class="card__meta">2026年11月18日(水)</div>
       </a>
@@ -426,7 +426,7 @@
         <div class="thumb__date">2026.11.17</div>
       </div></div>
         <span class="chip">VOL.59</span>
-        <div class="card__title">v2.1.326。bypass permissionsモードでも一部のツール呼び出しは確認・拒否されるようになり、サンドボックス化コマンドはホーム配下の機微なフォルダへの書き込みがデフォルトで拒否に。VS Codeに`claudeCode.promptSuggestions`設定、`/plugin`のアンインストール確認は矢印キー+Enter方式に変更、プラグインアンインストール時にMCPバンドルの展開ファイルも削除されるように</div>
+        <div class="card__title">bypass permissions でも一部のツール呼び出しは確認・拒否されるように</div>
         <p class="card__excerpt">11月16日リリースのv2.1.326から、無人実行や自動化に影響する権限・サンドボックスの仕様変更を中心に選んだ。bypassモードや…</p>
         <div class="card__meta">2026年11月17日(火)</div>
       </a>
@@ -437,7 +437,7 @@
         <div class="thumb__date">2026.11.16</div>
       </div></div>
         <span class="chip">VOL.58</span>
-        <div class="card__title">v2.1.321〜325の見落とし分。Vertex AI経由の利用でfast modeがglobal/us/euリージョンに拡大。信頼していないリポジトリへの読み取り専用gitコマンドも確認を求めるように（`--add-dir`で登録すれば確認なしに）、`/security-review`も実行前確認が必須に。`claude plugin validate --strict`でプラグインのTypeScript hooksを型チェックできるようになり、`claude agents`で`--verbose`等と併用時に`--model`等のフラグが無視される不具合も修正</div>
+        <div class="card__title">Vertex AI の fast mode が global/us/eu リージョンに拡大</div>
         <p class="card__excerpt">11月上旬〜中旬のリリースに紛れていた変更を拾う。Vertex AI利用者向けの速度改善、プラグイン開発者向けの型チェック、そして普段の…</p>
         <div class="card__meta">2026年11月16日(月)</div>
       </a>
@@ -448,7 +448,7 @@
         <div class="thumb__date">2026.11.15</div>
       </div></div>
         <span class="chip">VOL.57</span>
-        <div class="card__title">v2.1.319・v2.1.323の見落とし分。プラグインの`plugin.json`に`engines[&quot;claude-code&quot;]`で対応バージョン範囲を宣言できるように、`subagentStatusLine`設定は削除。未知のモデルIDのコンテキストウィンドウ既定値は200Kから1Mに変更、`CLAUDE_CODE_DISABLE_1M_CONTEXT=1`で復元可能。VS Code拡張はBash・PowerShellの実行結果をチャットにライブ表示、`claude -p`/SDKのフック実行には30秒おきの進捗表示が追加</div>
+        <div class="card__title">プラグインが対応する Claude Code のバージョン範囲を宣言できるように</div>
         <p class="card__excerpt">プラグインのバージョン範囲指定や、見落としがちな設定削除・既定値変更の注意点、VS CodeとCLIの地味だが効く改善をまとめた。…</p>
         <div class="card__meta">2026年11月15日(日)</div>
       </a>
@@ -459,7 +459,7 @@
         <div class="thumb__date">2026.11.14</div>
       </div></div>
         <span class="chip">VOL.56</span>
-        <div class="card__title">v2.1.323・v2.1.325。サンドボックス化されたBashコマンドが通常の権限フローに従うようになり、スケジュールタスクと`/loop`は`allowed-tools`・hooks付きスキルの実行前に確認が入るように。実験的な「Code Mode」（JavaScriptでツールを呼び出す）が追加、セッション間メッセージングの上限は20通から100,000通に拡大</div>
+        <div class="card__title">サンドボックス化されたBashコマンドが通常の権限フローに従うように</div>
         <p class="card__excerpt">v2.1.323（11/12）とv2.1.325（11/13）の変更から、自動化やスキル運用に直結するものを中心に6本選んだ。サンドボッ…</p>
         <div class="card__meta">2026年11月14日(土)</div>
       </a>
@@ -470,7 +470,7 @@
         <div class="thumb__date">2026.11.13</div>
       </div></div>
         <span class="chip">VOL.55</span>
-        <div class="card__title">v2.1.319の見落とし分。MCPのツール呼び出しがタスク化され自動でバックグラウンド実行に、`permissions.denyInsteadOfPrompting`で許可待ちせず拒否して続行できるように。`/tasks`に終了済みサブエージェントへ後からメッセージできる行が追加。`/loop`のセルフペースはターン終了で自動停止するよう仕様変更、継続には`CLAUDE_CODE_LOOP_KEEPALIVE=1`が必要</div>
+        <div class="card__title">許可待ちせず拒否して続行できる permissions.denyInsteadOfPrompting</div>
         <p class="card__excerpt">v2.1.319（11月6日）には、ここ数号で紹介した権限修正やauto mode関連以外にも実用的な変更が入っている。MCPタスクの自…</p>
         <div class="card__meta">2026年11月13日(金)</div>
       </a>
@@ -481,7 +481,7 @@
         <div class="thumb__date">2026.11.12</div>
       </div></div>
         <span class="chip">VOL.54</span>
-        <div class="card__title">v2.1.311〜318の見落とし分をまとめ。Opus 4.8のfast modeは11/30に廃止、Opus 5.5へ移行が必要。`permissions.blockWritesOutsideWorkingDirectories`で作業ディレクトリ外への書き込みを拒否、バックグラウンドサブエージェントのシェルコマンドは3分でバックグラウンド化。`ultrathink`は5.xモデルでxhighエフォート実行に</div>
+        <div class="card__title">Opus 4.8 の fast mode は11/30廃止、見落とし分の設定もまとめて紹介</div>
         <p class="card__excerpt">直近の号はv2.1.319以降を中心に扱ってきたが、その直前のv2.1.311〜318（10/26〜11/4）にも手を動かせる変更がいく…</p>
         <div class="card__meta">2026年11月12日(木)</div>
       </a>
@@ -492,7 +492,7 @@
         <div class="thumb__date">2026.11.11</div>
       </div></div>
         <span class="chip">VOL.53</span>
-        <div class="card__title">v2.1.321〜322。MCP OAuthでリフレッシュトークンが別ホストに漏れる不具合と、読み取り専用Bashがサンドボックスをすり抜ける不具合を修正。cp・mvでディレクトリへ書き込む際のdenyルール適用漏れ、fast modeの混雑時リトライ地獄、変数展開パスでの余計な確認も解消。Vertexのfast modeはglobal/us/euに拡大</div>
+        <div class="card__title">MCP OAuthのトークン漏れと、Bashのサンドボックスすり抜けを修正</div>
         <p class="card__excerpt">v2.1.321（11/9）〜v2.1.322（11/10）のうち、これまでの号で扱いきれなかった修正をまとめた。MCP OAuthのシ…</p>
         <div class="card__meta">2026年11月11日(水)</div>
       </a>
@@ -503,7 +503,7 @@
         <div class="thumb__date">2026.11.10</div>
       </div></div>
         <span class="chip">VOL.52</span>
-        <div class="card__title">v2.1.321。デフォルトのFableモデルがClaude Fable 5.2に切り替わり1Mコンテキスト対応、保存済みの5.1選択はPro/Maxなら即時・Team/Enterpriseは組織が許可すると移行。`claude remote-control --settings`で全セッションに設定ファイルを適用できるように。mod（Claude作成の拡張機能）がauto/bypassモードで確認なしに有効化される仕様変更にも注意</div>
+        <div class="card__title">デフォルトのFableモデルが Claude Fable 5.2 に、1Mコンテキスト対応</div>
         <p class="card__excerpt">v2.1.321の内容から、明日からの作業に関わりそうなものを選んだ。モデル周りの変更とリモート運用の新オプション、そしてmodの権限周…</p>
         <div class="card__meta">2026年11月10日(火)</div>
       </a>
@@ -514,7 +514,7 @@
         <div class="thumb__date">2026.11.09</div>
       </div></div>
         <span class="chip">VOL.51</span>
-        <div class="card__title">v2.1.319完結編。テレメトリ/フィーチャーフラグ無効時はauto modeの組み込み分類器フォールバックが廃止、自動編集中のsedコマンドが権限チェックをスキップできた不具合も修正。`/usage`に日次・週次・月次の支出表示、`/context`とモデルピッカーの表示も整理</div>
+        <div class="card__title">テレメトリ無効時、auto mode の組み込み分類器フォールバックが廃止</div>
         <p class="card__excerpt">3日間扱ってきたv2.1.319から、まだ載せていなかった残りの項目をまとめた。テレメトリやフィーチャーフラグを切っている環境でauto…</p>
         <div class="card__meta">2026年11月9日(月)</div>
       </a>
@@ -525,7 +525,7 @@
         <div class="thumb__date">2026.11.08</div>
       </div></div>
         <span class="chip">VOL.50</span>
-        <div class="card__title">v2.1.319続報。`claude -p`がauto mode拒否時に終了コード0を返していた不具合を修正、CIで終了コードだけ見ている場合は要確認。Bashの権限チェック回避とworktree作成時のサンドボックス脱出も修正済み</div>
+        <div class="card__title">claude -p が auto mode の拒否時に終了コード0を返す不具合を修正</div>
         <p class="card__excerpt">前号でまだ扱っていなかったv2.1.319の項目を5本。CIで`claude -p`を使っている人向けの終了コード修正、セキュリティ関連…</p>
         <div class="card__meta">2026年11月8日(日)</div>
       </a>
@@ -536,7 +536,7 @@
         <div class="thumb__date">2026.11.07</div>
       </div></div>
         <span class="chip">VOL.49</span>
-        <div class="card__title">v2.1.319。MCPのタスク呼び出しが自動でバックグラウンド実行になり、`permissions.denyInsteadOfPrompting`で許可プロンプト待ちを拒否に変えられるように。`/loop`のセルフペースはターン終了で自動停止、Bashサンドボックス有効時はネストしたスキルの読み込み条件も変わった</div>
+        <div class="card__title">MCPのタスク呼び出しが自動でバックグラウンド実行に</div>
         <p class="card__excerpt">今日は v2.1.319 から、自動化と非対話実行に効く変更をまとめた。MCPのタスクはターミナルでも自動的にバックグラウンドに回るよう…</p>
         <div class="card__meta">2026年11月7日(土)</div>
       </a>
@@ -547,7 +547,7 @@
         <div class="thumb__date">2026.11.06</div>
       </div></div>
         <span class="chip">VOL.48</span>
-        <div class="card__title">v2.1.317〜318。クラウドセッションがリポジトリ無しで起動可能に、組み込みChromiumが`google-chrome`/`CHROME_PATH`から見えるように。バックグラウンドエージェントへのSendMessageが実行中コマンドを止めずに届くようになり、Readツールの「変更なし」スタブ表示も廃止</div>
+        <div class="card__title">クラウドセッションがリポジトリ無しで起動可能に</div>
         <p class="card__excerpt">v2.1.317〜318からまだ扱っていなかった項目を6本。クラウドセッションの起動オプション、ブラウザ系ツールとの連携、複数エージェン…</p>
         <div class="card__meta">2026年11月6日(金)</div>
       </a>
@@ -558,7 +558,7 @@
         <div class="thumb__date">2026.11.05</div>
       </div></div>
         <span class="chip">VOL.47</span>
-        <div class="card__title">v2.1.318。IDE拡張の自動インストール/更新を廃止、`claude auth status` にclaude.aiログインの期限表示、`~/.claude.json`破損時に黙ってデフォルトへ書き換える不具合を修正。mod作者向けに`$.model.fork`のeffort指定も追加</div>
+        <div class="card__title">IDE拡張の自動インストールが廃止、claude auth status に期限表示</div>
         <p class="card__excerpt">前号までで扱っていなかったv2.1.318の項目を5本。IDE拡張・ログイン期限・設定ファイル破損対応など、気づかずにいると地味に作業の…</p>
         <div class="card__meta">2026年11月5日(木)</div>
       </a>
@@ -569,7 +569,7 @@
         <div class="thumb__date">2026.11.04</div>
       </div></div>
         <span class="chip">VOL.46</span>
-        <div class="card__title">v2.1.317〜318。`--continue` がツール呼び出し失敗後に以前の会話を失う不具合(2.1.314のリグレッション)を修正。Ctrl+Cでプロンプトを消すとバックグラウンドエージェントまで全部止まる不具合や、Grep/Globがタイムアウト時に部分結果を完全と誤認する不具合も修正</div>
+        <div class="card__title">--continue が以前の会話を失う不具合を修正</div>
         <p class="card__excerpt">v2.1.317・v2.1.318 の changelog から、前号までで触れていなかった項目を6本選んだ。`--continue`・…</p>
         <div class="card__meta">2026年11月4日(水)</div>
       </a>
@@ -580,7 +580,7 @@
         <div class="thumb__date">2026.11.03</div>
       </div></div>
         <span class="chip">VOL.45</span>
-        <div class="card__title">v2.1.314〜316。effort を上限超えで指定すると落ちていた不具合を自動調整に変更、ブロックされたシェル/MCP呼び出しが実行済みのように見えていた表示も修正。デスクトップ/web版の `/code-review` にも findings カードが付くように</div>
+        <div class="card__title">effort の上限超え指定で落ちる不具合を修正、自動調整されるように</div>
         <p class="card__excerpt">v2.1.314・v2.1.316 の changelog から、前号までで触れていなかった項目を6本選んだ。effort 上限超え時の…</p>
         <div class="card__meta">2026年11月3日(火)</div>
       </a>
@@ -591,7 +591,7 @@
         <div class="thumb__date">2026.11.02</div>
       </div></div>
         <span class="chip">VOL.44</span>
-        <div class="card__title">v2.1.314〜316。auto mode にブロックされた呼び出しの通知にコマンド名と `/permissions` への案内を追加。`/diff` は大規模リポジトリでの再描画を軽量化、`CLAUDE_CODE_DISABLE_ULTRATHINK` で `ultrathink` キーワードを無効化可能に</div>
+        <div class="card__title">auto mode のブロック通知に、コマンド名と /permissions への案内が追加</div>
         <p class="card__excerpt">v2.1.314・v2.1.316 の changelog から、前号までで触れていなかった項目を6本選んだ。auto mode のブロ…</p>
         <div class="card__meta">2026年11月2日(月)</div>
       </a>
@@ -602,7 +602,7 @@
         <div class="thumb__date">2026.11.01</div>
       </div></div>
         <span class="chip">VOL.43</span>
-        <div class="card__title">v2.1.316。Code Review に重要度別の指摘件数カードを追加。Opus 4.8 の fast mode は11/30に廃止予定でOpus 5.5への移行が必要に。CLAUDE_CODE_SUBAGENT_EFFORT でサブエージェントのeffortを個別指定できるように</div>
+        <div class="card__title">Opus 4.8 の fast mode は11/30に廃止、Opus 5.5 への移行が必要</div>
         <p class="card__excerpt">10月31日公開のv2.1.316を中心に、今日から効く変更をまとめた。Code Review の分析ページが充実し、クラウドセッション…</p>
         <div class="card__meta">2026年11月1日(日)</div>
       </a>
@@ -613,7 +613,7 @@
         <div class="thumb__date">2026.10.31</div>
       </div></div>
         <span class="chip">VOL.42</span>
-        <div class="card__title">v2.1.311〜314。Write/Edit/NotebookEdit が作業ディレクトリ外への書き込みを権限モード無関係に拒否する設定を追加。`ultrathink` は対応モデルで自動的に xhigh effort に、`claude -p` は起動失敗時に終了コード1で落ちるように修正</div>
+        <div class="card__title">作業ディレクトリ外への書き込みを拒否する設定が追加</div>
         <p class="card__excerpt">直近のアップデートから、設定ひとつで事故を防げるものと、CI・自動化スクリプトの挙動が変わるものをまとめた。`permissions.b…</p>
         <div class="card__meta">2026年10月31日(土)</div>
       </a>
@@ -624,7 +624,7 @@
         <div class="thumb__date">2026.10.30</div>
       </div></div>
         <span class="chip">VOL.41</span>
-        <div class="card__title">v2.1.309〜312。無効な名前のカスタムコマンドが1つあるだけで全コマンドの読み込みが止まり `claude -p` が無出力になる不具合を修正。サブディレクトリ用スキルが `cd` 後に見つからなくなる不具合や、vim モードの `d`/`c`/`y` が意図せず削除・コピーしてしまう不具合も修正</div>
+        <div class="card__title">無効な名前のコマンド1つで全コマンドが読み込めなくなる不具合を修正</div>
         <p class="card__excerpt">直近の更新から、CI やスキル構成で踏むと気づきにくい不具合の修正と、VS Code・WebFetch の実用的な改善をまとめた。…</p>
         <div class="card__meta">2026年10月30日(金)</div>
       </a>
@@ -635,7 +635,7 @@
         <div class="thumb__date">2026.10.29</div>
       </div></div>
         <span class="chip">VOL.40</span>
-        <div class="card__title">v2.1.311。200Kトークン超えで「Usage credits required for 1M context」と誤停止していた不具合を修正、以後は自動コンパクションして続行。`/code-review` の呼び出し順序やシェルコマンドのタイムアウト表示も改善</div>
+        <div class="card__title">200Kトークン超えの誤停止を修正、自動コンパクションで続行するように</div>
         <p class="card__excerpt">v2.1.311・v2.1.309 の changelog から、これまでの号で取り上げていなかった項目を6本選んだ。標準コンテキストの…</p>
         <div class="card__meta">2026年10月29日(木)</div>
       </a>
@@ -646,7 +646,7 @@
         <div class="thumb__date">2026.10.28</div>
       </div></div>
         <span class="chip">VOL.39</span>
-        <div class="card__title">v2.1.312。巨大な CLAUDE.md / rules ファイル / `@` インクルードを途中までしか読まずに上書きする不具合を修正。hooks の同時実行数は最大24に制限、クラウドセッションの Routine でエフォートレベルを指定可能に</div>
+        <div class="card__title">巨大な CLAUDE.md を途中までしか読まずに上書きする不具合を修正</div>
         <p class="card__excerpt">v2.1.312 の changelog から6本選んだ。CLAUDE.md やルールファイルの事故りやすい上書き問題の修正に加え、ho…</p>
         <div class="card__meta">2026年10月28日(水)</div>
       </a>
@@ -657,7 +657,7 @@
         <div class="thumb__date">2026.10.27</div>
       </div></div>
         <span class="chip">VOL.38</span>
-        <div class="card__title">v2.1.311。CLAUDE.md の長大なリスト項目で起動フリーズ、数千行の一括編集で Write/Edit が遅延・誤表示する不具合を修正。`ultrathink` は対象モデルでそのターンだけ xhigh エフォートに</div>
+        <div class="card__title">長大な CLAUDE.md で起動が固まる不具合を修正、ultrathink は xhigh に</div>
         <p class="card__excerpt">v2.1.311 の changelog から6本選んだ。CLAUDE.md や大規模な一括編集にまつわる地味だが刺さる不具合修正に加え…</p>
         <div class="card__meta">2026年10月27日(火)</div>
       </a>
@@ -668,7 +668,7 @@
         <div class="thumb__date">2026.10.26</div>
       </div></div>
         <span class="chip">VOL.37</span>
-        <div class="card__title">v2.1.307〜309。Windows のフックすり抜けと PowerShell の `cd` 誤許可を修正、`/rewind` の差分検出・ディスク容量不足時のエラー表示・`--add-dir` のスキル名衝突もまとめて改善</div>
+        <div class="card__title">Windows のフックすり抜けと PowerShell の cd 誤許可を修正</div>
         <p class="card__excerpt">直近の changelog から、前号までで拾っていなかった修正・改善を6本選んだ。目立つ新機能はないが、Windows のフックと権限…</p>
         <div class="card__meta">2026年10月26日(月)</div>
       </a>
@@ -679,7 +679,7 @@
         <div class="thumb__date">2026.10.25</div>
       </div></div>
         <span class="chip">VOL.36</span>
-        <div class="card__title">v2.1.304〜310。`/auto-mode-setup` で auto mode のセットアップをガイド、Linux サンドボックスの AppArmor 対応やシンボリックリンク表示などの地味だが効く修正も</div>
+        <div class="card__title">/auto-mode-setup で auto mode のセットアップをガイド</div>
         <p class="card__excerpt">直近の changelog から、今日から試せる変更を6本選んだ。目立つ新機能は少ないが、auto mode のセットアップを楽にする新…</p>
         <div class="card__meta">2026年10月25日(日)</div>
       </a>
@@ -690,7 +690,7 @@
         <div class="thumb__date">2026.10.24</div>
       </div></div>
         <span class="chip">VOL.35</span>
-        <div class="card__title">v2.1.310。Monitor ツールが Bedrock・Vertex・Foundry でも利用可能に、「Prompt is too long」後のコンパクション不具合も修正。VS Code のプランレビューと LaTeX 数式表示にも改善</div>
+        <div class="card__title">Monitor ツールが Bedrock・Vertex・Foundry でも利用可能に</div>
         <p class="card__excerpt">直近の changelog（v2.1.301・v2.1.310）から、サードパーティ基盤でも Monitor ツールが使えるようになった…</p>
         <div class="card__meta">2026年10月24日(土)</div>
       </a>
@@ -701,7 +701,7 @@
         <div class="thumb__date">2026.10.23</div>
       </div></div>
         <span class="chip">VOL.34</span>
-        <div class="card__title">v2.1.309。`claude ultrareview` がワークスペース信頼を必須化、bypass permissions モードで危険な rm/rmdir を即座に拒否。`sed -i` が通常の Bash コマンドとして扱われ、Managed Agents はデフォルトで multiagent_20261001 構成に</div>
+        <div class="card__title">bypass permissions でも危険な rm/rmdir を即座に拒否</div>
         <p class="card__excerpt">直近の changelog（v2.1.305〜309）から、CI スクリプトや危険操作まわりの挙動変更、Bash 編集の扱いの変化を中心…</p>
         <div class="card__meta">2026年10月23日(金)</div>
       </a>
@@ -712,7 +712,7 @@
         <div class="thumb__date">2026.10.22</div>
       </div></div>
         <span class="chip">VOL.33</span>
-        <div class="card__title">v2.1.305〜307。Code Review に `@claude review stop` で自動レビュー購読を止める機能、`/usage` の警告を `f` で一括適用、並列フォークサブエージェントの重複作業を防止</div>
+        <div class="card__title">@claude review stop で自動レビューの購読を止められるように</div>
         <p class="card__excerpt">直近の changelog（v2.1.305〜307）から、GitHub の自動コードレビューを止める新コマンド、`/usage` の警…</p>
         <div class="card__meta">2026年10月22日(木)</div>
       </a>
@@ -723,7 +723,7 @@
         <div class="thumb__date">2026.10.21</div>
       </div></div>
         <span class="chip">VOL.32</span>
-        <div class="card__title">v2.1.304。Opus 5.5 で `/fast` が正式版に、Managed Agents の設定をセキュリティガイドと自動チェックする `/claude-api managed-agents-secure` も追加。フックの同時実行数・登録数の上限にも注意</div>
+        <div class="card__title">Opus 5.5 で /fast が正式版に、Managed Agents の設定チェックも追加</div>
         <p class="card__excerpt">直近の changelog から、Opus 5.5 での `/fast` 正式化、Managed Agents 向けのセキュリティ自動チ…</p>
         <div class="card__meta">2026年10月21日(水)</div>
       </a>
@@ -734,7 +734,7 @@
         <div class="thumb__date">2026.10.20</div>
       </div></div>
         <span class="chip">VOL.31</span>
-        <div class="card__title">v2.1.304。管理者向け Code Review にレビューレベル Quick/Standard/Deep と GitHub 組織まるごとカバーが追加。Pro/Max の5時間制限警告、/auto-mode-setup、rm -r のマウントドライブ安全確認も</div>
+        <div class="card__title">Code Review にレビューレベルと GitHub 組織まるごとカバーが追加</div>
         <p class="card__excerpt">GitHub PR を自動レビューする Code Review 機能が、組織・リポジトリ単位でレビューの深さを選べるようになった。ほかに…</p>
         <div class="card__meta">2026年10月20日(火)</div>
       </a>
@@ -745,7 +745,7 @@
         <div class="thumb__date">2026.10.19</div>
       </div></div>
         <span class="chip">VOL.30</span>
-        <div class="card__title">モデルをコンテキストの小さいモデルに切り替えるとき、要約生成で無断にクレジットを使っていた不具合を修正。agent view での /effort・/fast 設定、Read tool の allow_large、VS Code の LaTeX 数式表示にも対応（v2.1.296〜301の見落とし分）</div>
+        <div class="card__title">モデル切り替え時、要約生成で無断にクレジットを使う不具合を修正</div>
         <p class="card__excerpt">直近の更新から、見落としがちだが知っておくと作業が速くなる項目をまとめた。モデルを切り替えるときの挙動、Read ツールの新オプション、…</p>
         <div class="card__meta">2026年10月19日(月)</div>
       </a>
@@ -756,7 +756,7 @@
         <div class="thumb__date">2026.10.18</div>
       </div></div>
         <span class="chip">VOL.29</span>
-        <div class="card__title">v2.1.302 の見落とし分。デスクトップ/VS Code のサブエージェント実行方式が変更、ToolSearch 経由ツールのプロンプトキャッシュミス修正、Claude Design のスタンドアロン版終了予告も</div>
+        <div class="card__title">デスクトップ/VS Code のサブエージェント実行方式が変更</div>
         <p class="card__excerpt">v2.1.302（10月16日リリース）から、まだ取り上げていない項目をまとめる。デスクトップアプリ・VS Code 拡張でのサブエージ…</p>
         <div class="card__meta">2026年10月18日(日)</div>
       </a>
@@ -767,7 +767,7 @@
         <div class="thumb__date">2026.10.17</div>
       </div></div>
         <span class="chip">VOL.28</span>
-        <div class="card__title">fork subagent が claude -p・SDK・デスクトップ・VS Code 拡張でもデフォルト有効に。サードパーティプロバイダーでの権限モード既定値の変更にも注意</div>
+        <div class="card__title">fork subagent が claude -p や VS Code 拡張でもデフォルト有効に</div>
         <p class="card__excerpt">v2.1.295〜302 の見落とし分を中心に紹介する。fork subagent がターミナル以外でも標準で有効になった一方、clau…</p>
         <div class="card__meta">2026年10月17日(土)</div>
       </a>
@@ -778,7 +778,7 @@
         <div class="thumb__date">2026.10.16</div>
       </div></div>
         <span class="chip">VOL.27</span>
-        <div class="card__title">Sonnet 5.5 のキャッシュ読み取りが半額に、UserPromptSubmit hook はスキル展開前に実行されるように——v2.1.296〜301の見落とし分をまとめて紹介</div>
+        <div class="card__title">Sonnet 5.5 のキャッシュ読み取りが半額に、hook の実行順にも変更</div>
         <p class="card__excerpt">v2.1.296〜301 の見落とし分をまとめて紹介する。Sonnet 5.5 のプロンプトキャッシュ読み取り価格が下がった一方、バック…</p>
         <div class="card__meta">2026年10月16日(金)</div>
       </a>
@@ -789,7 +789,7 @@
         <div class="thumb__date">2026.10.15</div>
       </div></div>
         <span class="chip">VOL.26</span>
-        <div class="card__title">v2.1.299 でアイドル時の自動コンパクションが追加、1時間キャッシュが切れる前に長時間放置した会話を圧縮。Haiku 5.5 の追加と MCP allow ルールの仕様変更にも注意</div>
+        <div class="card__title">アイドル時の自動コンパクションが追加、長時間放置した会話を圧縮</div>
         <p class="card__excerpt">v2.1.292〜300 の見落とし分をまとめて紹介する。200K トークンを超える会話を54分ほど放置すると自動で圧縮されるアイドルコ…</p>
         <div class="card__meta">2026年10月15日(木)</div>
       </a>
@@ -800,7 +800,7 @@
         <div class="thumb__date">2026.10.14</div>
       </div></div>
         <span class="chip">VOL.25</span>
-        <div class="card__title">v2.1.295〜296 の見落とし分、OSC 7501 対応でターミナルから作業状態が見えるように。PreToolUse hook の誤動作修正や claude -p のハング対策も</div>
+        <div class="card__title">OSC 7501 対応で、ターミナルから作業状態が見えるように</div>
         <p class="card__excerpt">直近リリースのうち、まだ紹介していない項目をまとめた。複数セッションの状態をターミナル側から把握できる OSC 7501 対応、`Pre…</p>
         <div class="card__meta">2026年10月14日(水)</div>
       </a>
@@ -811,7 +811,7 @@
         <div class="thumb__date">2026.10.13</div>
       </div></div>
         <span class="chip">VOL.24</span>
-        <div class="card__title">v2.1.295〜296 の見落とし分をまとめて紹介。MCP ツール説明の上限拡大、Bash 権限判定のすり抜け2件、`-p` 実行でのスキル権限バグも修正</div>
+        <div class="card__title">MCP ツール説明の上限が拡大、Bash 権限判定のすり抜け2件も修正</div>
         <p class="card__excerpt">v2.1.288〜v2.1.296 の主要な変更はここまでの号で紹介済みだが、changelog にはまだ取り上げていない項目が残ってい…</p>
         <div class="card__meta">2026年10月13日(火)</div>
       </a>
@@ -822,7 +822,7 @@
         <div class="thumb__date">2026.10.12</div>
       </div></div>
         <span class="chip">VOL.23</span>
-        <div class="card__title">v2.1.296 で Workflow の全エージェントを1モデルに固定可能に、Windows の rm -rf 確認漏れと長文 PowerShell コマンドの権限判定も修正</div>
+        <div class="card__title">Workflow の全エージェントを1モデルに固定できるように</div>
         <p class="card__excerpt">直近の号で v2.1.288〜v2.1.296 の主要な変更は紹介済みだが、v2.1.296 の changelog にはまだ取り上げて…</p>
         <div class="card__meta">2026年10月12日(月)</div>
       </a>
@@ -833,7 +833,7 @@
         <div class="thumb__date">2026.10.11</div>
       </div></div>
         <span class="chip">VOL.22</span>
-        <div class="card__title">Ctrl+C で消したプロンプトが ↑ キーで復元可能に、Slack の Claude Tag には `!fast` も追加——直近リリースの見落とし分をまとめて紹介</div>
+        <div class="card__title">Ctrl+C で消したプロンプトが ↑ キーで復元可能に</div>
         <p class="card__excerpt">直近の号では v2.1.288〜v2.1.296 の主要な変更を順に紹介してきたが、実用的でありながらまだ取り上げていなかった変更がいく…</p>
         <div class="card__meta">2026年10月11日(日)</div>
       </a>
@@ -844,7 +844,7 @@
         <div class="thumb__date">2026.10.10</div>
       </div></div>
         <span class="chip">VOL.21</span>
-        <div class="card__title">v2.1.296 で Read ツールに `allow_large` が追加、Sonnet 5.5 のキャッシュ読み取り価格も半額に</div>
+        <div class="card__title">Read ツールに allow_large が追加、Sonnet 5.5 のキャッシュ読み取りも半額</div>
         <p class="card__excerpt">10月9日公開の v2.1.296 から、日常の作業に関わる変更をまとめる。Read ツールが大きなテキストファイルを一括で読めるように…</p>
         <div class="card__meta">2026年10月10日(土)</div>
       </a>
@@ -855,7 +855,7 @@
         <div class="thumb__date">2026.10.09</div>
       </div></div>
         <span class="chip">VOL.20</span>
-        <div class="card__title">v2.1.295 で hooks に `onFailure: &quot;block&quot;` が追加、MCP ツール説明の文字数上限拡大やサブエージェントの skills 32件プリロード制限も</div>
+        <div class="card__title">hooks に onFailure: &quot;block&quot; が追加、MCP ツール説明の上限も拡大</div>
         <p class="card__excerpt">v2.1.295（10月8日）では、フック自体が落ちたときの挙動を選べる `onFailure` や、MCP ツール説明の切り捨て緩和な…</p>
         <div class="card__meta">2026年10月9日(金)</div>
       </a>
@@ -866,7 +866,7 @@
         <div class="thumb__date">2026.10.08</div>
       </div></div>
         <span class="chip">VOL.19</span>
-        <div class="card__title">v2.1.293 で Claude Haiku 5.5 がデフォルトに、Bash 経由のファイル参照でネストした CLAUDE.md が読み込まれない不具合も修正</div>
+        <div class="card__title">Claude Haiku 5.5 がデフォルトに、CLAUDE.md の読み込み漏れも修正</div>
         <p class="card__excerpt">Claude Code v2.1.293 がリリースされた。新しい Haiku 5.5 がデフォルトの Haiku モデルになったほか、…</p>
         <div class="card__meta">2026年10月8日(木)</div>
       </a>
@@ -877,7 +877,7 @@
         <div class="thumb__date">2026.10.07</div>
       </div></div>
         <span class="chip">VOL.18</span>
-        <div class="card__title">v2.1.292 で Agent tool に `effort` パラメータが追加、UNC パス経由の許可プロンプト回避もセキュリティ修正</div>
+        <div class="card__title">Agent tool に effort パラメータが追加</div>
         <p class="card__excerpt">10月6日公開の v2.1.292 から、日常の開発に関わる変更をまとめる。サブエージェントを起動する Agent tool に eff…</p>
         <div class="card__meta">2026年10月7日(水)</div>
       </a>
@@ -888,7 +888,7 @@
         <div class="thumb__date">2026.10.06</div>
       </div></div>
         <span class="chip">VOL.17</span>
-        <div class="card__title">v2.1.290 で `/code-review` の対象モデルが拡大、WebFetch の文字数制限撤廃や公式サンプル Mod 公開も</div>
+        <div class="card__title">/code-review の対象モデルが拡大、公式サンプル Mod も公開</div>
         <p class="card__excerpt">10月5日公開の v2.1.290 から、日常の作業に関わる変更をまとめる。`/code-review` の medium effort…</p>
         <div class="card__meta">2026年10月6日(火)</div>
       </a>
@@ -899,7 +899,7 @@
         <div class="thumb__date">2026.10.05</div>
       </div></div>
         <span class="chip">VOL.16</span>
-        <div class="card__title">v2.1.288 で bypassPermissions 下の危険な `rm` が確認なしに実行される不具合が修正、ネストした CLAUDE.md の読み込み漏れやヒアドキュメントの誤確認も解消</div>
+        <div class="card__title">bypassPermissions で危険な rm が確認なしに実行される不具合を修正</div>
         <p class="card__excerpt">今日の号は v2.1.288 のアップデートから、セキュリティと日常の使い勝手に関わる修正をまとめて取り上げる。`bypassPermi…</p>
         <div class="card__meta">2026年10月5日(月)</div>
       </a>
@@ -910,7 +910,7 @@
         <div class="thumb__date">2026.10.04</div>
       </div></div>
         <span class="chip">VOL.15</span>
-        <div class="card__title">v2.1.289 で権限ルールの抜け穴2件が修正、新設の Claude Mods も初回アップグレード後に読み込まれない不具合が解消</div>
+        <div class="card__title">権限ルールの抜け穴2件が修正、Mods が読み込まれない不具合も解消</div>
         <p class="card__excerpt">今日の号は v2.1.289 のアップデートから。Bash の deny/ask ルールが環境変数プレフィックス付きコマンドで素通りして…</p>
         <div class="card__meta">2026年10月4日(日)</div>
       </a>
@@ -921,7 +921,7 @@
         <div class="thumb__date">2026.10.03</div>
       </div></div>
         <span class="chip">VOL.14</span>
-        <div class="card__title">v2.1.288 で `/code-review --max-findings` が追加、クラウドセッション組み込みの `gh api` や &quot;Prompt is too long&quot; エラーの修正も</div>
+        <div class="card__title">/code-review に --max-findings が追加、クラウドで gh api も使える</div>
         <p class="card__excerpt">今日の号は v2.1.288 のアップデートから。`/code-review` のレポート件数を自分で決められる `--max-find…</p>
         <div class="card__meta">2026年10月3日(土)</div>
       </a>
@@ -932,7 +932,7 @@
         <div class="thumb__date">2026.10.02</div>
       </div></div>
         <span class="chip">VOL.13</span>
-        <div class="card__title">v2.1.287 で Claude Mods と組み込み Mod『You should know』が追加、VS Code のバックグラウンド実行対応も</div>
+        <div class="card__title">Claude Mods が登場、VS Code のバックグラウンド実行対応も</div>
         <p class="card__excerpt">今日の号は v2.1.287 のアップデートから。プラグインがより深い挙動を変更できる Claude Mods と、見落としを拾う組み込…</p>
         <div class="card__meta">2026年10月2日(金)</div>
       </a>
@@ -943,7 +943,7 @@
         <div class="thumb__date">2026.10.01</div>
       </div></div>
         <span class="chip">VOL.12</span>
-        <div class="card__title">v2.1.286 で `verify` という名前のスキルがあればコミット直前に自動実行されるように、`--bare` 起動も完全に「素」になった</div>
+        <div class="card__title">verify という名前のスキルがコミット直前に自動実行されるように</div>
         <p class="card__excerpt">今日の号は v2.1.286 のアップデートから。プロジェクトやユーザーのスキルに `verify` という名前のものを置いておくと、C…</p>
         <div class="card__meta">2026年10月1日(木)</div>
       </a>
@@ -954,7 +954,7 @@
         <div class="thumb__date">2026.09.30</div>
       </div></div>
         <span class="chip">VOL.11</span>
-        <div class="card__title">v2.1.285 で `claude --desktop` が追加、バックグラウンドセッションへの `/resume` 直接指示やサンドボックス誤検知修正も</div>
+        <div class="card__title">claude --desktop が追加、裏で動くセッションへ /resume で直接指示も</div>
         <p class="card__excerpt">v2.1.285（9/29 リリース）は目立つ新機能は少なめだが、日々の操作に効く改善が並ぶ号。CLI からセッションを Desktop…</p>
         <div class="card__meta">2026年9月30日(水)</div>
       </a>
@@ -965,7 +965,7 @@
         <div class="thumb__date">2026.09.29</div>
       </div></div>
         <span class="chip">VOL.10</span>
-        <div class="card__title">v2.1.284 で Claude Sonnet 5.5 がデフォルトに、auto mode の確認プロンプトや `/mcp reconnect all` も追加</div>
+        <div class="card__title">Claude Sonnet 5.5 がデフォルトに、/mcp reconnect all も追加</div>
         <p class="card__excerpt">v2.1.284（9/28 リリース）の目玉は、Anthropic API のデフォルト Sonnet モデルが `claude-son…</p>
         <div class="card__meta">2026年9月29日(火)</div>
       </a>
@@ -998,7 +998,7 @@
         <div class="thumb__date">2026.09.26</div>
       </div></div>
         <span class="chip">VOL.7</span>
-        <div class="card__title">v2.1.283 で `/doctor prompt-audit` が追加、CLAUDE.md の古いプロンプトパターンを検出できる</div>
+        <div class="card__title">/doctor prompt-audit で CLAUDE.md の古い書き方を検出できる</div>
         <p class="card__excerpt">v2.1.283 は修正・改善が100件近く入った大型リリース。目玉は CLAUDE.md やスキルの記述を棚卸しする `/doctor…</p>
         <div class="card__meta">2026年9月26日(土)</div>
       </a>
@@ -1009,7 +1009,7 @@
         <div class="thumb__date">2026.09.25</div>
       </div></div>
         <span class="chip">VOL.6</span>
-        <div class="card__title">Claude Docs/Slides がチャットに統合、Cloud Sessions はフォーク元リポジトリを後付け接続できるように</div>
+        <div class="card__title">Claude Docs/Slides がチャットに統合、Cloud Sessions にはリポジトリの後付けも</div>
         <p class="card__excerpt">9月中旬、claude.ai 側では Cowork がチャットに統合されて Claude Docs・Slides が使えるようになった。…</p>
         <div class="card__meta">2026年9月25日(金)</div>
       </a>

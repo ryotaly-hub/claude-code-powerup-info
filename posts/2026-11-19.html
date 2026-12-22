@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.326〜327の見落とし分。WebFetchは2,000文字を超えるURLを確認前に拒否するようになり、PowerShellツールはルールで許可済みでも確認を求める場面が増加。autoモードのフォールバック分類器リクエストは将来廃止予定で、Claude in Chromeは一部の資格情報ファイルのアップロードを拒否。`/tui classic`が正式名称になり、リモートMCPサーバーは長時間の切断後も自動で再接続を試みるように｜Claude code の PowerUP info</title>
+<title>WebFetch が2,000文字超のURLを確認前に拒否するように｜Claude code の PowerUP info</title>
 <meta name="description" content="11月16日・17日リリースのv2.1.326・v2.1.327から、これまでの号で触れていなかった項目を拾った。権限確認とサンドボックスが厳しくなる方向の変更が続くので、autoモードやPowerShellを使っている場合は特に確認しておきたい。">
-<meta property="og:title" content="v2.1.326〜327の見落とし分。WebFetchは2,000文字を超えるURLを確認前に拒否するようになり、PowerShellツールはルールで許可済みでも確認を求める場面が増加。autoモードのフォールバック分類器リクエストは将来廃止予定で、Claude in Chromeは一部の資格情報ファイルのアップロードを拒否。`/tui classic`が正式名称になり、リモートMCPサーバーは長時間の切断後も自動で再接続を試みるように｜Claude code の PowerUP info">
+<meta property="og:title" content="WebFetch が2,000文字超のURLを確認前に拒否するように｜Claude code の PowerUP info">
 <meta property="og:description" content="11月16日・17日リリースのv2.1.326・v2.1.327から、これまでの号で触れていなかった項目を拾った。権限確認とサンドボックスが厳しくなる方向の変更が続くので、autoモードやPowerShellを使っている場合は特に確認しておきたい。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.61</p>
       <div class="article__head">
         <span class="chip">2026.11.19</span>
-        <h1>v2.1.326〜327の見落とし分。WebFetchは2,000文字を超えるURLを確認前に拒否するようになり、PowerShellツールはルールで許可済みでも確認を求める場面が増加。autoモードのフォールバック分類器リクエストは将来廃止予定で、Claude in Chromeは一部の資格情報ファイルのアップロードを拒否。`/tui classic`が正式名称になり、リモートMCPサーバーは長時間の切断後も自動で再接続を試みるように</h1>
+        <h1>WebFetch が2,000文字超のURLを確認前に拒否するように</h1>
         <div class="article__date">2026年11月19日(木)公開 ／ VOL.61</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
@@ -105,7 +105,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.326)</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-18.html">v2.1.327。`claude mcp add-json &lt;name&gt; -`でMCPサーバーのJSONをstdinから渡せるようになりトークンがコマンド履歴に残らなくなった。`/status`に設定・フックの診断項目が追加され、`.mcp.json`を壊さない安全策や、Bashの初回実行を速くする`CLAUDE_CODE_DISABLE_SHELL_HEAD_START`も登場</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-18.html">claude mcp add-json が stdin 対応、トークンが履歴に残らない</a></p>
     </article>
   </div>
 <footer class="site-footer">

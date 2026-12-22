@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.353（12/18）で、`ANTHROPIC_AUTH_TOKEN`と独自`ANTHROPIC_BASE_URL`を使う構成では`x-api-key`ヘッダーが自動設定されなくなり、プロキシが401を返す場合は`ANTHROPIC_API_KEY`・`apiKeyHelper`・カスタムヘッダーのいずれかを明示的に設定する必要が出てきた。Claude Code on the webのクラウドセッションがDSAまたは旧来のDiffie-Hellmanのみに対応したサーバーへ接続する経路は2027年1月4日以降に終了予定で、`mcp_tool`フックはMCPサーバーとの接続・セッションが切れている場合にガード対象の操作をブロックするようになった（`onFailure: &quot;continue&quot;`で従来どおり進められる）。同バージョンで`claude doctor`にClaude in Chromeが組織ポリシーで無効化されているかを表示するセクションが加わり、GhosttyとkittyのフルスクリーンターミナルにはClaude Codeの会話内画像のサムネイル表示とリンクのホバー表示が追加された。v2.1.352（12/17）で追加されたGoogle Cloud版Claude ModelsでのOpus 5.5・最新Fable向けfast modeも合わせて確認しておきたい｜Claude code の PowerUP info</title>
+<title>独自プロキシ構成で x-api-key が自動設定されなくなった｜Claude code の PowerUP info</title>
 <meta name="description" content="v2.1.353（12/18）とv2.1.352（12/17）のchangelogから、明日からの作業に直結する変更をまとめた。カスタムプロキシの認証ヘッダー変更、レガシー暗号接続の廃止予告、MCPフックの挙動変更、`claude doctor`でのChrome拡張の可視化、フルスクリーン表示の改善、Google CloudでのFable fast modeが中心。">
-<meta property="og:title" content="v2.1.353（12/18）で、`ANTHROPIC_AUTH_TOKEN`と独自`ANTHROPIC_BASE_URL`を使う構成では`x-api-key`ヘッダーが自動設定されなくなり、プロキシが401を返す場合は`ANTHROPIC_API_KEY`・`apiKeyHelper`・カスタムヘッダーのいずれかを明示的に設定する必要が出てきた。Claude Code on the webのクラウドセッションがDSAまたは旧来のDiffie-Hellmanのみに対応したサーバーへ接続する経路は2027年1月4日以降に終了予定で、`mcp_tool`フックはMCPサーバーとの接続・セッションが切れている場合にガード対象の操作をブロックするようになった（`onFailure: &quot;continue&quot;`で従来どおり進められる）。同バージョンで`claude doctor`にClaude in Chromeが組織ポリシーで無効化されているかを表示するセクションが加わり、GhosttyとkittyのフルスクリーンターミナルにはClaude Codeの会話内画像のサムネイル表示とリンクのホバー表示が追加された。v2.1.352（12/17）で追加されたGoogle Cloud版Claude ModelsでのOpus 5.5・最新Fable向けfast modeも合わせて確認しておきたい｜Claude code の PowerUP info">
+<meta property="og:title" content="独自プロキシ構成で x-api-key が自動設定されなくなった｜Claude code の PowerUP info">
 <meta property="og:description" content="v2.1.353（12/18）とv2.1.352（12/17）のchangelogから、明日からの作業に直結する変更をまとめた。カスタムプロキシの認証ヘッダー変更、レガシー暗号接続の廃止予告、MCPフックの挙動変更、`claude doctor`でのChrome拡張の可視化、フルスクリーン表示の改善、Google CloudでのFable fast modeが中心。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.94</p>
       <div class="article__head">
         <span class="chip">2026.12.22</span>
-        <h1>v2.1.353（12/18）で、`ANTHROPIC_AUTH_TOKEN`と独自`ANTHROPIC_BASE_URL`を使う構成では`x-api-key`ヘッダーが自動設定されなくなり、プロキシが401を返す場合は`ANTHROPIC_API_KEY`・`apiKeyHelper`・カスタムヘッダーのいずれかを明示的に設定する必要が出てきた。Claude Code on the webのクラウドセッションがDSAまたは旧来のDiffie-Hellmanのみに対応したサーバーへ接続する経路は2027年1月4日以降に終了予定で、`mcp_tool`フックはMCPサーバーとの接続・セッションが切れている場合にガード対象の操作をブロックするようになった（`onFailure: &quot;continue&quot;`で従来どおり進められる）。同バージョンで`claude doctor`にClaude in Chromeが組織ポリシーで無効化されているかを表示するセクションが加わり、GhosttyとkittyのフルスクリーンターミナルにはClaude Codeの会話内画像のサムネイル表示とリンクのホバー表示が追加された。v2.1.352（12/17）で追加されたGoogle Cloud版Claude ModelsでのOpus 5.5・最新Fable向けfast modeも合わせて確認しておきたい</h1>
+        <h1>独自プロキシ構成で x-api-key が自動設定されなくなった</h1>
         <div class="article__date">2026年12月22日(火)公開 ／ VOL.94</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f6b52 0%,#57b894 100%)">
@@ -107,7 +107,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.352)</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-21.html">v2.1.353（12/18）で、相対パスを伴う単独の`rm -rf`実行時に対象フォルダを表示するようBash権限プロンプトが改善され、`find`で`-prune`と`-delete`を併用するコマンドは誤って刈り込みフォルダ内を削除する不具合があったため拒否されるようになった。同バージョンで`claude -p --output-format json`にバックグラウンド作業の前のターンの回答を含む`earlier_results`が追加され、`/claude-api`スキルはC#のManaged Agentsガイドと、Ruby・Rustのバッチ/ファイルガイドが加わり現行のAnthropic SDKに沿った内容に更新された。2027年1月6日以降はネイティブインストールのリリースチャンネルを古いリリースに戻してもバージョンが巻き戻らなくなる予定なので、ダウングレード運用をしている場合は確認しておきたい</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-21.html">Bashの権限プロンプトが改善、rm -r の実行フォルダを表示</a></p>
     </article>
   </div>
 <footer class="site-footer">

@@ -1,6 +1,6 @@
 {
   "date": "2026-10-25",
-  "headline": "v2.1.304〜310。`/auto-mode-setup` で auto mode のセットアップをガイド、Linux サンドボックスの AppArmor 対応やシンボリックリンク表示などの地味だが効く修正も",
+  "headline": "/auto-mode-setup で auto mode のセットアップをガイド",
   "lead": "直近の changelog から、今日から試せる変更を6本選んだ。目立つ新機能は少ないが、auto mode のセットアップを楽にする新コマンドと、サンドボックスやクラウドセッション周りの地味な不具合修正がまとまって入っている。",
   "items": [
     {

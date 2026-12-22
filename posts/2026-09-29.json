@@ -1,6 +1,6 @@
 {
   "date": "2026-09-29",
-  "headline": "v2.1.284 で Claude Sonnet 5.5 がデフォルトに、auto mode の確認プロンプトや `/mcp reconnect all` も追加",
+  "headline": "Claude Sonnet 5.5 がデフォルトに、/mcp reconnect all も追加",
   "lead": "v2.1.284（9/28 リリース）の目玉は、Anthropic API のデフォルト Sonnet モデルが `claude-sonnet-5-5` に切り替わったこと。あわせて、auto mode の作業ディレクトリ外読み取り確認に一時許可の選択肢が加わったほか、`/mcp reconnect all` での MCP 一括再接続、`/effort` スライダーのキーバインド再割り当て、Claude apps gateway の spend limit 金額表示など、日々の操作を少し楽にする変更をまとめた5本。",
   "items": [
     {

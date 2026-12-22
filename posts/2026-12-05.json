@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "headline": "v2.1.337で`/plugin install`にgitアドレスを直接貼ってプラグインを即インストールできるようになり、実行中のスキルをバックグラウンドに回せるように。`claude -p`・SDK実行はauto modeがアクションを確認できないとexit 1で終了するようになり、v2.1.336では`BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`でバックグラウンドBashの既定タイムアウトを延ばせるように、`/help`のコマンド一覧にも検索が付いた",
+  "headline": "/plugin install に git アドレスを直接貼れるように",
   "lead": "v2.1.336・337では、プラグイン導入とスキル実行周りが使いやすくなった一方、`claude -p`やSDKをCIで使っている場合は終了コードの挙動変更に注意したい。",
   "items": [
     {

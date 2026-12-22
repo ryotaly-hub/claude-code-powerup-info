@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.311。200Kトークン超えで「Usage credits required for 1M context」と誤停止していた不具合を修正、以後は自動コンパクションして続行。`/code-review` の呼び出し順序やシェルコマンドのタイムアウト表示も改善｜Claude code の PowerUP info</title>
+<title>200Kトークン超えの誤停止を修正、自動コンパクションで続行するように｜Claude code の PowerUP info</title>
 <meta name="description" content="v2.1.311・v2.1.309 の changelog から、これまでの号で取り上げていなかった項目を6本選んだ。標準コンテキストの誤停止修正を中心に、`/code-review` の呼び出し方、シェルコマンドのタイムアウト表示、画像ペースト、git worktree の fetch 挙動、VS Code/JetBrains のカスタムコマンドまで、日々の作業に直結する修正をまとめた。">
-<meta property="og:title" content="v2.1.311。200Kトークン超えで「Usage credits required for 1M context」と誤停止していた不具合を修正、以後は自動コンパクションして続行。`/code-review` の呼び出し順序やシェルコマンドのタイムアウト表示も改善｜Claude code の PowerUP info">
+<meta property="og:title" content="200Kトークン超えの誤停止を修正、自動コンパクションで続行するように｜Claude code の PowerUP info">
 <meta property="og:description" content="v2.1.311・v2.1.309 の changelog から、これまでの号で取り上げていなかった項目を6本選んだ。標準コンテキストの誤停止修正を中心に、`/code-review` の呼び出し方、シェルコマンドのタイムアウト表示、画像ペースト、git worktree の fetch 挙動、VS Code/JetBrains のカスタムコマンドまで、日々の作業に直結する修正をまとめた。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.40</p>
       <div class="article__head">
         <span class="chip">2026.10.29</span>
-        <h1>v2.1.311。200Kトークン超えで「Usage credits required for 1M context」と誤停止していた不具合を修正、以後は自動コンパクションして続行。`/code-review` の呼び出し順序やシェルコマンドのタイムアウト表示も改善</h1>
+        <h1>200Kトークン超えの誤停止を修正、自動コンパクションで続行するように</h1>
         <div class="article__date">2026年10月29日(木)公開 ／ VOL.40</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
@@ -105,7 +105,7 @@
       </div>
       <ul class="links"><li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.311" target="_blank" rel="noopener">claude-code v2.1.311 release notes</a></li><li><a href="https://github.com/anthropics/claude-code/issues/102799" target="_blank" rel="noopener">GitHub issue #102799</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-10-28.html">v2.1.312。巨大な CLAUDE.md / rules ファイル / `@` インクルードを途中までしか読まずに上書きする不具合を修正。hooks の同時実行数は最大24に制限、クラウドセッションの Routine でエフォートレベルを指定可能に</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-10-28.html">巨大な CLAUDE.md を途中までしか読まずに上書きする不具合を修正</a></p>
     </article>
   </div>
 <footer class="site-footer">

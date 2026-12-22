@@ -1,6 +1,6 @@
 {
   "date": "2026-10-31",
-  "headline": "v2.1.311〜314。Write/Edit/NotebookEdit が作業ディレクトリ外への書き込みを権限モード無関係に拒否する設定を追加。`ultrathink` は対応モデルで自動的に xhigh effort に、`claude -p` は起動失敗時に終了コード1で落ちるように修正",
+  "headline": "作業ディレクトリ外への書き込みを拒否する設定が追加",
   "lead": "直近のアップデートから、設定ひとつで事故を防げるものと、CI・自動化スクリプトの挙動が変わるものをまとめた。`permissions.blockWritesOutsideWorkingDirectories` と `claude -p` の終了コードの変更は、特に複数ディレクトリやCIで Claude Code を使っている人は見ておきたい。",
   "items": [
     {

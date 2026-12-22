@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "headline": "v2.1.352（12/17）で`/code-review --stack`によりスタックしたブランチ群を一括レビューできるようになり、MCPツールのパラメータ単位でdeny/askルールを書けるようになった。カスタム証明書・TLS設定を使うPro/Max/Ultraセッションの一部リクエストが`/v1/messages/`配下のパスに変わり、2027年1月5日以降はプロキシ経由の全有料プランに同様の変更が入る予定。同バージョンでmacOSのサンドボックスから特定のlocalhostポートへ接続できる`sandbox.network.allowLocalPorts`、OpenTelemetryにMCP・Skill・プラグイン名を記録する`OTEL_LOG_TOOL_NAMES`が追加され、usage limitリセット後にworkflowのサブエージェントが最初からやり直さず途中から再開できるよう修正された",
+  "headline": "/code-review --stack でスタックしたブランチ群を一括レビュー",
   "lead": "v2.1.352（12/17）のchangelogから、明日からの作業に直結する変更をまとめた。スタックしたPRの一括レビュー、MCPツールのパラメータ単位の権限設定、プロキシ利用者向けの事前通知、サンドボックスのlocalhostポート許可、OpenTelemetryの可視性向上、workflowの再開まわりの修正が中心。",
   "items": [
     {

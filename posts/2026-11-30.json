@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "headline": "実験的な「Code Mode」は`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`で有効化でき、ツール呼び出しの背後のJavaScriptは`Ctrl+O`で確認できる。VS Code拡張の「Manage plugins」にはインストール済みプラグインのバージョンが表示されるようになり、Bedrock Mantle・Agent Platform・FoundryでのSonnet 5/5.5セッションは既定でauto modeに。Microsoft Foundryの既定モデルはSonnet 5.5へ、`claude self-hosted-runner setup`は環境キー入力時に内容を隠すように",
+  "headline": "実験的な「Code Mode」を環境変数で有効化できる",
   "lead": "今号は、これまでの号で詳しく触れていなかった実験的機能Code Modeの具体的な使い方と、v2.1.332でのサードパーティ基盤・VS Code拡張周りの変更をまとめた5本。",
   "items": [
     {

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.349（12/16）でMCPサーバーが発行するイベントを購読できる機能が公開ベータで追加され、`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`で有効化できるようになった。同バージョンでClaude APIドキュメントを検索する組み込みプラグイン「Claude Platform」が追加され、1セッションあたりの同時実行サブエージェント数の既定値が20から64（メモリ4GB以下は32）に拡大された。長時間の`sleep`を含むコマンドもブロックされず実行されるようになり、サンドボックスの未許可サイトへの通信は「即座に失敗しターン後にカードで確認」する方式に変わり、`CLAUDE_CODE_WEB_SEARCH_MODEL`でWeb検索の要約に使うモデルを指定できるようになった｜Claude code の PowerUP info</title>
+<title>MCPサーバーのイベント購読が公開ベータに、サブエージェント同時数は64へ｜Claude code の PowerUP info</title>
 <meta name="description" content="v2.1.349（12/16）のchangelogから、明日からの作業に直結する変更をまとめた。MCPサーバーのイベント購読、API仕様を調べる組み込みプラグイン、サブエージェントの並列数拡大、長時間コマンドの扱い、サンドボックスのネットワーク許可フロー、Web検索モデルの指定が中心。">
-<meta property="og:title" content="v2.1.349（12/16）でMCPサーバーが発行するイベントを購読できる機能が公開ベータで追加され、`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`で有効化できるようになった。同バージョンでClaude APIドキュメントを検索する組み込みプラグイン「Claude Platform」が追加され、1セッションあたりの同時実行サブエージェント数の既定値が20から64（メモリ4GB以下は32）に拡大された。長時間の`sleep`を含むコマンドもブロックされず実行されるようになり、サンドボックスの未許可サイトへの通信は「即座に失敗しターン後にカードで確認」する方式に変わり、`CLAUDE_CODE_WEB_SEARCH_MODEL`でWeb検索の要約に使うモデルを指定できるようになった｜Claude code の PowerUP info">
+<meta property="og:title" content="MCPサーバーのイベント購読が公開ベータに、サブエージェント同時数は64へ｜Claude code の PowerUP info">
 <meta property="og:description" content="v2.1.349（12/16）のchangelogから、明日からの作業に直結する変更をまとめた。MCPサーバーのイベント購読、API仕様を調べる組み込みプラグイン、サブエージェントの並列数拡大、長時間コマンドの扱い、サンドボックスのネットワーク許可フロー、Web検索モデルの指定が中心。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.90</p>
       <div class="article__head">
         <span class="chip">2026.12.18</span>
-        <h1>v2.1.349（12/16）でMCPサーバーが発行するイベントを購読できる機能が公開ベータで追加され、`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`で有効化できるようになった。同バージョンでClaude APIドキュメントを検索する組み込みプラグイン「Claude Platform」が追加され、1セッションあたりの同時実行サブエージェント数の既定値が20から64（メモリ4GB以下は32）に拡大された。長時間の`sleep`を含むコマンドもブロックされず実行されるようになり、サンドボックスの未許可サイトへの通信は「即座に失敗しターン後にカードで確認」する方式に変わり、`CLAUDE_CODE_WEB_SEARCH_MODEL`でWeb検索の要約に使うモデルを指定できるようになった</h1>
+        <h1>MCPサーバーのイベント購読が公開ベータに、サブエージェント同時数は64へ</h1>
         <div class="article__date">2026年12月18日(金)公開 ／ VOL.90</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#c2410c 0%,#f0a02b 100%)">
@@ -105,7 +105,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.349)</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-17.html">v2.1.348（12/15）でauto memoryの`MEMORY.md`が「絶対に従うべき指示」としては扱われなくなり、厳格なルールは`CLAUDE.md`に書く必要が出てきた。同バージョンで`/code-review`はOpus 5.5・Fable（max以外のeffort）では見逃しバグを優先し軽微な指摘を隠すようになり（`--include-nits`等で復元可）、auto modeがブロックしたコマンドはパイプや`&amp;&amp;`を含んでいても「このセッションでは常に許可」を選べるように改善された。`xargs`経由のコマンドも許可ルールが対象プログラムを許可していれば直接実行されるよう緩和され、OpenTelemetryの使用量データにサードパーティプラグイン・Skill名が記録されるようになり（`OTEL_LOG_TOOL_DETAILS=0`で抑制可）、`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`で壊れた`~/.claude.json`を自動復旧できるようになった</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-17.html">MEMORY.md は「絶対の指示」ではなくなる、厳格なルールは CLAUDE.md へ</a></p>
     </article>
   </div>
 <footer class="site-footer">

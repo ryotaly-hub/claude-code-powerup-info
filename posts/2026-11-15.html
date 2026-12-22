@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.319・v2.1.323の見落とし分。プラグインの`plugin.json`に`engines[&quot;claude-code&quot;]`で対応バージョン範囲を宣言できるように、`subagentStatusLine`設定は削除。未知のモデルIDのコンテキストウィンドウ既定値は200Kから1Mに変更、`CLAUDE_CODE_DISABLE_1M_CONTEXT=1`で復元可能。VS Code拡張はBash・PowerShellの実行結果をチャットにライブ表示、`claude -p`/SDKのフック実行には30秒おきの進捗表示が追加｜Claude code の PowerUP info</title>
+<title>プラグインが対応する Claude Code のバージョン範囲を宣言できるように｜Claude code の PowerUP info</title>
 <meta name="description" content="プラグインのバージョン範囲指定や、見落としがちな設定削除・既定値変更の注意点、VS CodeとCLIの地味だが効く改善をまとめた。">
-<meta property="og:title" content="v2.1.319・v2.1.323の見落とし分。プラグインの`plugin.json`に`engines[&quot;claude-code&quot;]`で対応バージョン範囲を宣言できるように、`subagentStatusLine`設定は削除。未知のモデルIDのコンテキストウィンドウ既定値は200Kから1Mに変更、`CLAUDE_CODE_DISABLE_1M_CONTEXT=1`で復元可能。VS Code拡張はBash・PowerShellの実行結果をチャットにライブ表示、`claude -p`/SDKのフック実行には30秒おきの進捗表示が追加｜Claude code の PowerUP info">
+<meta property="og:title" content="プラグインが対応する Claude Code のバージョン範囲を宣言できるように｜Claude code の PowerUP info">
 <meta property="og:description" content="プラグインのバージョン範囲指定や、見落としがちな設定削除・既定値変更の注意点、VS CodeとCLIの地味だが効く改善をまとめた。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.57</p>
       <div class="article__head">
         <span class="chip">2026.11.15</span>
-        <h1>v2.1.319・v2.1.323の見落とし分。プラグインの`plugin.json`に`engines[&quot;claude-code&quot;]`で対応バージョン範囲を宣言できるように、`subagentStatusLine`設定は削除。未知のモデルIDのコンテキストウィンドウ既定値は200Kから1Mに変更、`CLAUDE_CODE_DISABLE_1M_CONTEXT=1`で復元可能。VS Code拡張はBash・PowerShellの実行結果をチャットにライブ表示、`claude -p`/SDKのフック実行には30秒おきの進捗表示が追加</h1>
+        <h1>プラグインが対応する Claude Code のバージョン範囲を宣言できるように</h1>
         <div class="article__date">2026年11月15日(日)公開 ／ VOL.57</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#4b2a7a 0%,#a35bd1 100%)">
@@ -106,7 +106,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-14.html">v2.1.323・v2.1.325。サンドボックス化されたBashコマンドが通常の権限フローに従うようになり、スケジュールタスクと`/loop`は`allowed-tools`・hooks付きスキルの実行前に確認が入るように。実験的な「Code Mode」（JavaScriptでツールを呼び出す）が追加、セッション間メッセージングの上限は20通から100,000通に拡大</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-14.html">サンドボックス化されたBashコマンドが通常の権限フローに従うように</a></p>
     </article>
   </div>
 <footer class="site-footer">

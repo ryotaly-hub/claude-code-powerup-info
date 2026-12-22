@@ -1,6 +1,6 @@
 {
   "date": "2026-11-16",
-  "headline": "v2.1.321〜325の見落とし分。Vertex AI経由の利用でfast modeがglobal/us/euリージョンに拡大。信頼していないリポジトリへの読み取り専用gitコマンドも確認を求めるように（`--add-dir`で登録すれば確認なしに）、`/security-review`も実行前確認が必須に。`claude plugin validate --strict`でプラグインのTypeScript hooksを型チェックできるようになり、`claude agents`で`--verbose`等と併用時に`--model`等のフラグが無視される不具合も修正",
+  "headline": "Vertex AI の fast mode が global/us/eu リージョンに拡大",
   "lead": "11月上旬〜中旬のリリースに紛れていた変更を拾う。Vertex AI利用者向けの速度改善、プラグイン開発者向けの型チェック、そして普段の運用で地味に効く確認ダイアログの仕様変化が中心。",
   "items": [
     {

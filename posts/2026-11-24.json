@@ -1,6 +1,6 @@
 {
   "date": "2026-11-24",
-  "headline": "v2.1.331。Code ModeがAmazon Bedrock・Google CloudのAgent Platform・Microsoft Foundry・AWS上のClaude Platformのターミナルセッションでも使えるようになり、`claude doctor`にAPI接続状況を報告する新セクションが追加。圧縮レスポンスを途中で切ってしまうプロキシ向けに`CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION`が登場し、サブエージェントの確認ダイアログは選択肢の並びがYes先頭に変わった（既定カーソルはNoのまま）。VS Code拡張にはSource Controlの「Add to Chat」や「Fix with Claude Code」などが追加され、11/30からはmanaged設定のプラグインマーケットプレイスが既定で自動更新されるように",
+  "headline": "Code Mode が Bedrock・Foundry などのターミナルセッションにも拡大",
   "lead": "11/23リリースのv2.1.331から、サードパーティ環境でのCode Mode対応拡大とVS Code拡張の新機能、そして11/30から効いてくる設定変更をまとめた。",
   "items": [
     {

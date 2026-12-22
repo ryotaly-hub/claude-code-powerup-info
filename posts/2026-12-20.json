@@ -1,6 +1,6 @@
 {
   "date": "2026-12-20",
-  "headline": "v2.1.353（12/18）でMCPサーバー経由のAgent Skills配信が一般提供（GA）になり、auto modeは`permissions.deny`等のdeny/askルールを事前にClaudeへ提示してブロックに当たりにくくなった。ブロックされたサイト・コマンドの確認プロンプトには拒否して次に進める`ctrl+x d`が追加され、Claude Opus 4.1にBedrock（2027年1月8日）・Vertex（2026年9月14日、廃止済み）の廃止警告が付くようになった。v2.1.347（12/14）で追加されていた`/remote-control <message>`によるRemote Control起動と、カスタムスラッシュコマンドの`$N`展開仕様変更（`ID$1`は変換されず`$ARGUMENTS[1]`を使う）も合わせて確認しておきたい",
+  "headline": "MCPサーバー経由の Agent Skills 配信が一般提供（GA）に",
   "lead": "v2.1.353（12/18）とv2.1.347（12/14）のchangelogから、明日からの作業に直結する変更をまとめた。MCPサーバー経由のSkill配信のGA化、auto modeのブロック回避、確認プロンプトの拒否ショートカット、Opus 4.1の廃止予告、Remote Controlの起動方法、カスタムコマンドの引数展開仕様変更が中心。",
   "items": [
     {

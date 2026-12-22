@@ -42,7 +42,7 @@ open index.html            # 見た目を確認する
 ```jsonc
 {
   "date": "2026-09-20",
-  "headline": "その日いちばんの見出し",
+  "headline": "その日いちばんの見出し",  // 60字以内。超えると build.js がエラーで止まる
   "lead": "リード文。カードの抜粋と Slack 冒頭にも使われる",
   "items": [
     {

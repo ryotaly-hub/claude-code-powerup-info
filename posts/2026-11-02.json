@@ -1,6 +1,6 @@
 {
   "date": "2026-11-02",
-  "headline": "v2.1.314〜316。auto mode にブロックされた呼び出しの通知にコマンド名と `/permissions` への案内を追加。`/diff` は大規模リポジトリでの再描画を軽量化、`CLAUDE_CODE_DISABLE_ULTRATHINK` で `ultrathink` キーワードを無効化可能に",
+  "headline": "auto mode のブロック通知に、コマンド名と /permissions への案内が追加",
   "lead": "v2.1.314・v2.1.316 の changelog から、前号までで触れていなかった項目を6本選んだ。auto mode のブロック通知の改善、`/permissions` の改名、`sandbox.excludedCommands` の正しい挙動の理解など、日々の操作に直結する変更をまとめた。",
   "items": [
     {

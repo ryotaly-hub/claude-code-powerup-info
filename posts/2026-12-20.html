@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.353（12/18）でMCPサーバー経由のAgent Skills配信が一般提供（GA）になり、auto modeは`permissions.deny`等のdeny/askルールを事前にClaudeへ提示してブロックに当たりにくくなった。ブロックされたサイト・コマンドの確認プロンプトには拒否して次に進める`ctrl+x d`が追加され、Claude Opus 4.1にBedrock（2027年1月8日）・Vertex（2026年9月14日、廃止済み）の廃止警告が付くようになった。v2.1.347（12/14）で追加されていた`/remote-control &lt;message&gt;`によるRemote Control起動と、カスタムスラッシュコマンドの`$N`展開仕様変更（`ID$1`は変換されず`$ARGUMENTS[1]`を使う）も合わせて確認しておきたい｜Claude code の PowerUP info</title>
+<title>MCPサーバー経由の Agent Skills 配信が一般提供（GA）に｜Claude code の PowerUP info</title>
 <meta name="description" content="v2.1.353（12/18）とv2.1.347（12/14）のchangelogから、明日からの作業に直結する変更をまとめた。MCPサーバー経由のSkill配信のGA化、auto modeのブロック回避、確認プロンプトの拒否ショートカット、Opus 4.1の廃止予告、Remote Controlの起動方法、カスタムコマンドの引数展開仕様変更が中心。">
-<meta property="og:title" content="v2.1.353（12/18）でMCPサーバー経由のAgent Skills配信が一般提供（GA）になり、auto modeは`permissions.deny`等のdeny/askルールを事前にClaudeへ提示してブロックに当たりにくくなった。ブロックされたサイト・コマンドの確認プロンプトには拒否して次に進める`ctrl+x d`が追加され、Claude Opus 4.1にBedrock（2027年1月8日）・Vertex（2026年9月14日、廃止済み）の廃止警告が付くようになった。v2.1.347（12/14）で追加されていた`/remote-control &lt;message&gt;`によるRemote Control起動と、カスタムスラッシュコマンドの`$N`展開仕様変更（`ID$1`は変換されず`$ARGUMENTS[1]`を使う）も合わせて確認しておきたい｜Claude code の PowerUP info">
+<meta property="og:title" content="MCPサーバー経由の Agent Skills 配信が一般提供（GA）に｜Claude code の PowerUP info">
 <meta property="og:description" content="v2.1.353（12/18）とv2.1.347（12/14）のchangelogから、明日からの作業に直結する変更をまとめた。MCPサーバー経由のSkill配信のGA化、auto modeのブロック回避、確認プロンプトの拒否ショートカット、Opus 4.1の廃止予告、Remote Controlの起動方法、カスタムコマンドの引数展開仕様変更が中心。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.92</p>
       <div class="article__head">
         <span class="chip">2026.12.20</span>
-        <h1>v2.1.353（12/18）でMCPサーバー経由のAgent Skills配信が一般提供（GA）になり、auto modeは`permissions.deny`等のdeny/askルールを事前にClaudeへ提示してブロックに当たりにくくなった。ブロックされたサイト・コマンドの確認プロンプトには拒否して次に進める`ctrl+x d`が追加され、Claude Opus 4.1にBedrock（2027年1月8日）・Vertex（2026年9月14日、廃止済み）の廃止警告が付くようになった。v2.1.347（12/14）で追加されていた`/remote-control &lt;message&gt;`によるRemote Control起動と、カスタムスラッシュコマンドの`$N`展開仕様変更（`ID$1`は変換されず`$ARGUMENTS[1]`を使う）も合わせて確認しておきたい</h1>
+        <h1>MCPサーバー経由の Agent Skills 配信が一般提供（GA）に</h1>
         <div class="article__date">2026年12月20日(日)公開 ／ VOL.92</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#e6002d 0%,#7a0038 100%)">
@@ -105,7 +105,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.347)</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-19.html">v2.1.352（12/17）で`/code-review --stack`によりスタックしたブランチ群を一括レビューできるようになり、MCPツールのパラメータ単位でdeny/askルールを書けるようになった。カスタム証明書・TLS設定を使うPro/Max/Ultraセッションの一部リクエストが`/v1/messages/`配下のパスに変わり、2027年1月5日以降はプロキシ経由の全有料プランに同様の変更が入る予定。同バージョンでmacOSのサンドボックスから特定のlocalhostポートへ接続できる`sandbox.network.allowLocalPorts`、OpenTelemetryにMCP・Skill・プラグイン名を記録する`OTEL_LOG_TOOL_NAMES`が追加され、usage limitリセット後にworkflowのサブエージェントが最初からやり直さず途中から再開できるよう修正された</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-19.html">/code-review --stack でスタックしたブランチ群を一括レビュー</a></p>
     </article>
   </div>
 <footer class="site-footer">

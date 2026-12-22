@@ -1,6 +1,6 @@
 {
   "date": "2026-11-12",
-  "headline": "v2.1.311〜318の見落とし分をまとめ。Opus 4.8のfast modeは11/30に廃止、Opus 5.5へ移行が必要。`permissions.blockWritesOutsideWorkingDirectories`で作業ディレクトリ外への書き込みを拒否、バックグラウンドサブエージェントのシェルコマンドは3分でバックグラウンド化。`ultrathink`は5.xモデルでxhighエフォート実行に",
+  "headline": "Opus 4.8 の fast mode は11/30廃止、見落とし分の設定もまとめて紹介",
   "lead": "直近の号はv2.1.319以降を中心に扱ってきたが、その直前のv2.1.311〜318（10/26〜11/4）にも手を動かせる変更がいくつかあった。Opus 4.8のfast mode廃止期限、新しい権限設定、バックグラウンドサブエージェントの挙動変更、ultrathinkのエフォート強化の4点をまとめる。",
   "items": [
     {

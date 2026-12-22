@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.288 で bypassPermissions 下の危険な `rm` が確認なしに実行される不具合が修正、ネストした CLAUDE.md の読み込み漏れやヒアドキュメントの誤確認も解消｜Claude code の PowerUP info</title>
+<title>bypassPermissions で危険な rm が確認なしに実行される不具合を修正｜Claude code の PowerUP info</title>
 <meta name="description" content="今日の号は v2.1.288 のアップデートから、セキュリティと日常の使い勝手に関わる修正をまとめて取り上げる。`bypassPermissions` モードやシェルの allow ルール下で危険な `rm` が確認なしに実行されてしまう不具合、パス指定の `.claude/rules` やネストした CLAUDE.md が `Write`/`Edit` では読み込まれていなかった不具合、サンドボックス自動許可中のヒアドキュメントが毎回確認を求めていた不具合、LSP が応答しないサーバーで無限にハングしていた不具合を紹介する。あわせて v2.1.289 で直った、VS Code の意図しないサインアウトとプラグインによる MCP サインインツール説明書き換えの不具合にも触れる。">
-<meta property="og:title" content="v2.1.288 で bypassPermissions 下の危険な `rm` が確認なしに実行される不具合が修正、ネストした CLAUDE.md の読み込み漏れやヒアドキュメントの誤確認も解消｜Claude code の PowerUP info">
+<meta property="og:title" content="bypassPermissions で危険な rm が確認なしに実行される不具合を修正｜Claude code の PowerUP info">
 <meta property="og:description" content="今日の号は v2.1.288 のアップデートから、セキュリティと日常の使い勝手に関わる修正をまとめて取り上げる。`bypassPermissions` モードやシェルの allow ルール下で危険な `rm` が確認なしに実行されてしまう不具合、パス指定の `.claude/rules` やネストした CLAUDE.md が `Write`/`Edit` では読み込まれていなかった不具合、サンドボックス自動許可中のヒアドキュメントが毎回確認を求めていた不具合、LSP が応答しないサーバーで無限にハングしていた不具合を紹介する。あわせて v2.1.289 で直った、VS Code の意図しないサインアウトとプラグインによる MCP サインインツール説明書き換えの不具合にも触れる。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.16</p>
       <div class="article__head">
         <span class="chip">2026.10.05</span>
-        <h1>v2.1.288 で bypassPermissions 下の危険な `rm` が確認なしに実行される不具合が修正、ネストした CLAUDE.md の読み込み漏れやヒアドキュメントの誤確認も解消</h1>
+        <h1>bypassPermissions で危険な rm が確認なしに実行される不具合を修正</h1>
         <div class="article__date">2026年10月5日(月)公開 ／ VOL.16</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
@@ -105,7 +105,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-10-04.html">v2.1.289 で権限ルールの抜け穴2件が修正、新設の Claude Mods も初回アップグレード後に読み込まれない不具合が解消</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-10-04.html">権限ルールの抜け穴2件が修正、Mods が読み込まれない不具合も解消</a></p>
     </article>
   </div>
 <footer class="site-footer">

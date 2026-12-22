@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.319の見落とし分。MCPのツール呼び出しがタスク化され自動でバックグラウンド実行に、`permissions.denyInsteadOfPrompting`で許可待ちせず拒否して続行できるように。`/tasks`に終了済みサブエージェントへ後からメッセージできる行が追加。`/loop`のセルフペースはターン終了で自動停止するよう仕様変更、継続には`CLAUDE_CODE_LOOP_KEEPALIVE=1`が必要｜Claude code の PowerUP info</title>
+<title>許可待ちせず拒否して続行できる permissions.denyInsteadOfPrompting｜Claude code の PowerUP info</title>
 <meta name="description" content="v2.1.319（11月6日）には、ここ数号で紹介した権限修正やauto mode関連以外にも実用的な変更が入っている。MCPタスクの自動バックグラウンド化、CI向けの新しい権限設定、`/tasks`の使い勝手改善、そして`/loop`を使っている人は要注意の仕様変更をまとめた。">
-<meta property="og:title" content="v2.1.319の見落とし分。MCPのツール呼び出しがタスク化され自動でバックグラウンド実行に、`permissions.denyInsteadOfPrompting`で許可待ちせず拒否して続行できるように。`/tasks`に終了済みサブエージェントへ後からメッセージできる行が追加。`/loop`のセルフペースはターン終了で自動停止するよう仕様変更、継続には`CLAUDE_CODE_LOOP_KEEPALIVE=1`が必要｜Claude code の PowerUP info">
+<meta property="og:title" content="許可待ちせず拒否して続行できる permissions.denyInsteadOfPrompting｜Claude code の PowerUP info">
 <meta property="og:description" content="v2.1.319（11月6日）には、ここ数号で紹介した権限修正やauto mode関連以外にも実用的な変更が入っている。MCPタスクの自動バックグラウンド化、CI向けの新しい権限設定、`/tasks`の使い勝手改善、そして`/loop`を使っている人は要注意の仕様変更をまとめた。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.55</p>
       <div class="article__head">
         <span class="chip">2026.11.13</span>
-        <h1>v2.1.319の見落とし分。MCPのツール呼び出しがタスク化され自動でバックグラウンド実行に、`permissions.denyInsteadOfPrompting`で許可待ちせず拒否して続行できるように。`/tasks`に終了済みサブエージェントへ後からメッセージできる行が追加。`/loop`のセルフペースはターン終了で自動停止するよう仕様変更、継続には`CLAUDE_CODE_LOOP_KEEPALIVE=1`が必要</h1>
+        <h1>許可待ちせず拒否して続行できる permissions.denyInsteadOfPrompting</h1>
         <div class="article__date">2026年11月13日(金)公開 ／ VOL.55</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
@@ -96,7 +96,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog (v2.1.319)</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-12.html">v2.1.311〜318の見落とし分をまとめ。Opus 4.8のfast modeは11/30に廃止、Opus 5.5へ移行が必要。`permissions.blockWritesOutsideWorkingDirectories`で作業ディレクトリ外への書き込みを拒否、バックグラウンドサブエージェントのシェルコマンドは3分でバックグラウンド化。`ultrathink`は5.xモデルでxhighエフォート実行に</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-12.html">Opus 4.8 の fast mode は11/30廃止、見落とし分の設定もまとめて紹介</a></p>
     </article>
   </div>
 <footer class="site-footer">

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "headline": "v2.1.347（12/14）でMCPサーバーの長時間ジョブに対応する「MCP Tasks」が追加され、`/eval-builder`（β、有料プラン）で`/code-review`の精度を過去PRで検証できるようになった。同バージョンでMCPサーバー由来のSkills（β）がBedrock・Vertex・Foundryでも使えるようになり、VS Code拡張には`claudeCode.transcriptWidth`設定と「Show older messages」ボタンが追加された。`/logout`・`claude auth logout`は失効できなかったMCPサーバーのログインを警告するようになり、Claude Code on the webには複数ファイルをまとめて落とせる「Download all」ボタンが追加された",
+  "headline": "MCPサーバーの長時間ジョブに対応する「MCP Tasks」が追加",
   "lead": "今号はMCPサーバーまわりの強化と、地味だが運用上見逃せない変更をまとめた。長時間ジョブに対応するMCP Tasks、`/code-review`のチューニングを検証できる`/eval-builder`、ログアウト時のMCPセッション警告などを扱う。",
   "items": [
     {

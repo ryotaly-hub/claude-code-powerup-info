@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>実験的な「Code Mode」は`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`で有効化でき、ツール呼び出しの背後のJavaScriptは`Ctrl+O`で確認できる。VS Code拡張の「Manage plugins」にはインストール済みプラグインのバージョンが表示されるようになり、Bedrock Mantle・Agent Platform・FoundryでのSonnet 5/5.5セッションは既定でauto modeに。Microsoft Foundryの既定モデルはSonnet 5.5へ、`claude self-hosted-runner setup`は環境キー入力時に内容を隠すように｜Claude code の PowerUP info</title>
+<title>実験的な「Code Mode」を環境変数で有効化できる｜Claude code の PowerUP info</title>
 <meta name="description" content="今号は、これまでの号で詳しく触れていなかった実験的機能Code Modeの具体的な使い方と、v2.1.332でのサードパーティ基盤・VS Code拡張周りの変更をまとめた5本。">
-<meta property="og:title" content="実験的な「Code Mode」は`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`で有効化でき、ツール呼び出しの背後のJavaScriptは`Ctrl+O`で確認できる。VS Code拡張の「Manage plugins」にはインストール済みプラグインのバージョンが表示されるようになり、Bedrock Mantle・Agent Platform・FoundryでのSonnet 5/5.5セッションは既定でauto modeに。Microsoft Foundryの既定モデルはSonnet 5.5へ、`claude self-hosted-runner setup`は環境キー入力時に内容を隠すように｜Claude code の PowerUP info">
+<meta property="og:title" content="実験的な「Code Mode」を環境変数で有効化できる｜Claude code の PowerUP info">
 <meta property="og:description" content="今号は、これまでの号で詳しく触れていなかった実験的機能Code Modeの具体的な使い方と、v2.1.332でのサードパーティ基盤・VS Code拡張周りの変更をまとめた5本。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.72</p>
       <div class="article__head">
         <span class="chip">2026.11.30</span>
-        <h1>実験的な「Code Mode」は`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`で有効化でき、ツール呼び出しの背後のJavaScriptは`Ctrl+O`で確認できる。VS Code拡張の「Manage plugins」にはインストール済みプラグインのバージョンが表示されるようになり、Bedrock Mantle・Agent Platform・FoundryでのSonnet 5/5.5セッションは既定でauto modeに。Microsoft Foundryの既定モデルはSonnet 5.5へ、`claude self-hosted-runner setup`は環境キー入力時に内容を隠すように</h1>
+        <h1>実験的な「Code Mode」を環境変数で有効化できる</h1>
         <div class="article__date">2026年11月30日(月)公開 ／ VOL.72</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#e6002d 0%,#7a0038 100%)">
@@ -95,7 +95,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-29.html">v2.1.327〜330のさらに見落とし分。チャートを描くビルトインmod「easel」が登場し、`/code-review`は対象なし実行時にブランチ全体をレビューしてバグとCLAUDE.md違反のみ報告するように変更（簡素化の指摘は`/simplify`へ分離）。`/status`に壊れたSkill・Agent・Commandファイルの一覧が追加され、`ExitWorktree`は未保存の変更が残るworktree削除前に確認するように。`/tasks`でスケジュールタスクや`/loop`のwakeupを一覧でき、VS Code拡張には`/fork`・`/workflows`コマンドと新設定が追加</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-29.html">ビルトインmod「easel」が登場、/code-review はブランチ全体が対象に</a></p>
     </article>
   </div>
 <footer class="site-footer">

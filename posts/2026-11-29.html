@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.327〜330のさらに見落とし分。チャートを描くビルトインmod「easel」が登場し、`/code-review`は対象なし実行時にブランチ全体をレビューしてバグとCLAUDE.md違反のみ報告するように変更（簡素化の指摘は`/simplify`へ分離）。`/status`に壊れたSkill・Agent・Commandファイルの一覧が追加され、`ExitWorktree`は未保存の変更が残るworktree削除前に確認するように。`/tasks`でスケジュールタスクや`/loop`のwakeupを一覧でき、VS Code拡張には`/fork`・`/workflows`コマンドと新設定が追加｜Claude code の PowerUP info</title>
+<title>ビルトインmod「easel」が登場、/code-review はブランチ全体が対象に｜Claude code の PowerUP info</title>
 <meta name="description" content="ここ数号はv2.1.331・332周辺を中心に取り上げてきたが、少し前のv2.1.327〜330にもまだ拾っていない実用的な変更が残っていた。チャート描画・コードレビューの挙動・セッション管理・worktreeの安全性にまたがる6本。">
-<meta property="og:title" content="v2.1.327〜330のさらに見落とし分。チャートを描くビルトインmod「easel」が登場し、`/code-review`は対象なし実行時にブランチ全体をレビューしてバグとCLAUDE.md違反のみ報告するように変更（簡素化の指摘は`/simplify`へ分離）。`/status`に壊れたSkill・Agent・Commandファイルの一覧が追加され、`ExitWorktree`は未保存の変更が残るworktree削除前に確認するように。`/tasks`でスケジュールタスクや`/loop`のwakeupを一覧でき、VS Code拡張には`/fork`・`/workflows`コマンドと新設定が追加｜Claude code の PowerUP info">
+<meta property="og:title" content="ビルトインmod「easel」が登場、/code-review はブランチ全体が対象に｜Claude code の PowerUP info">
 <meta property="og:description" content="ここ数号はv2.1.331・332周辺を中心に取り上げてきたが、少し前のv2.1.327〜330にもまだ拾っていない実用的な変更が残っていた。チャート描画・コードレビューの挙動・セッション管理・worktreeの安全性にまたがる6本。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.71</p>
       <div class="article__head">
         <span class="chip">2026.11.29</span>
-        <h1>v2.1.327〜330のさらに見落とし分。チャートを描くビルトインmod「easel」が登場し、`/code-review`は対象なし実行時にブランチ全体をレビューしてバグとCLAUDE.md違反のみ報告するように変更（簡素化の指摘は`/simplify`へ分離）。`/status`に壊れたSkill・Agent・Commandファイルの一覧が追加され、`ExitWorktree`は未保存の変更が残るworktree削除前に確認するように。`/tasks`でスケジュールタスクや`/loop`のwakeupを一覧でき、VS Code拡張には`/fork`・`/workflows`コマンドと新設定が追加</h1>
+        <h1>ビルトインmod「easel」が登場、/code-review はブランチ全体が対象に</h1>
         <div class="article__date">2026年11月29日(日)公開 ／ VOL.71</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f172a 0%,#475569 100%)">
@@ -107,7 +107,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-28.html">v2.1.328〜332のさらに見落とし分。`/bug`はYes/No確認を挟んでから送信するよう変更され、連打での誤送信を防止。確認ダイアログではPgUp/HomeがNo側に移動し、computer use(macOS)の安全ルール更新で一部操作が拒否されたり入力が遅くなることがある。Desktop・VS Codeのplan modeでは判断できないコマンドが拒否でなく承認待ちに変わり、VS CodeとDesktopのCode tabには会話の一部が保存できなかった場合に`/compact`で保存する方法を示す警告が追加。`/feedback`のドラフトは「Not now」で開くようになり、レポート単体か文字起こし付きかを選べるように</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-28.html">/bug が送信前に確認を挟むように、連打での誤送信を防止</a></p>
     </article>
   </div>
 <footer class="site-footer">

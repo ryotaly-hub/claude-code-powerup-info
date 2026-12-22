@@ -14,6 +14,9 @@ const SITE_TITLE = 'Claude code の PowerUP info';
 const SITE_DESC = 'Claude Code での作業が毎日ちょっとずつ速くなる。新機能・小技・ワークフローを毎朝9時にお届けするデイリーダイジェスト。';
 const SITE_URL = 'https://ryotaly-hub.github.io/claude-code-powerup-info/';
 
+/* 見出しは前号を真似て日々伸びやすいので、ビルドで止める。 */
+const HEADLINE_MAX = 60;
+
 /* 号ごとのサムネイルに使うグラデーション。日付から決まるので再ビルドしてもぶれない。 */
 const GRADIENTS = [
   ['#e6002d', '#7a0038'],
@@ -221,6 +224,12 @@ function main() {
   const posts = files
     .map((f) => JSON.parse(fs.readFileSync(path.join(POSTS_DIR, f), 'utf8')))
     .sort((a, b) => (a.date < b.date ? 1 : -1));
+
+  const tooLong = posts.filter((p) => [...p.headline].length > HEADLINE_MAX);
+  if (tooLong.length) {
+    tooLong.forEach((p) => console.error(`${p.date}: headline が${[...p.headline].length}字ある。${HEADLINE_MAX}字以内に短くすること。`));
+    process.exit(1);
+  }
 
   // issue 番号は日付順に自動採番する（古い号が VOL.1）。
   const byOld = [...posts].reverse();

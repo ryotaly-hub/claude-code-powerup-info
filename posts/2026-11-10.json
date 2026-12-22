@@ -1,6 +1,6 @@
 {
   "date": "2026-11-10",
-  "headline": "v2.1.321。デフォルトのFableモデルがClaude Fable 5.2に切り替わり1Mコンテキスト対応、保存済みの5.1選択はPro/Maxなら即時・Team/Enterpriseは組織が許可すると移行。`claude remote-control --settings`で全セッションに設定ファイルを適用できるように。mod（Claude作成の拡張機能）がauto/bypassモードで確認なしに有効化される仕様変更にも注意",
+  "headline": "デフォルトのFableモデルが Claude Fable 5.2 に、1Mコンテキスト対応",
   "lead": "v2.1.321の内容から、明日からの作業に関わりそうなものを選んだ。モデル周りの変更とリモート運用の新オプション、そしてmodの権限周りの仕様変更とcp/mvの権限チェック強化、地味だが効くパフォーマンス改善をまとめる。",
   "items": [
     {

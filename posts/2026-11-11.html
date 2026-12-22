@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.321〜322。MCP OAuthでリフレッシュトークンが別ホストに漏れる不具合と、読み取り専用Bashがサンドボックスをすり抜ける不具合を修正。cp・mvでディレクトリへ書き込む際のdenyルール適用漏れ、fast modeの混雑時リトライ地獄、変数展開パスでの余計な確認も解消。Vertexのfast modeはglobal/us/euに拡大｜Claude code の PowerUP info</title>
+<title>MCP OAuthのトークン漏れと、Bashのサンドボックスすり抜けを修正｜Claude code の PowerUP info</title>
 <meta name="description" content="v2.1.321（11/9）〜v2.1.322（11/10）のうち、これまでの号で扱いきれなかった修正をまとめた。MCP OAuthのシークレット漏えいとサンドボックス回避という2つの安全性に関わる修正、cp・mvの保護ファイル確認漏れ、fast modeの安定性改善、Bashの読み取りコマンドでの余計な確認解消、Vertexのfast mode拡大の6点。">
-<meta property="og:title" content="v2.1.321〜322。MCP OAuthでリフレッシュトークンが別ホストに漏れる不具合と、読み取り専用Bashがサンドボックスをすり抜ける不具合を修正。cp・mvでディレクトリへ書き込む際のdenyルール適用漏れ、fast modeの混雑時リトライ地獄、変数展開パスでの余計な確認も解消。Vertexのfast modeはglobal/us/euに拡大｜Claude code の PowerUP info">
+<meta property="og:title" content="MCP OAuthのトークン漏れと、Bashのサンドボックスすり抜けを修正｜Claude code の PowerUP info">
 <meta property="og:description" content="v2.1.321（11/9）〜v2.1.322（11/10）のうち、これまでの号で扱いきれなかった修正をまとめた。MCP OAuthのシークレット漏えいとサンドボックス回避という2つの安全性に関わる修正、cp・mvの保護ファイル確認漏れ、fast modeの安定性改善、Bashの読み取りコマンドでの余計な確認解消、Vertexのfast mode拡大の6点。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.53</p>
       <div class="article__head">
         <span class="chip">2026.11.11</span>
-        <h1>v2.1.321〜322。MCP OAuthでリフレッシュトークンが別ホストに漏れる不具合と、読み取り専用Bashがサンドボックスをすり抜ける不具合を修正。cp・mvでディレクトリへ書き込む際のdenyルール適用漏れ、fast modeの混雑時リトライ地獄、変数展開パスでの余計な確認も解消。Vertexのfast modeはglobal/us/euに拡大</h1>
+        <h1>MCP OAuthのトークン漏れと、Bashのサンドボックスすり抜けを修正</h1>
         <div class="article__date">2026年11月11日(水)公開 ／ VOL.53</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f172a 0%,#475569 100%)">
@@ -105,7 +105,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-10.html">v2.1.321。デフォルトのFableモデルがClaude Fable 5.2に切り替わり1Mコンテキスト対応、保存済みの5.1選択はPro/Maxなら即時・Team/Enterpriseは組織が許可すると移行。`claude remote-control --settings`で全セッションに設定ファイルを適用できるように。mod（Claude作成の拡張機能）がauto/bypassモードで確認なしに有効化される仕様変更にも注意</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-10.html">デフォルトのFableモデルが Claude Fable 5.2 に、1Mコンテキスト対応</a></p>
     </article>
   </div>
 <footer class="site-footer">

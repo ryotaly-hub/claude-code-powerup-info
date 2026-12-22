@@ -1,6 +1,6 @@
 {
   "date": "2026-10-06",
-  "headline": "v2.1.290 で `/code-review` の対象モデルが拡大、WebFetch の文字数制限撤廃や公式サンプル Mod 公開も",
+  "headline": "/code-review の対象モデルが拡大、公式サンプル Mod も公開",
   "lead": "10月5日公開の v2.1.290 から、日常の作業に関わる変更をまとめる。`/code-review` の medium effort がチューニング未対応モデルでもクリーンアップ系の finding を報告するようになり、WebFetch は100,000文字での読み捨てをやめて `offset` で続きを読めるようになった。WebSearch の呼び出し上限が時間ごとの補充式に変わった点、`rg` や `git grep`、`pyright` の自動承認が絞られた点にも触れる。あわせて、Claude Mods のサンプルが公式リポジトリで公開されたことも紹介する。",
   "items": [
     {

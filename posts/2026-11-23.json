@@ -1,6 +1,6 @@
 {
   "date": "2026-11-23",
-  "headline": "v2.1.330のさらに見落とし分。`claude --teleport`は環境によってgit操作を実行せず表示のみになり、Skillの`model`設定がサブエージェント・フォーク・compaction・`/recap`にも引き継がれるように。Prompt hooksの`model`欄に`haiku`・`sonnet`のエイリアスが使えるようになった",
+  "headline": "claude --teleport が環境によって git 操作を実行せず表示のみに",
   "lead": "11/18〜22号で取り上げてきたv2.1.326〜330には、まだ拾っていない変更が残っている。モデル指定とgit操作周りを中心に、知らないと挙動の変化に戸惑いそうな6本をまとめた。",
   "items": [
     {

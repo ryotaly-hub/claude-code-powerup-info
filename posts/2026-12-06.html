@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.335で追加された`Interrupt`フックイベントは、ターンの中断が人・別セッション・システムのどれによるものかを伝えるように。v2.1.336では起動時の`--add-dir`確認で「No」を選んでも対象ディレクトリなしでセッションがそのまま始まり、auto modeはBash・PowerShellコマンドをより多く確認対象にするようになった。v2.1.334では管理対象`PostToolUse`フックの書き換え失敗がClaudeにエラーとして伝わるようになり、`claude gateway --config &lt;file&gt; --check config`でGateway設定を起動前に検証できるようになった｜Claude code の PowerUP info</title>
+<title>Interrupt フックで、ターンを中断したのが誰かを判別できる｜Claude code の PowerUP info</title>
 <meta name="description" content="直近の v2.1.334〜v2.1.336 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。フック開発・auto mode運用・Gateway設定の人に関係する内容が中心。">
-<meta property="og:title" content="v2.1.335で追加された`Interrupt`フックイベントは、ターンの中断が人・別セッション・システムのどれによるものかを伝えるように。v2.1.336では起動時の`--add-dir`確認で「No」を選んでも対象ディレクトリなしでセッションがそのまま始まり、auto modeはBash・PowerShellコマンドをより多く確認対象にするようになった。v2.1.334では管理対象`PostToolUse`フックの書き換え失敗がClaudeにエラーとして伝わるようになり、`claude gateway --config &lt;file&gt; --check config`でGateway設定を起動前に検証できるようになった｜Claude code の PowerUP info">
+<meta property="og:title" content="Interrupt フックで、ターンを中断したのが誰かを判別できる｜Claude code の PowerUP info">
 <meta property="og:description" content="直近の v2.1.334〜v2.1.336 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。フック開発・auto mode運用・Gateway設定の人に関係する内容が中心。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.78</p>
       <div class="article__head">
         <span class="chip">2026.12.06</span>
-        <h1>v2.1.335で追加された`Interrupt`フックイベントは、ターンの中断が人・別セッション・システムのどれによるものかを伝えるように。v2.1.336では起動時の`--add-dir`確認で「No」を選んでも対象ディレクトリなしでセッションがそのまま始まり、auto modeはBash・PowerShellコマンドをより多く確認対象にするようになった。v2.1.334では管理対象`PostToolUse`フックの書き換え失敗がClaudeにエラーとして伝わるようになり、`claude gateway --config &lt;file&gt; --check config`でGateway設定を起動前に検証できるようになった</h1>
+        <h1>Interrupt フックで、ターンを中断したのが誰かを判別できる</h1>
         <div class="article__date">2026年12月6日(日)公開 ／ VOL.78</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#c2410c 0%,#f0a02b 100%)">
@@ -105,7 +105,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-05.html">v2.1.337で`/plugin install`にgitアドレスを直接貼ってプラグインを即インストールできるようになり、実行中のスキルをバックグラウンドに回せるように。`claude -p`・SDK実行はauto modeがアクションを確認できないとexit 1で終了するようになり、v2.1.336では`BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`でバックグラウンドBashの既定タイムアウトを延ばせるように、`/help`のコマンド一覧にも検索が付いた</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-05.html">/plugin install に git アドレスを直接貼れるように</a></p>
     </article>
   </div>
 <footer class="site-footer">

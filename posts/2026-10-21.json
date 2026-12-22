@@ -1,6 +1,6 @@
 {
   "date": "2026-10-21",
-  "headline": "v2.1.304。Opus 5.5 で `/fast` が正式版に、Managed Agents の設定をセキュリティガイドと自動チェックする `/claude-api managed-agents-secure` も追加。フックの同時実行数・登録数の上限にも注意",
+  "headline": "Opus 5.5 で /fast が正式版に、Managed Agents の設定チェックも追加",
   "lead": "直近の changelog から、Opus 5.5 での `/fast` 正式化、Managed Agents 向けのセキュリティ自動チェック、auto mode のクライアント側分類モデル指定、フックの同時実行数・登録数の上限まわりをまとめた。",
   "items": [
     {

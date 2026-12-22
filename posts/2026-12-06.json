@@ -1,6 +1,6 @@
 {
   "date": "2026-12-06",
-  "headline": "v2.1.335で追加された`Interrupt`フックイベントは、ターンの中断が人・別セッション・システムのどれによるものかを伝えるように。v2.1.336では起動時の`--add-dir`確認で「No」を選んでも対象ディレクトリなしでセッションがそのまま始まり、auto modeはBash・PowerShellコマンドをより多く確認対象にするようになった。v2.1.334では管理対象`PostToolUse`フックの書き換え失敗がClaudeにエラーとして伝わるようになり、`claude gateway --config <file> --check config`でGateway設定を起動前に検証できるようになった",
+  "headline": "Interrupt フックで、ターンを中断したのが誰かを判別できる",
   "lead": "直近の v2.1.334〜v2.1.336 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。フック開発・auto mode運用・Gateway設定の人に関係する内容が中心。",
   "items": [
     {

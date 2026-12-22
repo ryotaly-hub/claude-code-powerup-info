@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.329〜331の見落とし分。長い会話を`/compact`した直後に数分間フリーズする不具合とWebFetchのハングが修正され、プラグインの`plugin.json`に`optionalDependencies`が追加された。Code Modeの暴走ループ対策と`PermissionDenied`フックの`retry: true`の意味変更にも注意｜Claude code の PowerUP info</title>
+<title>/compact 直後のフリーズと WebFetch のハングを修正｜Claude code の PowerUP info</title>
 <meta name="description" content="直近の変更点から、まだ取り上げていなかった実務寄りの修正と変更を4本。長い会話の圧縮やWebFetchで固まった経験がある人、プラグインやフックを自作している人向け。">
-<meta property="og:title" content="v2.1.329〜331の見落とし分。長い会話を`/compact`した直後に数分間フリーズする不具合とWebFetchのハングが修正され、プラグインの`plugin.json`に`optionalDependencies`が追加された。Code Modeの暴走ループ対策と`PermissionDenied`フックの`retry: true`の意味変更にも注意｜Claude code の PowerUP info">
+<meta property="og:title" content="/compact 直後のフリーズと WebFetch のハングを修正｜Claude code の PowerUP info">
 <meta property="og:description" content="直近の変更点から、まだ取り上げていなかった実務寄りの修正と変更を4本。長い会話の圧縮やWebFetchで固まった経験がある人、プラグインやフックを自作している人向け。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.67</p>
       <div class="article__head">
         <span class="chip">2026.11.25</span>
-        <h1>v2.1.329〜331の見落とし分。長い会話を`/compact`した直後に数分間フリーズする不具合とWebFetchのハングが修正され、プラグインの`plugin.json`に`optionalDependencies`が追加された。Code Modeの暴走ループ対策と`PermissionDenied`フックの`retry: true`の意味変更にも注意</h1>
+        <h1>/compact 直後のフリーズと WebFetch のハングを修正</h1>
         <div class="article__date">2026年11月25日(水)公開 ／ VOL.67</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
@@ -95,7 +95,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-24.html">v2.1.331。Code ModeがAmazon Bedrock・Google CloudのAgent Platform・Microsoft Foundry・AWS上のClaude Platformのターミナルセッションでも使えるようになり、`claude doctor`にAPI接続状況を報告する新セクションが追加。圧縮レスポンスを途中で切ってしまうプロキシ向けに`CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION`が登場し、サブエージェントの確認ダイアログは選択肢の並びがYes先頭に変わった（既定カーソルはNoのまま）。VS Code拡張にはSource Controlの「Add to Chat」や「Fix with Claude Code」などが追加され、11/30からはmanaged設定のプラグインマーケットプレイスが既定で自動更新されるように</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-24.html">Code Mode が Bedrock・Foundry などのターミナルセッションにも拡大</a></p>
     </article>
   </div>
 <footer class="site-footer">

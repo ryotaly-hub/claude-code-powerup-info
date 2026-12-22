@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.340（12/8）でacceptEdits運用時に`mv`実行前の確認が入るようになり、ヘッドレス・バックグラウンド実行では`Bash(mv *)`等の許可ルールが必要に。auto modeはPlaywrightクリックなどMCP経由のブラウザ・シミュレータ操作を安全チェックでブロックするようになり、作業ディレクトリ外読み取りの1回限り確認は廃止（`permissions.blockReadsOutsideWorkingDirectories`は継続）。frontmatterが64KBを超えるスキル・コマンド・サブエージェントは読み込まれなくなり`/status`で該当ファイルを確認できる。v2.1.339では`/plugin install &lt;name&gt;@&lt;marketplace&gt;`が即座にユーザースコープでインストールされ、起動中のセッションも`/reload-plugins`なしで新規プラグインを読み込むようになった｜Claude code の PowerUP info</title>
+<title>acceptEdits でも mv の実行前に確認が入るように｜Claude code の PowerUP info</title>
 <meta name="description" content="直近のv2.1.339〜v2.1.340のchangelogから、まだ紹介していない実用的な変更をまとめた。ヘッドレス・auto mode運用、スキル読み込み、プラグイン管理に関する内容が中心。">
-<meta property="og:title" content="v2.1.340（12/8）でacceptEdits運用時に`mv`実行前の確認が入るようになり、ヘッドレス・バックグラウンド実行では`Bash(mv *)`等の許可ルールが必要に。auto modeはPlaywrightクリックなどMCP経由のブラウザ・シミュレータ操作を安全チェックでブロックするようになり、作業ディレクトリ外読み取りの1回限り確認は廃止（`permissions.blockReadsOutsideWorkingDirectories`は継続）。frontmatterが64KBを超えるスキル・コマンド・サブエージェントは読み込まれなくなり`/status`で該当ファイルを確認できる。v2.1.339では`/plugin install &lt;name&gt;@&lt;marketplace&gt;`が即座にユーザースコープでインストールされ、起動中のセッションも`/reload-plugins`なしで新規プラグインを読み込むようになった｜Claude code の PowerUP info">
+<meta property="og:title" content="acceptEdits でも mv の実行前に確認が入るように｜Claude code の PowerUP info">
 <meta property="og:description" content="直近のv2.1.339〜v2.1.340のchangelogから、まだ紹介していない実用的な変更をまとめた。ヘッドレス・auto mode運用、スキル読み込み、プラグイン管理に関する内容が中心。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.81</p>
       <div class="article__head">
         <span class="chip">2026.12.09</span>
-        <h1>v2.1.340（12/8）でacceptEdits運用時に`mv`実行前の確認が入るようになり、ヘッドレス・バックグラウンド実行では`Bash(mv *)`等の許可ルールが必要に。auto modeはPlaywrightクリックなどMCP経由のブラウザ・シミュレータ操作を安全チェックでブロックするようになり、作業ディレクトリ外読み取りの1回限り確認は廃止（`permissions.blockReadsOutsideWorkingDirectories`は継続）。frontmatterが64KBを超えるスキル・コマンド・サブエージェントは読み込まれなくなり`/status`で該当ファイルを確認できる。v2.1.339では`/plugin install &lt;name&gt;@&lt;marketplace&gt;`が即座にユーザースコープでインストールされ、起動中のセッションも`/reload-plugins`なしで新規プラグインを読み込むようになった</h1>
+        <h1>acceptEdits でも mv の実行前に確認が入るように</h1>
         <div class="article__date">2026年12月9日(水)公開 ／ VOL.81</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
@@ -106,7 +106,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-08.html">v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをターミナルからclaude.aiコネクタとして追加できるようになり、`/model`・`/effort`などの引数にTab補完が追加された。v2.1.336ではWebFetchがサイト無応答30秒で失敗するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、v2.1.339では別アカウント・組織での会話継続時に確認ダイアログが入り（`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`で無効化可）、入力中のメッセージがある間は許可プロンプトが待つようになった。`disableRemoteControl`の読み方も変わり、有効に戻すには設定から`disableRemoteControl: true`を削除する必要がある</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-08.html">会話を別アカウントで続けるときに確認が入るように</a></p>
     </article>
   </div>
 <footer class="site-footer">

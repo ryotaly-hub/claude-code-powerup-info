@@ -1,6 +1,6 @@
 {
   "date": "2026-11-05",
-  "headline": "v2.1.318。IDE拡張の自動インストール/更新を廃止、`claude auth status` にclaude.aiログインの期限表示、`~/.claude.json`破損時に黙ってデフォルトへ書き換える不具合を修正。mod作者向けに`$.model.fork`のeffort指定も追加",
+  "headline": "IDE拡張の自動インストールが廃止、claude auth status に期限表示",
   "lead": "前号までで扱っていなかったv2.1.318の項目を5本。IDE拡張・ログイン期限・設定ファイル破損対応など、気づかずにいると地味に作業の流れが変わる変更が中心。",
   "items": [
     {

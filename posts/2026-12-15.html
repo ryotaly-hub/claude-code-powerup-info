@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.347（12/14）でauto modeがブロックしたアクションを`ctrl+x y`／`ctrl+x o`で後から許可できるようになり、macOS・Linux・WSLにはホームフォルダ・ディスク全体への`rm`を拒否する安全チェックが追加された。同バージョンでBash許可ルール（`Bash(rm *)`等）が`xargs`経由のコマンドをカバーしなくなり、`CLAUDE_CONFIG_DIR`設定時は`~/.claude`のinstructionsが読み込まれなくなる（いずれもbreaking change）。`/code-review`は対象省略時にGraphite・git-townスタックの現在のブランチだけをレビューするようになり、指摘表示も「Important」ラベル廃止でラベルなし＝重要に変わった｜Claude code の PowerUP info</title>
+<title>auto mode がブロックしたアクションを、あとから許可できるように｜Claude code の PowerUP info</title>
 <meta name="description" content="直近公開のv2.1.347（12/14）のchangelogから、まだ紹介していない実用的な変更をまとめた。auto modeの承認フローと`rm`誤爆防止という新機能、Bash許可ルール・`CLAUDE_CONFIG_DIR`の2つのbreaking change、`/code-review`の挙動変更が中心。">
-<meta property="og:title" content="v2.1.347（12/14）でauto modeがブロックしたアクションを`ctrl+x y`／`ctrl+x o`で後から許可できるようになり、macOS・Linux・WSLにはホームフォルダ・ディスク全体への`rm`を拒否する安全チェックが追加された。同バージョンでBash許可ルール（`Bash(rm *)`等）が`xargs`経由のコマンドをカバーしなくなり、`CLAUDE_CONFIG_DIR`設定時は`~/.claude`のinstructionsが読み込まれなくなる（いずれもbreaking change）。`/code-review`は対象省略時にGraphite・git-townスタックの現在のブランチだけをレビューするようになり、指摘表示も「Important」ラベル廃止でラベルなし＝重要に変わった｜Claude code の PowerUP info">
+<meta property="og:title" content="auto mode がブロックしたアクションを、あとから許可できるように｜Claude code の PowerUP info">
 <meta property="og:description" content="直近公開のv2.1.347（12/14）のchangelogから、まだ紹介していない実用的な変更をまとめた。auto modeの承認フローと`rm`誤爆防止という新機能、Bash許可ルール・`CLAUDE_CONFIG_DIR`の2つのbreaking change、`/code-review`の挙動変更が中心。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.87</p>
       <div class="article__head">
         <span class="chip">2026.12.15</span>
-        <h1>v2.1.347（12/14）でauto modeがブロックしたアクションを`ctrl+x y`／`ctrl+x o`で後から許可できるようになり、macOS・Linux・WSLにはホームフォルダ・ディスク全体への`rm`を拒否する安全チェックが追加された。同バージョンでBash許可ルール（`Bash(rm *)`等）が`xargs`経由のコマンドをカバーしなくなり、`CLAUDE_CONFIG_DIR`設定時は`~/.claude`のinstructionsが読み込まれなくなる（いずれもbreaking change）。`/code-review`は対象省略時にGraphite・git-townスタックの現在のブランチだけをレビューするようになり、指摘表示も「Important」ラベル廃止でラベルなし＝重要に変わった</h1>
+        <h1>auto mode がブロックしたアクションを、あとから許可できるように</h1>
         <div class="article__date">2026年12月15日(火)公開 ／ VOL.87</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
@@ -105,7 +105,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.347)</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-14.html">v2.1.345（12/10）でplan modeの挙動が変わり、ClaudeがExplore・Planエージェントを使うか自動判断するように。v2.1.340（12/8）ではaccept editsモードが`mv`実行前に毎回確認を求めるようになり（破壊的変更）、managed settingsに組織全体でeffortレベルを固定する`lockedEffortLevel`が追加された。v2.1.341（12/9）では`claude -p`が別アカウント・APIキーでのセッション継続前に一時停止するようになり、v2.1.346（12/11）では`claude plugin uninstall`がプラグインの未削除シークレットについて警告するように。v2.1.339（12/7）ではBedrock・Vertex・Foundry向け`/model`にHaiku 5.5が追加された</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-14.html">plan mode が Explore・Plan エージェントを使うか自動判断するように</a></p>
     </article>
   </div>
 <footer class="site-footer">

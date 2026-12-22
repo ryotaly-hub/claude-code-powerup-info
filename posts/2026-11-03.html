@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.314〜316。effort を上限超えで指定すると落ちていた不具合を自動調整に変更、ブロックされたシェル/MCP呼び出しが実行済みのように見えていた表示も修正。デスクトップ/web版の `/code-review` にも findings カードが付くように｜Claude code の PowerUP info</title>
+<title>effort の上限超え指定で落ちる不具合を修正、自動調整されるように｜Claude code の PowerUP info</title>
 <meta name="description" content="v2.1.314・v2.1.316 の changelog から、前号までで触れていなかった項目を6本選んだ。effort 上限超え時の挙動、ブロックされた呼び出しの表示、`/code-review` の見た目の統一など、作業中に気づきにくいが地味に効く修正をまとめた。">
-<meta property="og:title" content="v2.1.314〜316。effort を上限超えで指定すると落ちていた不具合を自動調整に変更、ブロックされたシェル/MCP呼び出しが実行済みのように見えていた表示も修正。デスクトップ/web版の `/code-review` にも findings カードが付くように｜Claude code の PowerUP info">
+<meta property="og:title" content="effort の上限超え指定で落ちる不具合を修正、自動調整されるように｜Claude code の PowerUP info">
 <meta property="og:description" content="v2.1.314・v2.1.316 の changelog から、前号までで触れていなかった項目を6本選んだ。effort 上限超え時の挙動、ブロックされた呼び出しの表示、`/code-review` の見た目の統一など、作業中に気づきにくいが地味に効く修正をまとめた。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.45</p>
       <div class="article__head">
         <span class="chip">2026.11.03</span>
-        <h1>v2.1.314〜316。effort を上限超えで指定すると落ちていた不具合を自動調整に変更、ブロックされたシェル/MCP呼び出しが実行済みのように見えていた表示も修正。デスクトップ/web版の `/code-review` にも findings カードが付くように</h1>
+        <h1>effort の上限超え指定で落ちる不具合を修正、自動調整されるように</h1>
         <div class="article__date">2026年11月3日(火)公開 ／ VOL.45</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#4b2a7a 0%,#a35bd1 100%)">
@@ -105,7 +105,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog (v2.1.314)</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-02.html">v2.1.314〜316。auto mode にブロックされた呼び出しの通知にコマンド名と `/permissions` への案内を追加。`/diff` は大規模リポジトリでの再描画を軽量化、`CLAUDE_CODE_DISABLE_ULTRATHINK` で `ultrathink` キーワードを無効化可能に</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-02.html">auto mode のブロック通知に、コマンド名と /permissions への案内が追加</a></p>
     </article>
   </div>
 <footer class="site-footer">

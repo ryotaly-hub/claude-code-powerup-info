@@ -1,6 +1,6 @@
 {
   "date": "2026-11-15",
-  "headline": "v2.1.319・v2.1.323の見落とし分。プラグインの`plugin.json`に`engines[\"claude-code\"]`で対応バージョン範囲を宣言できるように、`subagentStatusLine`設定は削除。未知のモデルIDのコンテキストウィンドウ既定値は200Kから1Mに変更、`CLAUDE_CODE_DISABLE_1M_CONTEXT=1`で復元可能。VS Code拡張はBash・PowerShellの実行結果をチャットにライブ表示、`claude -p`/SDKのフック実行には30秒おきの進捗表示が追加",
+  "headline": "プラグインが対応する Claude Code のバージョン範囲を宣言できるように",
   "lead": "プラグインのバージョン範囲指定や、見落としがちな設定削除・既定値変更の注意点、VS CodeとCLIの地味だが効く改善をまとめた。",
   "items": [
     {

@@ -1,6 +1,6 @@
 {
   "date": "2026-10-24",
-  "headline": "v2.1.310。Monitor ツールが Bedrock・Vertex・Foundry でも利用可能に、「Prompt is too long」後のコンパクション不具合も修正。VS Code のプランレビューと LaTeX 数式表示にも改善",
+  "headline": "Monitor ツールが Bedrock・Vertex・Foundry でも利用可能に",
   "lead": "直近の changelog（v2.1.301・v2.1.310）から、サードパーティ基盤でも Monitor ツールが使えるようになった変更、長い会話がコンパクション後も縮まり切らずエラーを繰り返す不具合の修正、VS Code 拡張のプランレビュー・数式表示まわりの改善、Enterprise のロール管理の拡張をまとめた。",
   "items": [
     {

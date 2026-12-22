@@ -1,6 +1,6 @@
 {
   "date": "2026-10-03",
-  "headline": "v2.1.288 で `/code-review --max-findings` が追加、クラウドセッション組み込みの `gh api` や \"Prompt is too long\" エラーの修正も",
+  "headline": "/code-review に --max-findings が追加、クラウドで gh api も使える",
   "lead": "今日の号は v2.1.288 のアップデートから。`/code-review` のレポート件数を自分で決められる `--max-findings`、GitHub CLI なしで使えるクラウドセッション組み込みの `gh api`、エージェントビューの検索強化を中心に、MCP の再認証プロンプトと長い会話での \"Prompt is too long\" エラー修正を取り上げる。",
   "items": [
     {

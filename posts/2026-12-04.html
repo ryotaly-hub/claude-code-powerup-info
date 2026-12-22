@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをclaude.aiコネクタとして追加できるようになり、フルスクリーン表示ではファイルパスをクリックして会話横にファイルを表示できるように。`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数にTab補完が追加され、v2.1.336ではGlobが`src/**/*.ts`のようなフォルダ指定パターンでそのフォルダだけを検索して高速化。WebFetchは30秒データが来ないと中断するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、`claude plugin validate`はマーケットプレイスが受け付けない`bin/`内ファイルを警告するように｜Claude code の PowerUP info</title>
+<title>claude mcp add --web でリモートMCPを claude.ai コネクタに追加｜Claude code の PowerUP info</title>
 <meta name="description" content="v2.1.335・336では、MCPコネクタ追加・ファイルプレビュー・Tab補完・Glob高速化など、日々の作業を速くする変更が複数入った。WebFetchのタイムアウト変更とプラグイン検証の強化にも注意したい。">
-<meta property="og:title" content="v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをclaude.aiコネクタとして追加できるようになり、フルスクリーン表示ではファイルパスをクリックして会話横にファイルを表示できるように。`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数にTab補完が追加され、v2.1.336ではGlobが`src/**/*.ts`のようなフォルダ指定パターンでそのフォルダだけを検索して高速化。WebFetchは30秒データが来ないと中断するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、`claude plugin validate`はマーケットプレイスが受け付けない`bin/`内ファイルを警告するように｜Claude code の PowerUP info">
+<meta property="og:title" content="claude mcp add --web でリモートMCPを claude.ai コネクタに追加｜Claude code の PowerUP info">
 <meta property="og:description" content="v2.1.335・336では、MCPコネクタ追加・ファイルプレビュー・Tab補完・Glob高速化など、日々の作業を速くする変更が複数入った。WebFetchのタイムアウト変更とプラグイン検証の強化にも注意したい。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.76</p>
       <div class="article__head">
         <span class="chip">2026.12.04</span>
-        <h1>v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをclaude.aiコネクタとして追加できるようになり、フルスクリーン表示ではファイルパスをクリックして会話横にファイルを表示できるように。`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color`の引数にTab補完が追加され、v2.1.336ではGlobが`src/**/*.ts`のようなフォルダ指定パターンでそのフォルダだけを検索して高速化。WebFetchは30秒データが来ないと中断するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、`claude plugin validate`はマーケットプレイスが受け付けない`bin/`内ファイルを警告するように</h1>
+        <h1>claude mcp add --web でリモートMCPを claude.ai コネクタに追加</h1>
         <div class="article__date">2026年12月4日(金)公開 ／ VOL.76</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f6b52 0%,#57b894 100%)">
@@ -105,7 +105,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-03.html">v2.1.334で`/code-review`が変更箇所の上位フォルダのREVIEW.mdも辿るようになった。VS Code新しい見た目には編集ファイルを1つのdiffタブで見る「Review Session Changes」が追加され、Glob/Grepの`./`始まりパターン・権限ルールやスキルの`paths`でのネスト中括弧展開・`LC_ALL=C grep`等でのBash誤判定という3つの地味な不具合も修正された</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-03.html">/code-review が上位フォルダの REVIEW.md も辿るように</a></p>
     </article>
   </div>
 <footer class="site-footer">

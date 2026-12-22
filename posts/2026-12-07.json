@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "headline": "v2.1.335で`/claude-api harness-audit`が追加され、古いモデル向けに書かれたエージェントのループ制限・コンテキスト管理などを検出してdiffで修正案を出せるようになった。同バージョンでLinuxでも`/desktop`・`claude --desktop`が使えるようになり、computer useの承認は操作がないまま2時間（クリップボード・システムショートカットは30分）で失効、承認後24時間でも必ず失効するように。v2.1.336ではArtifactツールの一覧に最後に開いた時間が表示され、VS Code新しい見た目のMCPツール呼び出し行に送信内容を見る「Request」ボタンが付いた。`claude plugin list --json`には組織が必須にしているプラグインかどうかを示す`requiredByOrganization`が追加された",
+  "headline": "/claude-api harness-audit で、古いモデル向けのエージェント設計を検出",
   "lead": "直近の v2.1.335〜v2.1.336 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。SDK/エージェント開発、Linux・VS Code・computer useの運用に関係する内容が中心。",
   "items": [
     {

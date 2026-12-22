@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.332のさらに見落とし分。`claude auth login`がログイン情報の保存に失敗したときも「成功」と表示していた不具合と、Readツールが名前付きパイプの読み込みでハングする不具合、SSEのMCPサーバーが接続切断後にハングし続ける不具合が修正された。他セッションからの保留メッセージには「Always deliver」オプションが追加され、`--model default`は指定モデルが使えない場合エラーではなく利用可能な旧モデルへ自動フォールバックするように｜Claude code の PowerUP info</title>
+<title>claude auth login が保存失敗でも「成功」と表示する不具合を修正｜Claude code の PowerUP info</title>
 <meta name="description" content="11/25リリースのv2.1.332から、これまでの号で取り上げていなかった修正とワークフロー周りの変更を5本。認証・MCP・モデル指定に関わる地味だが実用的な内容が中心。">
-<meta property="og:title" content="v2.1.332のさらに見落とし分。`claude auth login`がログイン情報の保存に失敗したときも「成功」と表示していた不具合と、Readツールが名前付きパイプの読み込みでハングする不具合、SSEのMCPサーバーが接続切断後にハングし続ける不具合が修正された。他セッションからの保留メッセージには「Always deliver」オプションが追加され、`--model default`は指定モデルが使えない場合エラーではなく利用可能な旧モデルへ自動フォールバックするように｜Claude code の PowerUP info">
+<meta property="og:title" content="claude auth login が保存失敗でも「成功」と表示する不具合を修正｜Claude code の PowerUP info">
 <meta property="og:description" content="11/25リリースのv2.1.332から、これまでの号で取り上げていなかった修正とワークフロー周りの変更を5本。認証・MCP・モデル指定に関わる地味だが実用的な内容が中心。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.69</p>
       <div class="article__head">
         <span class="chip">2026.11.27</span>
-        <h1>v2.1.332のさらに見落とし分。`claude auth login`がログイン情報の保存に失敗したときも「成功」と表示していた不具合と、Readツールが名前付きパイプの読み込みでハングする不具合、SSEのMCPサーバーが接続切断後にハングし続ける不具合が修正された。他セッションからの保留メッセージには「Always deliver」オプションが追加され、`--model default`は指定モデルが使えない場合エラーではなく利用可能な旧モデルへ自動フォールバックするように</h1>
+        <h1>claude auth login が保存失敗でも「成功」と表示する不具合を修正</h1>
         <div class="article__date">2026年11月27日(金)公開 ／ VOL.69</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#4b2a7a 0%,#a35bd1 100%)">
@@ -95,7 +95,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code changelog</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-26.html">Opus 4.8のfast modeは11/30に削除されるため早めの切替が必要。v2.1.332ではMCPサーバー提供のSkillが`server:skill`表示でbeta対応し、Skillのインラインシェルコマンドを拒否できる`PreSkillShellCommand`フックが追加。`/permissions`は起動時に無視されるルールを拒否するようになり、computer use有効時は`computer-use`という名前のSkill・コマンドが予約語に</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-26.html">Opus 4.8 の fast mode は11/30に削除、MCP提供のSkillもbeta対応</a></p>
     </article>
   </div>
 <footer class="site-footer">

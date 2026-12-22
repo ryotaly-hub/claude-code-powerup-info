@@ -1,6 +1,6 @@
 {
   "date": "2026-11-01",
-  "headline": "v2.1.316。Code Review に重要度別の指摘件数カードを追加。Opus 4.8 の fast mode は11/30に廃止予定でOpus 5.5への移行が必要に。CLAUDE_CODE_SUBAGENT_EFFORT でサブエージェントのeffortを個別指定できるように",
+  "headline": "Opus 4.8 の fast mode は11/30に廃止、Opus 5.5 への移行が必要",
   "lead": "10月31日公開のv2.1.316を中心に、今日から効く変更をまとめた。Code Review の分析ページが充実し、クラウドセッションではMCPサーバーからの入力依頼が見える形になった。Opus 4.8 の fast mode 廃止は日付が決まっているので早めに確認しておきたい。",
   "items": [
     {

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "headline": "v2.1.347（12/14）でauto modeがブロックしたアクションを`ctrl+x y`／`ctrl+x o`で後から許可できるようになり、macOS・Linux・WSLにはホームフォルダ・ディスク全体への`rm`を拒否する安全チェックが追加された。同バージョンでBash許可ルール（`Bash(rm *)`等）が`xargs`経由のコマンドをカバーしなくなり、`CLAUDE_CONFIG_DIR`設定時は`~/.claude`のinstructionsが読み込まれなくなる（いずれもbreaking change）。`/code-review`は対象省略時にGraphite・git-townスタックの現在のブランチだけをレビューするようになり、指摘表示も「Important」ラベル廃止でラベルなし＝重要に変わった",
+  "headline": "auto mode がブロックしたアクションを、あとから許可できるように",
   "lead": "直近公開のv2.1.347（12/14）のchangelogから、まだ紹介していない実用的な変更をまとめた。auto modeの承認フローと`rm`誤爆防止という新機能、Bash許可ルール・`CLAUDE_CONFIG_DIR`の2つのbreaking change、`/code-review`の挙動変更が中心。",
   "items": [
     {

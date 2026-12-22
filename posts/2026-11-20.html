@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.328〜329。`/code-review`は既定でバグとCLAUDE.md違反のみを報告しブランチ全体を見るようになり、権限モード未指定のセッションは既定でautoモードで起動するように。`/tasks`でスケジュールタスク・`/loop`・ゴール・フォークを一覧でき、Code ModeのフックエラーもonFailure指定がないと素通りするように変更｜Claude code の PowerUP info</title>
+<title>権限モード未指定のセッションが auto モードで起動するように｜Claude code の PowerUP info</title>
 <meta name="description" content="11月19日リリースのv2.1.328・v2.1.329から、`/code-review`とauto modeの既定動作に関わる変更を中心に選んだ。どちらも「これまでの挙動を知らずに使うと驚く」種類の変更なので、CIスクリプトや無人実行の運用をしている場合は特に確認しておきたい。">
-<meta property="og:title" content="v2.1.328〜329。`/code-review`は既定でバグとCLAUDE.md違反のみを報告しブランチ全体を見るようになり、権限モード未指定のセッションは既定でautoモードで起動するように。`/tasks`でスケジュールタスク・`/loop`・ゴール・フォークを一覧でき、Code ModeのフックエラーもonFailure指定がないと素通りするように変更｜Claude code の PowerUP info">
+<meta property="og:title" content="権限モード未指定のセッションが auto モードで起動するように｜Claude code の PowerUP info">
 <meta property="og:description" content="11月19日リリースのv2.1.328・v2.1.329から、`/code-review`とauto modeの既定動作に関わる変更を中心に選んだ。どちらも「これまでの挙動を知らずに使うと驚く」種類の変更なので、CIスクリプトや無人実行の運用をしている場合は特に確認しておきたい。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.62</p>
       <div class="article__head">
         <span class="chip">2026.11.20</span>
-        <h1>v2.1.328〜329。`/code-review`は既定でバグとCLAUDE.md違反のみを報告しブランチ全体を見るようになり、権限モード未指定のセッションは既定でautoモードで起動するように。`/tasks`でスケジュールタスク・`/loop`・ゴール・フォークを一覧でき、Code ModeのフックエラーもonFailure指定がないと素通りするように変更</h1>
+        <h1>権限モード未指定のセッションが auto モードで起動するように</h1>
         <div class="article__date">2026年11月20日(金)公開 ／ VOL.62</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f6b52 0%,#57b894 100%)">
@@ -105,7 +105,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.329)</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-19.html">v2.1.326〜327の見落とし分。WebFetchは2,000文字を超えるURLを確認前に拒否するようになり、PowerShellツールはルールで許可済みでも確認を求める場面が増加。autoモードのフォールバック分類器リクエストは将来廃止予定で、Claude in Chromeは一部の資格情報ファイルのアップロードを拒否。`/tui classic`が正式名称になり、リモートMCPサーバーは長時間の切断後も自動で再接続を試みるように</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-19.html">WebFetch が2,000文字超のURLを確認前に拒否するように</a></p>
     </article>
   </div>
 <footer class="site-footer">

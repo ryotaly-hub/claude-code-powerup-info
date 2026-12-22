@@ -1,6 +1,6 @@
 {
   "date": "2026-11-25",
-  "headline": "v2.1.329〜331の見落とし分。長い会話を`/compact`した直後に数分間フリーズする不具合とWebFetchのハングが修正され、プラグインの`plugin.json`に`optionalDependencies`が追加された。Code Modeの暴走ループ対策と`PermissionDenied`フックの`retry: true`の意味変更にも注意",
+  "headline": "/compact 直後のフリーズと WebFetch のハングを修正",
   "lead": "直近の変更点から、まだ取り上げていなかった実務寄りの修正と変更を4本。長い会話の圧縮やWebFetchで固まった経験がある人、プラグインやフックを自作している人向け。",
   "items": [
     {

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sonnet 5.5 のキャッシュ読み取りが半額に、UserPromptSubmit hook はスキル展開前に実行されるように——v2.1.296〜301の見落とし分をまとめて紹介｜Claude code の PowerUP info</title>
+<title>Sonnet 5.5 のキャッシュ読み取りが半額に、hook の実行順にも変更｜Claude code の PowerUP info</title>
 <meta name="description" content="v2.1.296〜301 の見落とし分をまとめて紹介する。Sonnet 5.5 のプロンプトキャッシュ読み取り価格が下がった一方、バックグラウンドコマンドは停止依頼後1.5秒で強制終了されるようになり、長時間ジョブを動かしたまま exit する人は影響を受ける。">
-<meta property="og:title" content="Sonnet 5.5 のキャッシュ読み取りが半額に、UserPromptSubmit hook はスキル展開前に実行されるように——v2.1.296〜301の見落とし分をまとめて紹介｜Claude code の PowerUP info">
+<meta property="og:title" content="Sonnet 5.5 のキャッシュ読み取りが半額に、hook の実行順にも変更｜Claude code の PowerUP info">
 <meta property="og:description" content="v2.1.296〜301 の見落とし分をまとめて紹介する。Sonnet 5.5 のプロンプトキャッシュ読み取り価格が下がった一方、バックグラウンドコマンドは停止依頼後1.5秒で強制終了されるようになり、長時間ジョブを動かしたまま exit する人は影響を受ける。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.27</p>
       <div class="article__head">
         <span class="chip">2026.10.16</span>
-        <h1>Sonnet 5.5 のキャッシュ読み取りが半額に、UserPromptSubmit hook はスキル展開前に実行されるように——v2.1.296〜301の見落とし分をまとめて紹介</h1>
+        <h1>Sonnet 5.5 のキャッシュ読み取りが半額に、hook の実行順にも変更</h1>
         <div class="article__date">2026年10月16日(金)公開 ／ VOL.27</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#e6002d 0%,#7a0038 100%)">
@@ -105,7 +105,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-10-15.html">v2.1.299 でアイドル時の自動コンパクションが追加、1時間キャッシュが切れる前に長時間放置した会話を圧縮。Haiku 5.5 の追加と MCP allow ルールの仕様変更にも注意</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-10-15.html">アイドル時の自動コンパクションが追加、長時間放置した会話を圧縮</a></p>
     </article>
   </div>
 <footer class="site-footer">

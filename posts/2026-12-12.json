@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "headline": "v2.1.346（12/11）でmacOSサンドボックス内でのgitリポジトリclone・初期化が`sandbox.allowNewRepositories`で許可可能になり、Linuxサンドボックスは`PATH`上の他バージョンではなくシステムの`bwrap`・`socat`を使うようになった（breaking change）。バックグラウンドMCPツールの結果が5万文字を超えるとファイル保存に切り替わり、`claude mcp get`はシークレットのheader・env値を`[REDACTED]`表示するように。`claude -p`はスキル・カスタムコマンドのプロンプト構築に失敗すると終了コード1を返すようになった",
+  "headline": "macOSサンドボックス内で git リポジトリの clone・初期化を許可可能に",
   "lead": "v2.1.346（12/11）のchangelogから、サンドボックス・MCP・ヘッドレス実行に関わる変更をまとめた。Linuxサンドボックスの挙動変更はbreaking changeなので要確認。",
   "items": [
     {

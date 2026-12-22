@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.346（12/11）でmacOSサンドボックス内でのgitリポジトリclone・初期化が`sandbox.allowNewRepositories`で許可可能になり、Linuxサンドボックスは`PATH`上の他バージョンではなくシステムの`bwrap`・`socat`を使うようになった（breaking change）。バックグラウンドMCPツールの結果が5万文字を超えるとファイル保存に切り替わり、`claude mcp get`はシークレットのheader・env値を`[REDACTED]`表示するように。`claude -p`はスキル・カスタムコマンドのプロンプト構築に失敗すると終了コード1を返すようになった｜Claude code の PowerUP info</title>
+<title>macOSサンドボックス内で git リポジトリの clone・初期化を許可可能に｜Claude code の PowerUP info</title>
 <meta name="description" content="v2.1.346（12/11）のchangelogから、サンドボックス・MCP・ヘッドレス実行に関わる変更をまとめた。Linuxサンドボックスの挙動変更はbreaking changeなので要確認。">
-<meta property="og:title" content="v2.1.346（12/11）でmacOSサンドボックス内でのgitリポジトリclone・初期化が`sandbox.allowNewRepositories`で許可可能になり、Linuxサンドボックスは`PATH`上の他バージョンではなくシステムの`bwrap`・`socat`を使うようになった（breaking change）。バックグラウンドMCPツールの結果が5万文字を超えるとファイル保存に切り替わり、`claude mcp get`はシークレットのheader・env値を`[REDACTED]`表示するように。`claude -p`はスキル・カスタムコマンドのプロンプト構築に失敗すると終了コード1を返すようになった｜Claude code の PowerUP info">
+<meta property="og:title" content="macOSサンドボックス内で git リポジトリの clone・初期化を許可可能に｜Claude code の PowerUP info">
 <meta property="og:description" content="v2.1.346（12/11）のchangelogから、サンドボックス・MCP・ヘッドレス実行に関わる変更をまとめた。Linuxサンドボックスの挙動変更はbreaking changeなので要確認。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.84</p>
       <div class="article__head">
         <span class="chip">2026.12.12</span>
-        <h1>v2.1.346（12/11）でmacOSサンドボックス内でのgitリポジトリclone・初期化が`sandbox.allowNewRepositories`で許可可能になり、Linuxサンドボックスは`PATH`上の他バージョンではなくシステムの`bwrap`・`socat`を使うようになった（breaking change）。バックグラウンドMCPツールの結果が5万文字を超えるとファイル保存に切り替わり、`claude mcp get`はシークレットのheader・env値を`[REDACTED]`表示するように。`claude -p`はスキル・カスタムコマンドのプロンプト構築に失敗すると終了コード1を返すようになった</h1>
+        <h1>macOSサンドボックス内で git リポジトリの clone・初期化を許可可能に</h1>
         <div class="article__date">2026年12月12日(土)公開 ／ VOL.84</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#c2410c 0%,#f0a02b 100%)">
@@ -95,7 +95,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-11.html">v2.1.345（12/10）で`/workflows`から失敗・停止したワークフローを再開できるようになり、`/release-notes`は検索対応の`/changelog`に改称。同バージョンでauto modeがスキル・コマンド・サブエージェントのフックからの承認を無視するようになった。v2.1.341（12/9）ではサンドボックス実行時に保存済みSSH・クラウド認証情報をデフォルトで読めなくなり、auto modeが停止できるのは自分が起動したプログラムのみに。npm経由インストールでNode.js 18/20環境に古いビルドが入る不具合も修正</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-11.html">失敗・停止したワークフローを /workflows から再開できるように</a></p>
     </article>
   </div>
 <footer class="site-footer">

@@ -1,6 +1,6 @@
 {
   "date": "2026-10-02",
-  "headline": "v2.1.287 で Claude Mods と組み込み Mod『You should know』が追加、VS Code のバックグラウンド実行対応も",
+  "headline": "Claude Mods が登場、VS Code のバックグラウンド実行対応も",
   "lead": "今日の号は v2.1.287 のアップデートから。プラグインがより深い挙動を変更できる Claude Mods と、見落としを拾う組み込み Mod『You should know』を中心に、VS Code 拡張のバックグラウンド実行、`claude agents` の検索フィルタ、MCP 関連の設定変更・注意点を取り上げる。",
   "items": [
     {

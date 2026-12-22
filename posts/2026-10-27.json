@@ -1,6 +1,6 @@
 {
   "date": "2026-10-27",
-  "headline": "v2.1.311。CLAUDE.md の長大なリスト項目で起動フリーズ、数千行の一括編集で Write/Edit が遅延・誤表示する不具合を修正。`ultrathink` は対象モデルでそのターンだけ xhigh エフォートに",
+  "headline": "長大な CLAUDE.md で起動が固まる不具合を修正、ultrathink は xhigh に",
   "lead": "v2.1.311 の changelog から6本選んだ。CLAUDE.md や大規模な一括編集にまつわる地味だが刺さる不具合修正に加え、`ultrathink` の効き方の変更、サブエージェントの MCP 接続待ち問題、Slack 連携の投稿ルール確認まで、日々の使い方に直結する変更をまとめた。",
   "items": [
     {

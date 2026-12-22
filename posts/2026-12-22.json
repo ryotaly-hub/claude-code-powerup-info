@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "headline": "v2.1.353（12/18）で、`ANTHROPIC_AUTH_TOKEN`と独自`ANTHROPIC_BASE_URL`を使う構成では`x-api-key`ヘッダーが自動設定されなくなり、プロキシが401を返す場合は`ANTHROPIC_API_KEY`・`apiKeyHelper`・カスタムヘッダーのいずれかを明示的に設定する必要が出てきた。Claude Code on the webのクラウドセッションがDSAまたは旧来のDiffie-Hellmanのみに対応したサーバーへ接続する経路は2027年1月4日以降に終了予定で、`mcp_tool`フックはMCPサーバーとの接続・セッションが切れている場合にガード対象の操作をブロックするようになった（`onFailure: \"continue\"`で従来どおり進められる）。同バージョンで`claude doctor`にClaude in Chromeが組織ポリシーで無効化されているかを表示するセクションが加わり、GhosttyとkittyのフルスクリーンターミナルにはClaude Codeの会話内画像のサムネイル表示とリンクのホバー表示が追加された。v2.1.352（12/17）で追加されたGoogle Cloud版Claude ModelsでのOpus 5.5・最新Fable向けfast modeも合わせて確認しておきたい",
+  "headline": "独自プロキシ構成で x-api-key が自動設定されなくなった",
   "lead": "v2.1.353（12/18）とv2.1.352（12/17）のchangelogから、明日からの作業に直結する変更をまとめた。カスタムプロキシの認証ヘッダー変更、レガシー暗号接続の廃止予告、MCPフックの挙動変更、`claude doctor`でのChrome拡張の可視化、フルスクリーン表示の改善、Google CloudでのFable fast modeが中心。",
   "items": [
     {

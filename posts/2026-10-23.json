@@ -1,6 +1,6 @@
 {
   "date": "2026-10-23",
-  "headline": "v2.1.309。`claude ultrareview` がワークスペース信頼を必須化、bypass permissions モードで危険な rm/rmdir を即座に拒否。`sed -i` が通常の Bash コマンドとして扱われ、Managed Agents はデフォルトで multiagent_20261001 構成に",
+  "headline": "bypass permissions でも危険な rm/rmdir を即座に拒否",
   "lead": "直近の changelog（v2.1.305〜309）から、CI スクリプトや危険操作まわりの挙動変更、Bash 編集の扱いの変化を中心に選んだ。",
   "items": [
     {

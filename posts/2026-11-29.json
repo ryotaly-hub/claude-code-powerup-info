@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "headline": "v2.1.327〜330のさらに見落とし分。チャートを描くビルトインmod「easel」が登場し、`/code-review`は対象なし実行時にブランチ全体をレビューしてバグとCLAUDE.md違反のみ報告するように変更（簡素化の指摘は`/simplify`へ分離）。`/status`に壊れたSkill・Agent・Commandファイルの一覧が追加され、`ExitWorktree`は未保存の変更が残るworktree削除前に確認するように。`/tasks`でスケジュールタスクや`/loop`のwakeupを一覧でき、VS Code拡張には`/fork`・`/workflows`コマンドと新設定が追加",
+  "headline": "ビルトインmod「easel」が登場、/code-review はブランチ全体が対象に",
   "lead": "ここ数号はv2.1.331・332周辺を中心に取り上げてきたが、少し前のv2.1.327〜330にもまだ拾っていない実用的な変更が残っていた。チャート描画・コードレビューの挙動・セッション管理・worktreeの安全性にまたがる6本。",
   "items": [
     {

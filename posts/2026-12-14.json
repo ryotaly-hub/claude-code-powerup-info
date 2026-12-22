@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "headline": "v2.1.345（12/10）でplan modeの挙動が変わり、ClaudeがExplore・Planエージェントを使うか自動判断するように。v2.1.340（12/8）ではaccept editsモードが`mv`実行前に毎回確認を求めるようになり（破壊的変更）、managed settingsに組織全体でeffortレベルを固定する`lockedEffortLevel`が追加された。v2.1.341（12/9）では`claude -p`が別アカウント・APIキーでのセッション継続前に一時停止するようになり、v2.1.346（12/11）では`claude plugin uninstall`がプラグインの未削除シークレットについて警告するように。v2.1.339（12/7）ではBedrock・Vertex・Foundry向け`/model`にHaiku 5.5が追加された",
+  "headline": "plan mode が Explore・Plan エージェントを使うか自動判断するように",
   "lead": "plan modeの自動化とaccept editsモードの破壊的変更、CI向けの地味だが見落とすと止まる変更が中心の号。",
   "items": [
     {

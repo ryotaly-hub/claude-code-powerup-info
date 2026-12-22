@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v2.1.323・v2.1.325。サンドボックス化されたBashコマンドが通常の権限フローに従うようになり、スケジュールタスクと`/loop`は`allowed-tools`・hooks付きスキルの実行前に確認が入るように。実験的な「Code Mode」（JavaScriptでツールを呼び出す）が追加、セッション間メッセージングの上限は20通から100,000通に拡大｜Claude code の PowerUP info</title>
+<title>サンドボックス化されたBashコマンドが通常の権限フローに従うように｜Claude code の PowerUP info</title>
 <meta name="description" content="v2.1.323（11/12）とv2.1.325（11/13）の変更から、自動化やスキル運用に直結するものを中心に6本選んだ。サンドボックス化Bashコマンドとスケジュールタスク/`/loop`の権限確認の変更は、無人実行の設定を見直す必要があるため最初に扱う。">
-<meta property="og:title" content="v2.1.323・v2.1.325。サンドボックス化されたBashコマンドが通常の権限フローに従うようになり、スケジュールタスクと`/loop`は`allowed-tools`・hooks付きスキルの実行前に確認が入るように。実験的な「Code Mode」（JavaScriptでツールを呼び出す）が追加、セッション間メッセージングの上限は20通から100,000通に拡大｜Claude code の PowerUP info">
+<meta property="og:title" content="サンドボックス化されたBashコマンドが通常の権限フローに従うように｜Claude code の PowerUP info">
 <meta property="og:description" content="v2.1.323（11/12）とv2.1.325（11/13）の変更から、自動化やスキル運用に直結するものを中心に6本選んだ。サンドボックス化Bashコマンドとスケジュールタスク/`/loop`の権限確認の変更は、無人実行の設定を見直す必要があるため最初に扱う。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,7 +32,7 @@
       <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.56</p>
       <div class="article__head">
         <span class="chip">2026.11.14</span>
-        <h1>v2.1.323・v2.1.325。サンドボックス化されたBashコマンドが通常の権限フローに従うようになり、スケジュールタスクと`/loop`は`allowed-tools`・hooks付きスキルの実行前に確認が入るように。実験的な「Code Mode」（JavaScriptでツールを呼び出す）が追加、セッション間メッセージングの上限は20通から100,000通に拡大</h1>
+        <h1>サンドボックス化されたBashコマンドが通常の権限フローに従うように</h1>
         <div class="article__date">2026年11月14日(土)公開 ／ VOL.56</div>
       </div>
       <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f6b52 0%,#57b894 100%)">
@@ -105,7 +105,7 @@
       </div>
       <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog</a></li></ul>
     </section>
-      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-13.html">v2.1.319の見落とし分。MCPのツール呼び出しがタスク化され自動でバックグラウンド実行に、`permissions.denyInsteadOfPrompting`で許可待ちせず拒否して続行できるように。`/tasks`に終了済みサブエージェントへ後からメッセージできる行が追加。`/loop`のセルフペースはターン終了で自動停止するよう仕様変更、継続には`CLAUDE_CODE_LOOP_KEEPALIVE=1`が必要</a></p>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-11-13.html">許可待ちせず拒否して続行できる permissions.denyInsteadOfPrompting</a></p>
     </article>
   </div>
 <footer class="site-footer">

@@ -1,6 +1,6 @@
 {
   "date": "2026-11-13",
-  "headline": "v2.1.319の見落とし分。MCPのツール呼び出しがタスク化され自動でバックグラウンド実行に、`permissions.denyInsteadOfPrompting`で許可待ちせず拒否して続行できるように。`/tasks`に終了済みサブエージェントへ後からメッセージできる行が追加。`/loop`のセルフペースはターン終了で自動停止するよう仕様変更、継続には`CLAUDE_CODE_LOOP_KEEPALIVE=1`が必要",
+  "headline": "許可待ちせず拒否して続行できる permissions.denyInsteadOfPrompting",
   "lead": "v2.1.319（11月6日）には、ここ数号で紹介した権限修正やauto mode関連以外にも実用的な変更が入っている。MCPタスクの自動バックグラウンド化、CI向けの新しい権限設定、`/tasks`の使い勝手改善、そして`/loop`を使っている人は要注意の仕様変更をまとめた。",
   "items": [
     {

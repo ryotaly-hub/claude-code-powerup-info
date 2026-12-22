@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "headline": "v2.1.335で`claude mcp add --web`によりリモートMCPサーバーをターミナルからclaude.aiコネクタとして追加できるようになり、`/model`・`/effort`などの引数にTab補完が追加された。v2.1.336ではWebFetchがサイト無応答30秒で失敗するようになり（`CLAUDE_CODE_WEBFETCH_SILENCE_MS`で変更可）、v2.1.339では別アカウント・組織での会話継続時に確認ダイアログが入り（`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`で無効化可）、入力中のメッセージがある間は許可プロンプトが待つようになった。`disableRemoteControl`の読み方も変わり、有効に戻すには設定から`disableRemoteControl: true`を削除する必要がある",
+  "headline": "会話を別アカウントで続けるときに確認が入るように",
   "lead": "直近の v2.1.335〜v2.1.339 のchangelogから、まだ紹介していなかった実用的な変更をまとめた。MCP連携・WebFetchの挙動・複数アカウント運用・Remote Control設定に関係する内容が中心。",
   "items": [
     {
