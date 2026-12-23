@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opus 5.6・Sonnet 5.6がリリース、多くのプランで既定モデルに｜Claude code の PowerUP info</title>
+<meta name="description" content="v2.1.354（12/21）でClaude Opus 5.6・Sonnet 5.6が追加され、多くのプラン・プロバイダーで既定モデルになった。同バージョンでは`CLAUDE_CODE_EXTRA_BODY`のthinking設定に関する破壊的変更、`mcp_tool`フックの挙動の再変更、コネクタとのローカルファイル送受信対応、Shift+Up/Downによるeffort切り替え、auto memoryの`MEMORY.md`上限超過警告も加わった。v2.1.355（12/22）はバグ修正のみ。">
+<meta property="og:title" content="Opus 5.6・Sonnet 5.6がリリース、多くのプランで既定モデルに｜Claude code の PowerUP info">
+<meta property="og:description" content="v2.1.354（12/21）でClaude Opus 5.6・Sonnet 5.6が追加され、多くのプラン・プロバイダーで既定モデルになった。同バージョンでは`CLAUDE_CODE_EXTRA_BODY`のthinking設定に関する破壊的変更、`mcp_tool`フックの挙動の再変更、コネクタとのローカルファイル送受信対応、Shift+Up/Downによるeffort切り替え、auto memoryの`MEMORY.md`上限超過警告も加わった。v2.1.355（12/22）はバグ修正のみ。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.95</p>
+      <div class="article__head">
+        <span class="chip">2026.12.23</span>
+        <h1>Opus 5.6・Sonnet 5.6がリリース、多くのプランで既定モデルに</h1>
+        <div class="article__date">2026年12月23日(水)公開 ／ VOL.95</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#4b2a7a 0%,#a35bd1 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.95</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.23</div>
+      </div></div>
+      <p class="lead">v2.1.354（12/21）でClaude Opus 5.6・Sonnet 5.6が追加され、多くのプラン・プロバイダーで既定モデルになった。同バージョンでは`CLAUDE_CODE_EXTRA_BODY`のthinking設定に関する破壊的変更、`mcp_tool`フックの挙動の再変更、コネクタとのローカルファイル送受信対応、Shift+Up/Downによるeffort切り替え、auto memoryの`MEMORY.md`上限超過警告も加わった。v2.1.355（12/22）はバグ修正のみ。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">Opus 5.6・Sonnet 5.6がリリース、多くのプラン・プロバイダーで既定モデルに</a></li><li><a href="#item-2">Sonnet 5.6で`CLAUDE_CODE_EXTRA_BODY`のthinking設定`disabled`・`between_tools`がエラーに（破壊的変更）</a></li><li><a href="#item-3">`mcp_tool`フックがMCPサーバー再接続時、ブロックではなくリトライするよう再変更</a></li><li><a href="#item-4">コネクタへのローカルファイル送信、コネクタが提供するファイルの保存に対応</a></li><li><a href="#item-5">Shift+Up/Downでeffortレベルを素早く切り替え可能に</a></li><li><a href="#item-6">auto memoryの`MEMORY.md`が200行・25KBの上限を超えると警告表示に</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">新機能</span>
+      <h2>Opus 5.6・Sonnet 5.6がリリース、多くのプラン・プロバイダーで既定モデルに</h2>
+      <p>v2.1.354で、Claude Opus 5.6（<code>claude-opus-5-6</code>）とClaude Sonnet 5.6（<code>claude-sonnet-5-6</code>）が追加された。いずれも1Mトークンのコンテキストウィンドウを持ち、価格はOpus 5.6が$4/$20 per Mtok、Sonnet 5.6が$2/$10 per Mtok。</p>
+      <p>多くのプラン・プロバイダーで、アカウントに保存されていたOpus 5.5・Sonnet 5.5の選択は自動的に5.6へ移行する。Enterpriseプランでは当初無効で、管理者が有効化するまで既定はOpus 5.5のまま。また5.6ではeffortがmediumから始まり、5.5で保存していたeffortレベルやauto-compactウィンドウの設定は引き継がれない。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>5.5に戻したい場合は<code>/model claude-opus-5-5</code>のように明示的に指定する</li><li>Enterpriseプランで5.6が使えない場合は管理者に有効化を依頼する</li><li><code>/effort</code>や<code>/autocompact</code>でeffortレベル・auto-compactウィンドウを設定し直す</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">注意点</span>
+      <h2>Sonnet 5.6で`CLAUDE_CODE_EXTRA_BODY`のthinking設定`disabled`・`between_tools`がエラーに（破壊的変更）</h2>
+      <p>v2.1.354で、環境変数<code>CLAUDE_CODE_EXTRA_BODY</code>を使ってthinkingを<code>disabled</code>または<code>between_tools</code>に設定している場合、Sonnet 5.6ではエラーになるようになった。Sonnet 5.5は引き続き<code>between_tools</code>を受け付ける。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>CLAUDE_CODE_EXTRA_BODY</code>でthinkingを<code>disabled</code>・<code>between_tools</code>に設定している場合は、その設定を削除するか、Sonnet 5.5に固定して使う</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">ワークフロー</span>
+      <h2>`mcp_tool`フックがMCPサーバー再接続時、ブロックではなくリトライするよう再変更</h2>
+      <p>v2.1.353で「MCPサーバーとの接続・セッションが切れている場合にガード対象の操作をブロックする」ように変更された<code>mcp_tool</code>フックの挙動が、v2.1.354で再度変更された。今後はMCPサーバーが再起動した場合や接続が切れている場合、ブロックの代わりにリトライするようになる（そのため同じ呼び出しが2回実行されることがある）。リトライが失敗したときにブロックしたい場合は、設定で明示する必要がある。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>リトライ失敗時にブロックしたい場合は、<code>mcp_tool</code>フックの設定に<code>&quot;onFailure&quot;: &quot;block&quot;</code>を指定する</li><li>フック側の処理が、リトライによる同じ呼び出しの重複実行に対応しているか確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">新機能</span>
+      <h2>コネクタへのローカルファイル送信、コネクタが提供するファイルの保存に対応</h2>
+      <p>v2.1.354で、ターミナル・VS Code・デスクトップアプリ（<code>-p</code>は対象外）から、対応するコネクタへローカルファイルを送信できるようになった。各コネクタへの最初のファイル送信時にはClaudeが確認を求める。また、コネクタ側が提供するファイルを<code>~/.claude/projects</code>配下の<code>connector-downloads</code>に保存できるようになった。いずれもTeam・Enterpriseプランでは管理者がFile transfersを有効にする必要がある。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>Team・Enterpriseプランで使えない場合は管理者にFile transfersの有効化を依頼する</li><li>コネクタから受け取ったファイルは<code>~/.claude/projects</code>内の<code>connector-downloads</code>フォルダを確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">Tips</span>
+      <h2>Shift+Up/Downでeffortレベルを素早く切り替え可能に</h2>
+      <p>v2.1.354で、対応するクラウド経由の最新モデルに限り、Shift+Up/Down（Apple Terminalでは<code>ctrl+x</code>の後に<code>=</code>または<code>-</code>）でeffortレベルを設定できるようになった。Claude Apps gateway経由、またはテレメトリをオフにしたClaude API利用時は対象外。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>対応環境でeffortレベルを変えたいときは、<code>/effort</code>コマンドを打つ代わりにShift+Up/Downで素早く切り替える</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">注意点</span>
+      <h2>auto memoryの`MEMORY.md`が200行・25KBの上限を超えると警告表示に</h2>
+      <p>v2.1.354で、auto memoryが書き溜める<code>MEMORY.md</code>が200行または25KBの読み込み上限を超えた場合、起動時の警告と<code>/status</code>の表示行に出るようになった。上限を超えた分の内容は読み込まれないため、意図したルールが反映されていない可能性がある。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>起動時や<code>/status</code>で<code>MEMORY.md</code>の上限超過警告が出ていないか確認する</li><li>超過している場合は、必ず守ってほしいルールを<code>CLAUDE.md</code>に移すか、<code>MEMORY.md</code>の内容を整理して減らす</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.354)</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-22.html">独自プロキシ構成で x-api-key が自動設定されなくなった</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

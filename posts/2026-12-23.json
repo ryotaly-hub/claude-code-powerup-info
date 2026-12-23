@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-23",
+  "headline": "Opus 5.6・Sonnet 5.6がリリース、多くのプランで既定モデルに",
+  "lead": "v2.1.354（12/21）でClaude Opus 5.6・Sonnet 5.6が追加され、多くのプラン・プロバイダーで既定モデルになった。同バージョンでは`CLAUDE_CODE_EXTRA_BODY`のthinking設定に関する破壊的変更、`mcp_tool`フックの挙動の再変更、コネクタとのローカルファイル送受信対応、Shift+Up/Downによるeffort切り替え、auto memoryの`MEMORY.md`上限超過警告も加わった。v2.1.355（12/22）はバグ修正のみ。",
+  "items": [
+    {
+      "category": "新機能",
+      "title": "Opus 5.6・Sonnet 5.6がリリース、多くのプラン・プロバイダーで既定モデルに",
+      "body": "v2.1.354で、Claude Opus 5.6（`claude-opus-5-6`）とClaude Sonnet 5.6（`claude-sonnet-5-6`）が追加された。いずれも1Mトークンのコンテキストウィンドウを持ち、価格はOpus 5.6が$4/$20 per Mtok、Sonnet 5.6が$2/$10 per Mtok。\n\n多くのプラン・プロバイダーで、アカウントに保存されていたOpus 5.5・Sonnet 5.5の選択は自動的に5.6へ移行する。Enterpriseプランでは当初無効で、管理者が有効化するまで既定はOpus 5.5のまま。また5.6ではeffortがmediumから始まり、5.5で保存していたeffortレベルやauto-compactウィンドウの設定は引き継がれない。",
+      "howto": [
+        "5.5に戻したい場合は`/model claude-opus-5-5`のように明示的に指定する",
+        "Enterpriseプランで5.6が使えない場合は管理者に有効化を依頼する",
+        "`/effort`や`/autocompact`でeffortレベル・auto-compactウィンドウを設定し直す"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "Sonnet 5.6で`CLAUDE_CODE_EXTRA_BODY`のthinking設定`disabled`・`between_tools`がエラーに（破壊的変更）",
+      "body": "v2.1.354で、環境変数`CLAUDE_CODE_EXTRA_BODY`を使ってthinkingを`disabled`または`between_tools`に設定している場合、Sonnet 5.6ではエラーになるようになった。Sonnet 5.5は引き続き`between_tools`を受け付ける。",
+      "howto": [
+        "`CLAUDE_CODE_EXTRA_BODY`でthinkingを`disabled`・`between_tools`に設定している場合は、その設定を削除するか、Sonnet 5.5に固定して使う"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "`mcp_tool`フックがMCPサーバー再接続時、ブロックではなくリトライするよう再変更",
+      "body": "v2.1.353で「MCPサーバーとの接続・セッションが切れている場合にガード対象の操作をブロックする」ように変更された`mcp_tool`フックの挙動が、v2.1.354で再度変更された。今後はMCPサーバーが再起動した場合や接続が切れている場合、ブロックの代わりにリトライするようになる（そのため同じ呼び出しが2回実行されることがある）。リトライが失敗したときにブロックしたい場合は、設定で明示する必要がある。",
+      "howto": [
+        "リトライ失敗時にブロックしたい場合は、`mcp_tool`フックの設定に`\"onFailure\": \"block\"`を指定する",
+        "フック側の処理が、リトライによる同じ呼び出しの重複実行に対応しているか確認する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "新機能",
+      "title": "コネクタへのローカルファイル送信、コネクタが提供するファイルの保存に対応",
+      "body": "v2.1.354で、ターミナル・VS Code・デスクトップアプリ（`-p`は対象外）から、対応するコネクタへローカルファイルを送信できるようになった。各コネクタへの最初のファイル送信時にはClaudeが確認を求める。また、コネクタ側が提供するファイルを`~/.claude/projects`配下の`connector-downloads`に保存できるようになった。いずれもTeam・Enterpriseプランでは管理者がFile transfersを有効にする必要がある。",
+      "howto": [
+        "Team・Enterpriseプランで使えない場合は管理者にFile transfersの有効化を依頼する",
+        "コネクタから受け取ったファイルは`~/.claude/projects`内の`connector-downloads`フォルダを確認する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "Shift+Up/Downでeffortレベルを素早く切り替え可能に",
+      "body": "v2.1.354で、対応するクラウド経由の最新モデルに限り、Shift+Up/Down（Apple Terminalでは`ctrl+x`の後に`=`または`-`）でeffortレベルを設定できるようになった。Claude Apps gateway経由、またはテレメトリをオフにしたClaude API利用時は対象外。",
+      "howto": [
+        "対応環境でeffortレベルを変えたいときは、`/effort`コマンドを打つ代わりにShift+Up/Downで素早く切り替える"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "auto memoryの`MEMORY.md`が200行・25KBの上限を超えると警告表示に",
+      "body": "v2.1.354で、auto memoryが書き溜める`MEMORY.md`が200行または25KBの読み込み上限を超えた場合、起動時の警告と`/status`の表示行に出るようになった。上限を超えた分の内容は読み込まれないため、意図したルールが反映されていない可能性がある。",
+      "howto": [
+        "起動時や`/status`で`MEMORY.md`の上限超過警告が出ていないか確認する",
+        "超過している場合は、必ず守ってほしいルールを`CLAUDE.md`に移すか、`MEMORY.md`の内容を整理して減らす"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
