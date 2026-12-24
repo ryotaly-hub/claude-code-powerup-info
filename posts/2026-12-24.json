@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-24",
+  "headline": "デフォルトのOpusがデータ保持必須に変更、5.5に留める設定も追加",
+  "lead": "v2.1.354（12/21）から、既定のOpusはデータ保持を要求するモデルに切り替わった。ゼロデータ保持確認済みの組織以外は要注意。同バージョンでは`sandbox.filesystem.ask`、`SubagentStop`フックの仕様撤回、`/goal`の拡張、フルスクリーンでの横スクロールなども追加された。",
+  "items": [
+    {
+      "category": "注意点",
+      "title": "デフォルトのOpusがデータ保持必須のモデルに変更",
+      "body": "v2.1.354で、デフォルトのOpusモデルがデータ保持を要求する版に変わった。組織がゼロデータ保持（ZDR）で確認済みの場合は従来通りだが、未確認の組織では自動的にデータ保持ありの挙動になる。\n\nOpus 5.5のままデータ保持なしで使い続けたい場合は、環境変数`ANTHROPIC_DEFAULT_OPUS_MODEL`でモデルを明示的に指定すればよい。",
+      "howto": [
+        "ゼロデータ保持が必須な環境では`ANTHROPIC_DEFAULT_OPUS_MODEL=claude-opus-5-5`のように環境変数で固定する",
+        "組織のZDR確認状況をAnthropicとの契約・コンソールで確認しておく"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "新機能",
+      "title": "`sandbox.filesystem.ask`でサンドボックスが特定パスを開く前に確認可能に",
+      "body": "v2.1.354で`sandbox.filesystem.ask`という設定が追加された。サンドボックス化されたコマンドが指定したパスを開こうとすると、許可するかどうかの確認プロンプトを挟めるようになる。\n\n自動実行は許可しつつ、特定のディレクトリだけは都度確認したい、という中間的な運用ができる。",
+      "howto": [
+        "settings.jsonの`sandbox.filesystem.ask`に、確認を挟みたいパスを配列で指定する",
+        "機密情報や本番設定が置かれたディレクトリに設定しておくと、自動モードでも誤アクセス前に止まる"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "`SubagentStop`フックの構造化出力ブロックが撤回",
+      "body": "2.1.353で追加された「`SubagentStop`フックが構造化出力をブロックしたり、`last_assistant_message`で読み取れたりする」仕様は、v2.1.354で撤回された。\n\n同等のことをしたい場合は、`StructuredOutput`を対象にした`PreToolUse`フックに書き換える必要がある。",
+      "howto": [
+        "`SubagentStop`フックで構造化出力を検証・ブロックしていた場合は、`PreToolUse`＋`matcher: StructuredOutput`の実装に移行する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "`/goal`の文字数上限が4,000字から8,000字に拡大、早期終了にも対応",
+      "body": "v2.1.354で`/goal`の上限が4,000字から8,000字に拡大された。達成条件を満たせば以前より早めに停止するようになり、「20ターンで打ち切り」のような上限だけで終了した場合は、その旨が表示されるようになった。",
+      "howto": [
+        "長い達成条件・制約を書きたい場合、8,000字まで使えることを前提に`/goal`のプロンプトを書く",
+        "終了時の表示を見て、目標達成で止まったのかターン数上限などで打ち切られたのかを区別する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "フルスクリーンで幅広い表・コードブロックをマウスで横スクロール可能に",
+      "body": "v2.1.354で、フルスクリーン表示時に幅広い表やコードブロックをマウスで横スクロールできるようになった（サードパーティプロバイダーを除く）。従来通り折り返して表示したい場合は、環境変数`CLAUDE_CODE_HORIZONTAL_SCROLL=0`を設定する。",
+      "howto": [
+        "幅の広いマークダウン表やコード出力が見切れていたら、マウスホイールの横スクロールで中身を確認する",
+        "横スクロールより折り返し表示を好む場合は`CLAUDE_CODE_HORIZONTAL_SCROLL=0`を設定する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "`claude -p --json-schema`がコンテンツフィルタ停止時も成功と誤報告していたバグを修正",
+      "body": "`claude -p --json-schema`やスキーマ指定のworkflowサブエージェントで、コンテンツフィルタが応答を止めた場合でも成功として報告されてしまうバグが、v2.1.354で修正された（2.1.353で発生した回帰）。",
+      "howto": [
+        "スキーマ指定の`-p`実行結果を自動処理している場合は、v2.1.354以降に更新して誤った成功判定を避ける"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}

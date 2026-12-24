@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>デフォルトのOpusがデータ保持必須に変更、5.5に留める設定も追加｜Claude code の PowerUP info</title>
+<meta name="description" content="v2.1.354（12/21）から、既定のOpusはデータ保持を要求するモデルに切り替わった。ゼロデータ保持確認済みの組織以外は要注意。同バージョンでは`sandbox.filesystem.ask`、`SubagentStop`フックの仕様撤回、`/goal`の拡張、フルスクリーンでの横スクロールなども追加された。">
+<meta property="og:title" content="デフォルトのOpusがデータ保持必須に変更、5.5に留める設定も追加｜Claude code の PowerUP info">
+<meta property="og:description" content="v2.1.354（12/21）から、既定のOpusはデータ保持を要求するモデルに切り替わった。ゼロデータ保持確認済みの組織以外は要注意。同バージョンでは`sandbox.filesystem.ask`、`SubagentStop`フックの仕様撤回、`/goal`の拡張、フルスクリーンでの横スクロールなども追加された。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.96</p>
+      <div class="article__head">
+        <span class="chip">2026.12.24</span>
+        <h1>デフォルトのOpusがデータ保持必須に変更、5.5に留める設定も追加</h1>
+        <div class="article__date">2026年12月24日(木)公開 ／ VOL.96</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#c2410c 0%,#f0a02b 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.96</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.24</div>
+      </div></div>
+      <p class="lead">v2.1.354（12/21）から、既定のOpusはデータ保持を要求するモデルに切り替わった。ゼロデータ保持確認済みの組織以外は要注意。同バージョンでは`sandbox.filesystem.ask`、`SubagentStop`フックの仕様撤回、`/goal`の拡張、フルスクリーンでの横スクロールなども追加された。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">デフォルトのOpusがデータ保持必須のモデルに変更</a></li><li><a href="#item-2">`sandbox.filesystem.ask`でサンドボックスが特定パスを開く前に確認可能に</a></li><li><a href="#item-3">`SubagentStop`フックの構造化出力ブロックが撤回</a></li><li><a href="#item-4">`/goal`の文字数上限が4,000字から8,000字に拡大、早期終了にも対応</a></li><li><a href="#item-5">フルスクリーンで幅広い表・コードブロックをマウスで横スクロール可能に</a></li><li><a href="#item-6">`claude -p --json-schema`がコンテンツフィルタ停止時も成功と誤報告していたバグを修正</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">注意点</span>
+      <h2>デフォルトのOpusがデータ保持必須のモデルに変更</h2>
+      <p>v2.1.354で、デフォルトのOpusモデルがデータ保持を要求する版に変わった。組織がゼロデータ保持（ZDR）で確認済みの場合は従来通りだが、未確認の組織では自動的にデータ保持ありの挙動になる。</p>
+      <p>Opus 5.5のままデータ保持なしで使い続けたい場合は、環境変数<code>ANTHROPIC_DEFAULT_OPUS_MODEL</code>でモデルを明示的に指定すればよい。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>ゼロデータ保持が必須な環境では<code>ANTHROPIC_DEFAULT_OPUS_MODEL=claude-opus-5-5</code>のように環境変数で固定する</li><li>組織のZDR確認状況をAnthropicとの契約・コンソールで確認しておく</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">新機能</span>
+      <h2>`sandbox.filesystem.ask`でサンドボックスが特定パスを開く前に確認可能に</h2>
+      <p>v2.1.354で<code>sandbox.filesystem.ask</code>という設定が追加された。サンドボックス化されたコマンドが指定したパスを開こうとすると、許可するかどうかの確認プロンプトを挟めるようになる。</p>
+      <p>自動実行は許可しつつ、特定のディレクトリだけは都度確認したい、という中間的な運用ができる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>settings.jsonの<code>sandbox.filesystem.ask</code>に、確認を挟みたいパスを配列で指定する</li><li>機密情報や本番設定が置かれたディレクトリに設定しておくと、自動モードでも誤アクセス前に止まる</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">注意点</span>
+      <h2>`SubagentStop`フックの構造化出力ブロックが撤回</h2>
+      <p>2.1.353で追加された「<code>SubagentStop</code>フックが構造化出力をブロックしたり、<code>last_assistant_message</code>で読み取れたりする」仕様は、v2.1.354で撤回された。</p>
+      <p>同等のことをしたい場合は、<code>StructuredOutput</code>を対象にした<code>PreToolUse</code>フックに書き換える必要がある。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>SubagentStop</code>フックで構造化出力を検証・ブロックしていた場合は、<code>PreToolUse</code>＋<code>matcher: StructuredOutput</code>の実装に移行する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">ワークフロー</span>
+      <h2>`/goal`の文字数上限が4,000字から8,000字に拡大、早期終了にも対応</h2>
+      <p>v2.1.354で<code>/goal</code>の上限が4,000字から8,000字に拡大された。達成条件を満たせば以前より早めに停止するようになり、「20ターンで打ち切り」のような上限だけで終了した場合は、その旨が表示されるようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>長い達成条件・制約を書きたい場合、8,000字まで使えることを前提に<code>/goal</code>のプロンプトを書く</li><li>終了時の表示を見て、目標達成で止まったのかターン数上限などで打ち切られたのかを区別する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">Tips</span>
+      <h2>フルスクリーンで幅広い表・コードブロックをマウスで横スクロール可能に</h2>
+      <p>v2.1.354で、フルスクリーン表示時に幅広い表やコードブロックをマウスで横スクロールできるようになった（サードパーティプロバイダーを除く）。従来通り折り返して表示したい場合は、環境変数<code>CLAUDE_CODE_HORIZONTAL_SCROLL=0</code>を設定する。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>幅の広いマークダウン表やコード出力が見切れていたら、マウスホイールの横スクロールで中身を確認する</li><li>横スクロールより折り返し表示を好む場合は<code>CLAUDE_CODE_HORIZONTAL_SCROLL=0</code>を設定する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">注意点</span>
+      <h2>`claude -p --json-schema`がコンテンツフィルタ停止時も成功と誤報告していたバグを修正</h2>
+      <p><code>claude -p --json-schema</code>やスキーマ指定のworkflowサブエージェントで、コンテンツフィルタが応答を止めた場合でも成功として報告されてしまうバグが、v2.1.354で修正された（2.1.353で発生した回帰）。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>スキーマ指定の<code>-p</code>実行結果を自動処理している場合は、v2.1.354以降に更新して誤った成功判定を避ける</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.354)</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-23.html">Opus 5.6・Sonnet 5.6がリリース、多くのプランで既定モデルに</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
