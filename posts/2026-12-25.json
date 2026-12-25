@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-25",
+  "headline": "MCPツールのパラメータ単位allow/denyルールが追加",
+  "lead": "直近1〜2週間（v2.1.352〜v2.1.354）で見落としていた設定・コマンドをまとめて拾う回。権限設定、コードレビュー、サブエージェントの同時実行数まわりに実用的な変更が多い。",
+  "items": [
+    {
+      "category": "Tips",
+      "title": "設定ファイルでMCPツールのパラメータ単位allow/denyルールが使えるように",
+      "body": "これまでMCPツールの許可・拒否はツール単位でしか指定できなかった。v2.1.352から`mcp__github__create_pull_request(repo:acme*)`のように、ツール名に続けて括弧でパラメータの値を指定する書き方に対応した。特定リポジトリやパスだけを許可・拒否するといった細かい制御ができる。",
+      "howto": [
+        "`.claude/settings.json`の`permissions.allow`（または`deny`）に`mcp__<server>__<tool>(<param>:<value>)`の形で1行追加する",
+        "値には`*`によるワイルドカードが使える（例: `repo:acme*`で`acme`始まりのリポジトリのみ許可）",
+        "ツール単位のルールと併用可能。既存の許可リストを壊さず、特定パラメータだけ絞り込みたい場合に使う"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.352)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "`/code-review --stack`でスタックしたブランチをまとめてレビュー",
+      "body": "積み上げた複数ブランチ（スタック）をPRごとに個別レビューしなくても、`--stack`オプション一つでまとめてレビューできるようになった。`--comment`と組み合わせると、ブランチごとのPRに指摘がそれぞれ投稿される。また同時期の変更で、Opus 5.5以降では既定で軽微な指摘（nit）や既存バグは非表示になっており、`--include-nits`や`--include-pre-existing`を付けると従来どおり全件表示される。",
+      "howto": [
+        "スタック済みのブランチで`/code-review --stack`を実行する",
+        "PRへ指摘をそのまま投稿したい場合は`/code-review --stack --comment`",
+        "nitや既存バグも見たい場合は`--include-nits --include-pre-existing`を追加する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.352)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "同時実行サブエージェント数の既定値が20から64に（メモリ4GB以下は32）",
+      "body": "`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`の既定値がv2.1.349で20から64に引き上げられた。ただし搭載メモリが4GB以下のマシンでは32が既定になる。大量のサブエージェントを並列起動するワークフローや`dispatching-parallel-agents`的な使い方で、これまで20でキューイングされていた処理がより多く同時に流れるようになる。",
+      "howto": [
+        "特に設定変更は不要。並列サブエージェントを多用するタスクでは体感の並列度が上がっているはず",
+        "逆に並列数を絞りたい場合は`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`環境変数で明示的に小さい値を指定する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.349)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "フルスクリーン表示で`Shift+Left`による選択と`Ctrl+]`でのリンクオープンに対応",
+      "body": "v2.1.348からフルスクリーン表示時にキーボードだけでテキスト選択やリンクを開けるようになった。空のプロンプトで`Shift+Left`を押すと選択用カーソルが出てそのまま範囲選択でき、リンクにカーソルを合わせて`Ctrl+]`を押すとブラウザで開く。マウスに持ち替えずにログや出力中のURLを確認できる。",
+      "howto": [
+        "フルスクリーン表示中、プロンプトが空の状態で`Shift+Left`を押して選択モードに入る",
+        "リンク上にカーソルがある状態で`Ctrl+]`を押すとその場でブラウザが開く"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.348)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "`Bash(rm *)`・`Bash(sed *)`の許可ルールがxargs経由の実行には適用されなくなった",
+      "body": "v2.1.347から、`Bash(rm *)`や`Bash(sed *)`のような許可（allow）ルールは、`xargs`を介して間接的に呼び出された`rm`・`sed`には適用されなくなった。これらのルールで無条件に許可していたコマンドでも、`find ... | xargs rm`のような書き方だと改めて確認を求められる（`-p`モードでは拒否される）。意図しない一括削除を防ぐための変更だが、既存の許可ルールに依存した自動化がある場合は挙動が変わる点に注意。",
+      "howto": [
+        "`xargs rm`・`xargs sed`を使うスクリプトやフックがある場合、以前は通っていた許可ルールが効かなくなっていないか確認する",
+        "自動化で確実に通したい場合は、`xargs`を経由せず対象コマンドを直接呼び出す形に書き換えるか、個別に許可する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.347)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "新機能",
+      "title": "`/plugin install <plugin>@<marketplace>`でマーケットプレイスを指定してインストール",
+      "body": "v2.1.353から、`/plugin install`でプラグイン名に続けて`@<marketplace>`を指定できるようになった。同名プラグインが複数のマーケットプレイスに存在する場合でも、どこから入れるかを明示できる。",
+      "howto": [
+        "`/plugin install <plugin名>@<marketplace名>`の形で実行する",
+        "社内マーケットプレイスと公式マーケットプレイスに同名プラグインがある場合などに、意図した方を確実にインストールできる"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCPツールのパラメータ単位allow/denyルールが追加｜Claude code の PowerUP info</title>
+<meta name="description" content="直近1〜2週間（v2.1.352〜v2.1.354）で見落としていた設定・コマンドをまとめて拾う回。権限設定、コードレビュー、サブエージェントの同時実行数まわりに実用的な変更が多い。">
+<meta property="og:title" content="MCPツールのパラメータ単位allow/denyルールが追加｜Claude code の PowerUP info">
+<meta property="og:description" content="直近1〜2週間（v2.1.352〜v2.1.354）で見落としていた設定・コマンドをまとめて拾う回。権限設定、コードレビュー、サブエージェントの同時実行数まわりに実用的な変更が多い。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.97</p>
+      <div class="article__head">
+        <span class="chip">2026.12.25</span>
+        <h1>MCPツールのパラメータ単位allow/denyルールが追加</h1>
+        <div class="article__date">2026年12月25日(金)公開 ／ VOL.97</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f172a 0%,#475569 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.97</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.25</div>
+      </div></div>
+      <p class="lead">直近1〜2週間（v2.1.352〜v2.1.354）で見落としていた設定・コマンドをまとめて拾う回。権限設定、コードレビュー、サブエージェントの同時実行数まわりに実用的な変更が多い。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">設定ファイルでMCPツールのパラメータ単位allow/denyルールが使えるように</a></li><li><a href="#item-2">`/code-review --stack`でスタックしたブランチをまとめてレビュー</a></li><li><a href="#item-3">同時実行サブエージェント数の既定値が20から64に（メモリ4GB以下は32）</a></li><li><a href="#item-4">フルスクリーン表示で`Shift+Left`による選択と`Ctrl+]`でのリンクオープンに対応</a></li><li><a href="#item-5">`Bash(rm *)`・`Bash(sed *)`の許可ルールがxargs経由の実行には適用されなくなった</a></li><li><a href="#item-6">`/plugin install &lt;plugin&gt;@&lt;marketplace&gt;`でマーケットプレイスを指定してインストール</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">Tips</span>
+      <h2>設定ファイルでMCPツールのパラメータ単位allow/denyルールが使えるように</h2>
+      <p>これまでMCPツールの許可・拒否はツール単位でしか指定できなかった。v2.1.352から<code>mcp__github__create_pull_request(repo:acme*)</code>のように、ツール名に続けて括弧でパラメータの値を指定する書き方に対応した。特定リポジトリやパスだけを許可・拒否するといった細かい制御ができる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>.claude/settings.json</code>の<code>permissions.allow</code>（または<code>deny</code>）に<code>mcp__&lt;server&gt;__&lt;tool&gt;(&lt;param&gt;:&lt;value&gt;)</code>の形で1行追加する</li><li>値には<code>*</code>によるワイルドカードが使える（例: <code>repo:acme*</code>で<code>acme</code>始まりのリポジトリのみ許可）</li><li>ツール単位のルールと併用可能。既存の許可リストを壊さず、特定パラメータだけ絞り込みたい場合に使う</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.352)</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">ワークフロー</span>
+      <h2>`/code-review --stack`でスタックしたブランチをまとめてレビュー</h2>
+      <p>積み上げた複数ブランチ（スタック）をPRごとに個別レビューしなくても、<code>--stack</code>オプション一つでまとめてレビューできるようになった。<code>--comment</code>と組み合わせると、ブランチごとのPRに指摘がそれぞれ投稿される。また同時期の変更で、Opus 5.5以降では既定で軽微な指摘（nit）や既存バグは非表示になっており、<code>--include-nits</code>や<code>--include-pre-existing</code>を付けると従来どおり全件表示される。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>スタック済みのブランチで<code>/code-review --stack</code>を実行する</li><li>PRへ指摘をそのまま投稿したい場合は<code>/code-review --stack --comment</code></li><li>nitや既存バグも見たい場合は<code>--include-nits --include-pre-existing</code>を追加する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.352)</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">ワークフロー</span>
+      <h2>同時実行サブエージェント数の既定値が20から64に（メモリ4GB以下は32）</h2>
+      <p><code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code>の既定値がv2.1.349で20から64に引き上げられた。ただし搭載メモリが4GB以下のマシンでは32が既定になる。大量のサブエージェントを並列起動するワークフローや<code>dispatching-parallel-agents</code>的な使い方で、これまで20でキューイングされていた処理がより多く同時に流れるようになる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>特に設定変更は不要。並列サブエージェントを多用するタスクでは体感の並列度が上がっているはず</li><li>逆に並列数を絞りたい場合は<code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code>環境変数で明示的に小さい値を指定する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.349)</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">Tips</span>
+      <h2>フルスクリーン表示で`Shift+Left`による選択と`Ctrl+]`でのリンクオープンに対応</h2>
+      <p>v2.1.348からフルスクリーン表示時にキーボードだけでテキスト選択やリンクを開けるようになった。空のプロンプトで<code>Shift+Left</code>を押すと選択用カーソルが出てそのまま範囲選択でき、リンクにカーソルを合わせて<code>Ctrl+]</code>を押すとブラウザで開く。マウスに持ち替えずにログや出力中のURLを確認できる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>フルスクリーン表示中、プロンプトが空の状態で<code>Shift+Left</code>を押して選択モードに入る</li><li>リンク上にカーソルがある状態で<code>Ctrl+]</code>を押すとその場でブラウザが開く</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.348)</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">注意点</span>
+      <h2>`Bash(rm *)`・`Bash(sed *)`の許可ルールがxargs経由の実行には適用されなくなった</h2>
+      <p>v2.1.347から、<code>Bash(rm *)</code>や<code>Bash(sed *)</code>のような許可（allow）ルールは、<code>xargs</code>を介して間接的に呼び出された<code>rm</code>・<code>sed</code>には適用されなくなった。これらのルールで無条件に許可していたコマンドでも、<code>find ... | xargs rm</code>のような書き方だと改めて確認を求められる（<code>-p</code>モードでは拒否される）。意図しない一括削除を防ぐための変更だが、既存の許可ルールに依存した自動化がある場合は挙動が変わる点に注意。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>xargs rm</code>・<code>xargs sed</code>を使うスクリプトやフックがある場合、以前は通っていた許可ルールが効かなくなっていないか確認する</li><li>自動化で確実に通したい場合は、<code>xargs</code>を経由せず対象コマンドを直接呼び出す形に書き換えるか、個別に許可する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.347)</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">新機能</span>
+      <h2>`/plugin install &lt;plugin&gt;@&lt;marketplace&gt;`でマーケットプレイスを指定してインストール</h2>
+      <p>v2.1.353から、<code>/plugin install</code>でプラグイン名に続けて<code>@&lt;marketplace&gt;</code>を指定できるようになった。同名プラグインが複数のマーケットプレイスに存在する場合でも、どこから入れるかを明示できる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>/plugin install &lt;plugin名&gt;@&lt;marketplace名&gt;</code>の形で実行する</li><li>社内マーケットプレイスと公式マーケットプレイスに同名プラグインがある場合などに、意図した方を確実にインストールできる</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-24.html">デフォルトのOpusがデータ保持必須に変更、5.5に留める設定も追加</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
