@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-26",
+  "headline": "autoモードに拒否ショートカットと許可ルール可視化が追加",
+  "lead": "v2.1.352〜v2.1.358の変更から、auto modeの操作性向上とプラグイン・Code Reviewまわりの運用に関わる項目を選んだ。細かい変更が多い週だったため、日々の操作に直結するものに絞っている。",
+  "items": [
+    {
+      "category": "Tips",
+      "title": "ブロックされたサイト・コマンドを即座に拒否するCtrl+X Dショートカットが追加",
+      "body": "v2.1.353から、auto modeでサイトやコマンドがブロックされたとき、`Ctrl+X D`を押すとその場で拒否して次のプロンプトに進めるようになった。これまでは許可（`Ctrl+X Y`／`Ctrl+X O`）の操作はあったが、拒否を明示して先に進む専用の操作はなかった。",
+      "howto": [
+        "auto modeでブロック通知が出たら、許可したくない場合は`Ctrl+X D`を押す。確認ダイアログを経由せずそのまま次の操作に戻れる",
+        "「保留にして後で判断」ではなく「今は拒否して進む」を素早くやりたい場面（調査中のコマンドなど）で使う"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "auto modeが設定済みのブロックルールをClaudeに提示するように変更",
+      "body": "v2.1.353から、auto modeは`permissions.deny`・`autoMode.soft_deny`・`autoMode.hard_deny`で定義したブロックルールをClaude自身に見せるようになった。プロバイダーによらず共通の挙動になるため、設定したルールがどう解釈されているかを事前に確認しやすくなる。",
+      "howto": [
+        "`.claude/settings.json`の`permissions.deny`や`autoMode.soft_deny`／`autoMode.hard_deny`を見直し、ブロックしたい操作が意図通り登録されているか確認する",
+        "ルールがClaudeに見える形で扱われるため、曖昧な表現（広すぎるワイルドカードなど）を避け、対象を具体的に書く"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "/rewindでresumeや/branch以前のプロンプトを選んでも現在の権限モードを維持",
+      "body": "v2.1.352から、`/rewind`でresumeや`/branch`より前のプロンプトまで巻き戻しても、その時点の権限モードに戻らず、巻き戻す直前の権限モード（auto modeなど）がそのまま維持されるようになった。",
+      "howto": [
+        "auto modeなど今の権限モードで作業中に`/rewind`で古い時点まで戻しても、権限モードを設定し直す必要はない",
+        "過去の会話を遡って作業をやり直すときに、モード設定の手戻りを気にしなくてよい"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.352)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "新機能",
+      "title": "Code Reviewの管理設定にリポジトリ単位の月次支出上限を追加",
+      "body": "v2.1.354から、Code Reviewの管理設定で、リポジトリごとに任意の月次支出上限を設定できるようになった。組織で複数リポジトリにCode Reviewを導入している場合、特定リポジトリのレビューコストが想定外に膨らむのを防げる。",
+      "howto": [
+        "Code Reviewの管理設定画面で、対象リポジトリに月次支出上限を設定する（任意項目、未設定なら上限なし）",
+        "レビュー対象が多い・差分が大きいリポジトリから優先して上限を設定し、コストを把握してから他リポジトリにも広げる"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "WindowsのGit Bashで対象を明示しないrmを、auto modeがより適切に判定するよう改善",
+      "body": "v2.1.358から、WindowsのGit Bash上で`cd out && rm -rf *`のように削除対象が明示的に書かれていないrmコマンドについて、auto modeの危険度判定が改善された。以前は曖昧な書き方のrmが一律で確認・拒否の対象になりやすかった。",
+      "howto": [
+        "Windows環境でauto modeを使っている場合、`cd <dir> && rm -rf *`のような相対的な削除コマンドの扱いが変わっている可能性がある点を踏まえて挙動を確認する",
+        "削除対象を安全に判定してほしい場面でも、迷う場合はパスを明示的に書く習慣は変えない方が安全"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.358)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "npm経由のプラグインインストールにnpm 7以降が必要に",
+      "body": "v2.1.354から、npm経由でClaude Codeのプラグインをインストールするには npm 7以降が必要になった。古いnpmを使っている環境では、プラグインインストールが失敗する可能性がある。",
+      "howto": [
+        "`npm -v`でバージョンを確認し、7未満なら`npm install -g npm@latest`などでアップデートしてからプラグインをインストールする",
+        "CIやDocker環境など固定バージョンのnpmを使っている場合は、イメージ側のnpmバージョンも合わせて確認する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
