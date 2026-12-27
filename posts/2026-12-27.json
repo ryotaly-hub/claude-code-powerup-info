@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-27",
+  "headline": "MCPサーバー製スキルがGAに、Opus 4.1はBedrockも来月退役予定",
+  "lead": "v2.1.352〜v2.1.354の変更から、MCPスキルのGAやOpus 4.1の退役予定など、手を動かす必要がある項目を選んだ。直近の号で取り上げた内容と重複しないよう選定している。",
+  "items": [
+    {
+      "category": "新機能",
+      "title": "MCPサーバーが提供するスキルがGA(正式リリース)に",
+      "body": "v2.1.353から、MCPサーバーが提供するスキルがベータ版を終えて正式リリース（GA）になった。これまでは一部プランでの先行提供だったが、利用できる対象が広がっている。",
+      "howto": [
+        "利用中のMCPサーバーがスキルを提供している場合、`/mcp`でサーバーの状態を確認し、スキルとして呼び出せるか試す",
+        "自作のMCPサーバーでスキルを配布している場合、ベータ向けの案内や制限が残っていないか見直す"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "Opus 4.1がBedrockで2027年1月8日に退役、Vertexは退役済み",
+      "body": "v2.1.353から、Claude Opus 4.1の退役に関する警告が表示されるようになった。Vertex AIでは2026年9月14日にすでに退役しており、Amazon Bedrockでも2027年1月8日に退役する予定。",
+      "howto": [
+        "`/model`で現在のモデルを確認し、スキルやコマンドの`model`指定に`opus-4-1`が残っていないか洗い出す",
+        "Bedrock環境でOpus 4.1を使っている場合、1月8日より前に`/model`で後継モデルへ切り替えておく"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "`/doctor prompt-audit`が記憶ファイルの悪い書き方ルールも検出するように",
+      "body": "v2.1.354から、`/doctor prompt-audit`は保存済みの記憶（CLAUDE.mdや自動保存されたメモリ）も確認対象になり、「文法を犠牲にする」のようにClaudeの文章品質を下げる書き方ルールを検出できるようになった。",
+      "howto": [
+        "`/doctor prompt-audit`を実行し、CLAUDE.mdや自動保存メモリに品質を下げる指示が紛れ込んでいないか確認する",
+        "指摘されたルールは、意図が伝わる別の書き方に直すか削除する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "`sandbox.network.allowLocalPorts`でmacOSのサンドボックスから特定のlocalhostポートに接続可能に",
+      "body": "v2.1.352から、`sandbox.network.allowLocalPorts`設定を使うと、macOSでサンドボックス化されたコマンドから特定のlocalhostポートへの接続を許可できるようになった。",
+      "howto": [
+        "settings.jsonに`sandbox.network.allowLocalPorts`を追加し、ローカルの開発サーバーやDBが使うポート番号を列挙する",
+        "サンドボックス有効時にlocalhostへの接続がブロックされていた場合、この設定で許可してから動作確認する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.352)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "`/diff`に複数リポジトリ対応のリポジトリ別タブが追加",
+      "body": "v2.1.352から、`/diff`がセッションに関わるリポジトリごとにタブを分けて表示するようになった。`/add-dir`で追加したリポジトリや、複数リポジトリを含むフォルダで開始したセッションでも、リポジトリ単位で差分を確認できる。",
+      "howto": [
+        "複数リポジトリをまたぐセッションで`/diff`を開き、タブを切り替えて各リポジトリの差分を個別に確認する",
+        "`/add-dir`で別リポジトリを追加した直後は、そのリポジトリのタブが増えているか確認する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.352)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}

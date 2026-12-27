@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCPサーバー製スキルがGAに、Opus 4.1はBedrockも来月退役予定｜Claude code の PowerUP info</title>
+<meta name="description" content="v2.1.352〜v2.1.354の変更から、MCPスキルのGAやOpus 4.1の退役予定など、手を動かす必要がある項目を選んだ。直近の号で取り上げた内容と重複しないよう選定している。">
+<meta property="og:title" content="MCPサーバー製スキルがGAに、Opus 4.1はBedrockも来月退役予定｜Claude code の PowerUP info">
+<meta property="og:description" content="v2.1.352〜v2.1.354の変更から、MCPスキルのGAやOpus 4.1の退役予定など、手を動かす必要がある項目を選んだ。直近の号で取り上げた内容と重複しないよう選定している。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.99</p>
+      <div class="article__head">
+        <span class="chip">2026.12.27</span>
+        <h1>MCPサーバー製スキルがGAに、Opus 4.1はBedrockも来月退役予定</h1>
+        <div class="article__date">2026年12月27日(日)公開 ／ VOL.99</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.99</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.27</div>
+      </div></div>
+      <p class="lead">v2.1.352〜v2.1.354の変更から、MCPスキルのGAやOpus 4.1の退役予定など、手を動かす必要がある項目を選んだ。直近の号で取り上げた内容と重複しないよう選定している。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">MCPサーバーが提供するスキルがGA(正式リリース)に</a></li><li><a href="#item-2">Opus 4.1がBedrockで2027年1月8日に退役、Vertexは退役済み</a></li><li><a href="#item-3">`/doctor prompt-audit`が記憶ファイルの悪い書き方ルールも検出するように</a></li><li><a href="#item-4">`sandbox.network.allowLocalPorts`でmacOSのサンドボックスから特定のlocalhostポートに接続可能に</a></li><li><a href="#item-5">`/diff`に複数リポジトリ対応のリポジトリ別タブが追加</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">新機能</span>
+      <h2>MCPサーバーが提供するスキルがGA(正式リリース)に</h2>
+      <p>v2.1.353から、MCPサーバーが提供するスキルがベータ版を終えて正式リリース（GA）になった。これまでは一部プランでの先行提供だったが、利用できる対象が広がっている。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>利用中のMCPサーバーがスキルを提供している場合、<code>/mcp</code>でサーバーの状態を確認し、スキルとして呼び出せるか試す</li><li>自作のMCPサーバーでスキルを配布している場合、ベータ向けの案内や制限が残っていないか見直す</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">注意点</span>
+      <h2>Opus 4.1がBedrockで2027年1月8日に退役、Vertexは退役済み</h2>
+      <p>v2.1.353から、Claude Opus 4.1の退役に関する警告が表示されるようになった。Vertex AIでは2026年9月14日にすでに退役しており、Amazon Bedrockでも2027年1月8日に退役する予定。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>/model</code>で現在のモデルを確認し、スキルやコマンドの<code>model</code>指定に<code>opus-4-1</code>が残っていないか洗い出す</li><li>Bedrock環境でOpus 4.1を使っている場合、1月8日より前に<code>/model</code>で後継モデルへ切り替えておく</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">Tips</span>
+      <h2>`/doctor prompt-audit`が記憶ファイルの悪い書き方ルールも検出するように</h2>
+      <p>v2.1.354から、<code>/doctor prompt-audit</code>は保存済みの記憶（CLAUDE.mdや自動保存されたメモリ）も確認対象になり、「文法を犠牲にする」のようにClaudeの文章品質を下げる書き方ルールを検出できるようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>/doctor prompt-audit</code>を実行し、CLAUDE.mdや自動保存メモリに品質を下げる指示が紛れ込んでいないか確認する</li><li>指摘されたルールは、意図が伝わる別の書き方に直すか削除する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">ワークフロー</span>
+      <h2>`sandbox.network.allowLocalPorts`でmacOSのサンドボックスから特定のlocalhostポートに接続可能に</h2>
+      <p>v2.1.352から、<code>sandbox.network.allowLocalPorts</code>設定を使うと、macOSでサンドボックス化されたコマンドから特定のlocalhostポートへの接続を許可できるようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>settings.jsonに<code>sandbox.network.allowLocalPorts</code>を追加し、ローカルの開発サーバーやDBが使うポート番号を列挙する</li><li>サンドボックス有効時にlocalhostへの接続がブロックされていた場合、この設定で許可してから動作確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.352)</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">Tips</span>
+      <h2>`/diff`に複数リポジトリ対応のリポジトリ別タブが追加</h2>
+      <p>v2.1.352から、<code>/diff</code>がセッションに関わるリポジトリごとにタブを分けて表示するようになった。<code>/add-dir</code>で追加したリポジトリや、複数リポジトリを含むフォルダで開始したセッションでも、リポジトリ単位で差分を確認できる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>複数リポジトリをまたぐセッションで<code>/diff</code>を開き、タブを切り替えて各リポジトリの差分を個別に確認する</li><li><code>/add-dir</code>で別リポジトリを追加した直後は、そのリポジトリのタブが増えているか確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.352)</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-26.html">autoモードに拒否ショートカットと許可ルール可視化が追加</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
