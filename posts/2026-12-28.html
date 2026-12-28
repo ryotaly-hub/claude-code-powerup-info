@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ユーザー設定の優先順位変更と、スケジュールタスクの失敗通知追加｜Claude code の PowerUP info</title>
+<meta name="description" content="v2.1.352〜v2.1.354の変更から、設定の優先順位やクラウド運用まわりで見落としやすいものを5本選んだ。新モデルの話題が続いたぶん、こうした地味な変更ほど見逃されやすい。前号までと内容が重複しないよう選定している。">
+<meta property="og:title" content="ユーザー設定の優先順位変更と、スケジュールタスクの失敗通知追加｜Claude code の PowerUP info">
+<meta property="og:description" content="v2.1.352〜v2.1.354の変更から、設定の優先順位やクラウド運用まわりで見落としやすいものを5本選んだ。新モデルの話題が続いたぶん、こうした地味な変更ほど見逃されやすい。前号までと内容が重複しないよう選定している。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.100</p>
+      <div class="article__head">
+        <span class="chip">2026.12.28</span>
+        <h1>ユーザー設定の優先順位変更と、スケジュールタスクの失敗通知追加</h1>
+        <div class="article__date">2026年12月28日(月)公開 ／ VOL.100</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f6b52 0%,#57b894 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.100</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.28</div>
+      </div></div>
+      <p class="lead">v2.1.352〜v2.1.354の変更から、設定の優先順位やクラウド運用まわりで見落としやすいものを5本選んだ。新モデルの話題が続いたぶん、こうした地味な変更ほど見逃されやすい。前号までと内容が重複しないよう選定している。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">`disableAllHooks`等のユーザー設定が、プロジェクト設定より優先されるように</a></li><li><a href="#item-2">組織管理設定`pluginRedirects`で、プラグインを検証済みコピーへ誘導可能に</a></li><li><a href="#item-3">Claude Code on the webの環境セットアップで`with-network-secrets`が使えるように</a></li><li><a href="#item-4">Claude Code on the webのスケジュールタスク、失敗時にも通知されるように</a></li><li><a href="#item-5">Code ReviewがコンパイラレベルのエラーをPRコメントで指摘しなくなった</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">注意点</span>
+      <h2>`disableAllHooks`等のユーザー設定が、プロジェクト設定より優先されるように</h2>
+      <p>v2.1.353から、ユーザー設定（<code>~/.claude/settings.json</code>）の<code>disableAllHooks</code>・<code>disableSkillShellExecution</code>・<code>&quot;skipWebFetchPreflight&quot;: false</code>は、プロジェクトの<code>.claude/settings.json</code>より優先されるようになった。ただし<code>settings.local.json</code>には優先されない。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>フックやスキルのシェル実行を個人の判断で止めたい場合、プロジェクト側の設定に関わらずユーザー設定ファイルに書けば効く</li><li>チームでプロジェクト側のフック設定を徹底したい場合、メンバー個人のユーザー設定で上書きされていないか確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">エコシステム</span>
+      <h2>組織管理設定`pluginRedirects`で、プラグインを検証済みコピーへ誘導可能に</h2>
+      <p>v2.1.352から、managed settingsに<code>pluginRedirects</code>が追加された。組織は利用者を特定のプラグインから、組織が管理するマーケットプレイス内の検証済みコピーへ移行させられる。有効化状態や非シークレットのオプション値は引き継がれる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>組織でプラグインの配布元を統制したい場合、managed settingsに<code>pluginRedirects</code>を設定し、社内マーケットプレイスの検証済みプラグインへリダイレクトする</li><li>利用者側は、普段使っているプラグインの配布元が急に変わっていないか<code>/plugin list</code>で確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.352)</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">ワークフロー</span>
+      <h2>Claude Code on the webの環境セットアップで`with-network-secrets`が使えるように</h2>
+      <p>v2.1.353から、Claude Code on the webのクラウド環境セットアップスクリプトで、コマンドの前に<code>with-network-secrets</code>を付けると、環境に登録したネットワークシークレット（社内レジストリの認証情報など）を使って実行できるようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>社内のnpm・pipレジストリ認証が必要なセットアップコマンドには、先頭に<code>with-network-secrets</code>を付けて実行する</li><li>ネットワークシークレットを登録していない環境では、先に環境設定画面でシークレットを登録してから使う</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">ワークフロー</span>
+      <h2>Claude Code on the webのスケジュールタスク、失敗時にも通知されるように</h2>
+      <p>v2.1.353から、Claude Code on the webのスケジュールタスク（Routine）は、実行が始まった後に失敗した場合にも通知されるようになった（usage limitによる失敗は除く）。通知は、次にうまく動くまで基本的に1回だけ送られる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>毎朝自動実行するRoutineを運用している場合、失敗通知が来たらその場で原因を直し、次回成功するまで放置しない</li><li>通知は再発防止までの間は再送されない仕様のため、直したつもりで終わらせず次回の実行結果まで確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">Tips</span>
+      <h2>Code ReviewがコンパイラレベルのエラーをPRコメントで指摘しなくなった</h2>
+      <p>v2.1.353から、Claude Code Review（GitHub PRの自動レビュー機能）は、コンパイラや型チェッカーで検出できる類のエラーを指摘しなくなった。実行時に問題になるバグの指摘に絞られている。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>Code ReviewのPRコメントが減ったと感じても、lintや型チェックレベルの指摘は従来通りCIやエディタ側に任せる</li><li>コンパイル・型エラーはCode Reviewに頼らず、CIの型チェックで確実に拾えているか別途確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (v2.1.353)</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-27.html">MCPサーバー製スキルがGAに、Opus 4.1はBedrockも来月退役予定</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

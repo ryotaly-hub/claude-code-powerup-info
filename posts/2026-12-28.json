@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-28",
+  "headline": "ユーザー設定の優先順位変更と、スケジュールタスクの失敗通知追加",
+  "lead": "v2.1.352〜v2.1.354の変更から、設定の優先順位やクラウド運用まわりで見落としやすいものを5本選んだ。新モデルの話題が続いたぶん、こうした地味な変更ほど見逃されやすい。前号までと内容が重複しないよう選定している。",
+  "items": [
+    {
+      "category": "注意点",
+      "title": "`disableAllHooks`等のユーザー設定が、プロジェクト設定より優先されるように",
+      "body": "v2.1.353から、ユーザー設定（`~/.claude/settings.json`）の`disableAllHooks`・`disableSkillShellExecution`・`\"skipWebFetchPreflight\": false`は、プロジェクトの`.claude/settings.json`より優先されるようになった。ただし`settings.local.json`には優先されない。",
+      "howto": [
+        "フックやスキルのシェル実行を個人の判断で止めたい場合、プロジェクト側の設定に関わらずユーザー設定ファイルに書けば効く",
+        "チームでプロジェクト側のフック設定を徹底したい場合、メンバー個人のユーザー設定で上書きされていないか確認する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "組織管理設定`pluginRedirects`で、プラグインを検証済みコピーへ誘導可能に",
+      "body": "v2.1.352から、managed settingsに`pluginRedirects`が追加された。組織は利用者を特定のプラグインから、組織が管理するマーケットプレイス内の検証済みコピーへ移行させられる。有効化状態や非シークレットのオプション値は引き継がれる。",
+      "howto": [
+        "組織でプラグインの配布元を統制したい場合、managed settingsに`pluginRedirects`を設定し、社内マーケットプレイスの検証済みプラグインへリダイレクトする",
+        "利用者側は、普段使っているプラグインの配布元が急に変わっていないか`/plugin list`で確認する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.352)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "Claude Code on the webの環境セットアップで`with-network-secrets`が使えるように",
+      "body": "v2.1.353から、Claude Code on the webのクラウド環境セットアップスクリプトで、コマンドの前に`with-network-secrets`を付けると、環境に登録したネットワークシークレット（社内レジストリの認証情報など）を使って実行できるようになった。",
+      "howto": [
+        "社内のnpm・pipレジストリ認証が必要なセットアップコマンドには、先頭に`with-network-secrets`を付けて実行する",
+        "ネットワークシークレットを登録していない環境では、先に環境設定画面でシークレットを登録してから使う"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "Claude Code on the webのスケジュールタスク、失敗時にも通知されるように",
+      "body": "v2.1.353から、Claude Code on the webのスケジュールタスク（Routine）は、実行が始まった後に失敗した場合にも通知されるようになった（usage limitによる失敗は除く）。通知は、次にうまく動くまで基本的に1回だけ送られる。",
+      "howto": [
+        "毎朝自動実行するRoutineを運用している場合、失敗通知が来たらその場で原因を直し、次回成功するまで放置しない",
+        "通知は再発防止までの間は再送されない仕様のため、直したつもりで終わらせず次回の実行結果まで確認する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "Code ReviewがコンパイラレベルのエラーをPRコメントで指摘しなくなった",
+      "body": "v2.1.353から、Claude Code Review（GitHub PRの自動レビュー機能）は、コンパイラや型チェッカーで検出できる類のエラーを指摘しなくなった。実行時に問題になるバグの指摘に絞られている。",
+      "howto": [
+        "Code ReviewのPRコメントが減ったと感じても、lintや型チェックレベルの指摘は従来通りCIやエディタ側に任せる",
+        "コンパイル・型エラーはCode Reviewに頼らず、CIの型チェックで確実に拾えているか別途確認する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (v2.1.353)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
