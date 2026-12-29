@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Codeの既定モデルがOpus 5.6・Sonnet 5.6に更新｜Claude code の PowerUP info</title>
+<meta name="description" content="12月21日公開のVersion 2.1.354で、Claude Opus 5.6とSonnet 5.6がほとんどのプランの既定モデルになった。Sonnet 5.6では思考モードを無効化する設定が破壊的変更でエラーになる点に注意。ほかWindows版auto modeのrm判定改善やWeb検索モデル指定など、12月中旬以降の見落とし分もまとめた。">
+<meta property="og:title" content="Claude Codeの既定モデルがOpus 5.6・Sonnet 5.6に更新｜Claude code の PowerUP info">
+<meta property="og:description" content="12月21日公開のVersion 2.1.354で、Claude Opus 5.6とSonnet 5.6がほとんどのプランの既定モデルになった。Sonnet 5.6では思考モードを無効化する設定が破壊的変更でエラーになる点に注意。ほかWindows版auto modeのrm判定改善やWeb検索モデル指定など、12月中旬以降の見落とし分もまとめた。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.101</p>
+      <div class="article__head">
+        <span class="chip">2026.12.29</span>
+        <h1>Claude Codeの既定モデルがOpus 5.6・Sonnet 5.6に更新</h1>
+        <div class="article__date">2026年12月29日(火)公開 ／ VOL.101</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#4b2a7a 0%,#a35bd1 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.101</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.29</div>
+      </div></div>
+      <p class="lead">12月21日公開のVersion 2.1.354で、Claude Opus 5.6とSonnet 5.6がほとんどのプランの既定モデルになった。Sonnet 5.6では思考モードを無効化する設定が破壊的変更でエラーになる点に注意。ほかWindows版auto modeのrm判定改善やWeb検索モデル指定など、12月中旬以降の見落とし分もまとめた。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">Opus 5.6・Sonnet 5.6がClaude Codeの既定モデルに</a></li><li><a href="#item-2">Sonnet 5.6ではthinkingを無効化する設定がエラーになる</a></li><li><a href="#item-3">Windows Git Bashでの間接的なrmをauto modeがより正しく判定</a></li><li><a href="#item-4">CLAUDE_CODE_WEB_SEARCH_MODELでWeb検索に使うモデルを指定</a></li><li><a href="#item-5">claude -p --output-format jsonの出力にearlier_resultsが追加</a></li><li><a href="#item-6">Artifactツールのファイルサイズ上限が32MiBに引き上げ</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">新機能</span>
+      <h2>Opus 5.6・Sonnet 5.6がClaude Codeの既定モデルに</h2>
+      <p>12月21日公開のVersion 2.1.354で、Claude Opus 5.6とClaude Sonnet 5.6がほとんどのプランとプロバイダーでの既定モデルになった。料金は百万トークンあたりOpus 5.6が入力$4・出力$20、Sonnet 5.6が入力$2・出力$10で、いずれもコンテキストウィンドウは1Mトークン。これまでOpus 5.5・Sonnet 5.5を選んでいた設定は自動的に5.6へ切り替わり、エフォートレベルの既定値も5.6ではmediumから始まるようになった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>旧モデルを使い続けたい場合は環境変数<code>ANTHROPIC_DEFAULT_OPUS_MODEL</code>・<code>ANTHROPIC_DEFAULT_SONNET_MODEL</code>で明示的に指定する</li><li><code>/model</code>で現在どちらのモデルが選ばれているか確認する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Claude Opus 5.6 and Claude Sonnet 5.6 - Anthropic</a></li><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog - Claude Code</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">注意点</span>
+      <h2>Sonnet 5.6ではthinkingを無効化する設定がエラーになる</h2>
+      <p>Sonnet 5.6では、環境変数<code>CLAUDE_CODE_EXTRA_BODY</code>でthinkingを<code>disabled</code>または<code>between_tools</code>に設定しているとエラーで止まるようになった（Version 2.1.354、12月21日）。Sonnet 5.6は既定で適応的思考を前提とした設計になっており、これらの値はもうサポートされないという破壊的変更である。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>CLAUDE_CODE_EXTRA_BODY</code>でthinkingを制御している場合、Sonnet 5.6に切り替える前に該当の値を見直すか外しておく</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog - Claude Code</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">ワークフロー</span>
+      <h2>Windows Git Bashでの間接的なrmをauto modeがより正しく判定</h2>
+      <p>auto modeがWindowsのGit Bash上で、<code>cd out &amp;&amp; rm -rf *</code>のように削除対象がコマンド上に直接書かれていない<code>rm</code>についても、無条件に確認を求めたり拒否したりせず、より適切に判定できるようになった（Version 2.1.358、12月24日）。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>Windows環境でauto modeを使っている場合、こうした間接的な<code>rm</code>コマンドでも従来より確認が省かれる場面が増える点を把握しておく</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog - Claude Code</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">Tips</span>
+      <h2>CLAUDE_CODE_WEB_SEARCH_MODELでWeb検索に使うモデルを指定</h2>
+      <p>Claude CodeのWebSearchツールが内部で呼び出すモデルを、環境変数<code>CLAUDE_CODE_WEB_SEARCH_MODEL</code>で指定できるようになった（Version 2.1.349、12月16日）。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>検索結果の要約精度やコストを調整したいとき、この環境変数で使用モデルを指定する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog - Claude Code</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">Tips</span>
+      <h2>claude -p --output-format jsonの出力にearlier_resultsが追加</h2>
+      <p><code>claude -p</code>をJSON出力モードで使う際、途中経過の結果を<code>earlier_results</code>フィールドで受け取れるようになった（Version 2.1.353、12月18日）。CI連携やスクリプトから進行状況を追う用途に使える。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>スクリプトから<code>claude -p --output-format json</code>を呼ぶ処理で、最終結果だけでなく<code>earlier_results</code>も解析して進捗表示に使う</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog - Claude Code</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">エコシステム</span>
+      <h2>Artifactツールのファイルサイズ上限が32MiBに引き上げ</h2>
+      <p>Artifactツールで扱えるファイルサイズの上限が23MiBから32MiBに引き上げられた（Version 2.1.352、12月17日）。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>大きめの画像やデータファイルをartifactとして公開する際、従来より余裕を持って扱えるようになった</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog - Claude Code</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-28.html">ユーザー設定の優先順位変更と、スケジュールタスクの失敗通知追加</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
