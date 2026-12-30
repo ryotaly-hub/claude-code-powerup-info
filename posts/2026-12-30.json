@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-30",
+  "headline": "autoモードに個別許可ショートカット追加、/code-reviewは軽微指摘を既定非表示に",
+  "lead": "いずれもバージョン2.1.347〜2.1.354（12月14日〜21日）で入った変更。先週号までで既定モデルのOpus 5.6・Sonnet 5.6への切り替えは触れたが、今日はその付随設定と、auto モード・/code-review まわりの見落とし分をまとめる。",
+  "items": [
+    {
+      "category": "ワークフロー",
+      "title": "autoモードがブロックした操作を、その場でctrl+x y / ctrl+x oで許可できるように",
+      "body": "auto モードがコマンドやサイトアクセスをブロックしてClaudeが止まったとき、許可を求めるプロンプトが表示されるようになった。ターミナルのコマンドであれば、そのプロンプト上で`ctrl+x y`を押すと「常に許可」、`ctrl+x o`を押すと「今回だけ許可」として処理を続けられる。",
+      "howto": [
+        "auto モードでコマンドがブロックされて停止したら、メニューを辿らずctrl+x yかctrl+x oで即座に再開できる",
+        "頻繁に止まる定型コマンドはctrl+x yで常時許可にして、以降の停止を減らす"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (2.1.347)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "/code-reviewが軽微な指摘・既存バグの指摘を既定で隠すように",
+      "body": "ターミナルとクラウド両方の`/code-review`で、Opus 5.5およびFableのmax未満のエフォートで動かした場合、見落としがちなバグを優先して拾い、軽微な指摘（nit）や変更前から存在する既存バグの指摘は既定で非表示になった。レビュー結果が「静かすぎる」と感じたら設定を疑う。",
+      "howto": [
+        "軽微な指摘も見たい場合は`/code-review --include-nits`を付ける",
+        "変更前から存在するバグも含めて見たい場合は`/code-review --include-pre-existing`を付ける"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (2.1.348)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "UserPromptSubmitフックがattachmentsを受け取れるように",
+      "body": "`UserPromptSubmit`フックの入力に`attachments`フィールドが追加され、プロンプトと一緒に送った画像やドキュメントの情報を取得できるようになった。画像には個別のファイルパスが付く。",
+      "howto": [
+        "画像添付をトリガーにするフックを書くなら、`attachments`の有無とファイルパスで分岐させる",
+        "既存のUserPromptSubmitフックがinput全体をそのままログ出力している場合、新フィールドが増える点に注意する"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (2.1.348)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "新機能",
+      "title": "sandbox.filesystem.askで、サンドボックスに開かせたくないパスを個別確認制にできる",
+      "body": "設定キー`sandbox.filesystem.ask`を使うと、サンドボックス化されたコマンドがそのパスを開こうとするたびにプロンプトで許可を求めるようにできる。常時拒否ではなく「毎回確認」の中間的な制御が設定ファイルから可能になった。",
+      "howto": [
+        "`.claude/settings.json`の`sandbox.filesystem.ask`に、確認を挟みたいパスを列挙する",
+        "秘密鍵や本番設定など、deny一択にはしたくないが毎回気づきたいパスに使う"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "Opus 5.6・Sonnet 5.6はeffortがmediumから開始、旧モデルの設定は引き継がれない",
+      "body": "Opus 5.6・Sonnet 5.6ではエフォートレベルがmediumから始まる仕様になった。Opus 5.5・Sonnet 5.5で`/effort`や`/autocompact`で調整していた設定は、モデル更新後には引き継がれない。",
+      "howto": [
+        "更新後にレビューが雑になった・遅くなったと感じたら、まず`/effort`で現在のレベルを確認する",
+        "auto-compactのタイミングを調整していたなら`/autocompact`も合わせて設定し直す"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}

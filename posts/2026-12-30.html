@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>autoモードに個別許可ショートカット追加、/code-reviewは軽微指摘を既定非表示に｜Claude code の PowerUP info</title>
+<meta name="description" content="いずれもバージョン2.1.347〜2.1.354（12月14日〜21日）で入った変更。先週号までで既定モデルのOpus 5.6・Sonnet 5.6への切り替えは触れたが、今日はその付随設定と、auto モード・/code-review まわりの見落とし分をまとめる。">
+<meta property="og:title" content="autoモードに個別許可ショートカット追加、/code-reviewは軽微指摘を既定非表示に｜Claude code の PowerUP info">
+<meta property="og:description" content="いずれもバージョン2.1.347〜2.1.354（12月14日〜21日）で入った変更。先週号までで既定モデルのOpus 5.6・Sonnet 5.6への切り替えは触れたが、今日はその付随設定と、auto モード・/code-review まわりの見落とし分をまとめる。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.102</p>
+      <div class="article__head">
+        <span class="chip">2026.12.30</span>
+        <h1>autoモードに個別許可ショートカット追加、/code-reviewは軽微指摘を既定非表示に</h1>
+        <div class="article__date">2026年12月30日(水)公開 ／ VOL.102</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#c2410c 0%,#f0a02b 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.102</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.30</div>
+      </div></div>
+      <p class="lead">いずれもバージョン2.1.347〜2.1.354（12月14日〜21日）で入った変更。先週号までで既定モデルのOpus 5.6・Sonnet 5.6への切り替えは触れたが、今日はその付随設定と、auto モード・/code-review まわりの見落とし分をまとめる。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">autoモードがブロックした操作を、その場でctrl+x y / ctrl+x oで許可できるように</a></li><li><a href="#item-2">/code-reviewが軽微な指摘・既存バグの指摘を既定で隠すように</a></li><li><a href="#item-3">UserPromptSubmitフックがattachmentsを受け取れるように</a></li><li><a href="#item-4">sandbox.filesystem.askで、サンドボックスに開かせたくないパスを個別確認制にできる</a></li><li><a href="#item-5">Opus 5.6・Sonnet 5.6はeffortがmediumから開始、旧モデルの設定は引き継がれない</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">ワークフロー</span>
+      <h2>autoモードがブロックした操作を、その場でctrl+x y / ctrl+x oで許可できるように</h2>
+      <p>auto モードがコマンドやサイトアクセスをブロックしてClaudeが止まったとき、許可を求めるプロンプトが表示されるようになった。ターミナルのコマンドであれば、そのプロンプト上で<code>ctrl+x y</code>を押すと「常に許可」、<code>ctrl+x o</code>を押すと「今回だけ許可」として処理を続けられる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>auto モードでコマンドがブロックされて停止したら、メニューを辿らずctrl+x yかctrl+x oで即座に再開できる</li><li>頻繁に止まる定型コマンドはctrl+x yで常時許可にして、以降の停止を減らす</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.347)</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">注意点</span>
+      <h2>/code-reviewが軽微な指摘・既存バグの指摘を既定で隠すように</h2>
+      <p>ターミナルとクラウド両方の<code>/code-review</code>で、Opus 5.5およびFableのmax未満のエフォートで動かした場合、見落としがちなバグを優先して拾い、軽微な指摘（nit）や変更前から存在する既存バグの指摘は既定で非表示になった。レビュー結果が「静かすぎる」と感じたら設定を疑う。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>軽微な指摘も見たい場合は<code>/code-review --include-nits</code>を付ける</li><li>変更前から存在するバグも含めて見たい場合は<code>/code-review --include-pre-existing</code>を付ける</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.348)</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">Tips</span>
+      <h2>UserPromptSubmitフックがattachmentsを受け取れるように</h2>
+      <p><code>UserPromptSubmit</code>フックの入力に<code>attachments</code>フィールドが追加され、プロンプトと一緒に送った画像やドキュメントの情報を取得できるようになった。画像には個別のファイルパスが付く。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>画像添付をトリガーにするフックを書くなら、<code>attachments</code>の有無とファイルパスで分岐させる</li><li>既存のUserPromptSubmitフックがinput全体をそのままログ出力している場合、新フィールドが増える点に注意する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.348)</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">新機能</span>
+      <h2>sandbox.filesystem.askで、サンドボックスに開かせたくないパスを個別確認制にできる</h2>
+      <p>設定キー<code>sandbox.filesystem.ask</code>を使うと、サンドボックス化されたコマンドがそのパスを開こうとするたびにプロンプトで許可を求めるようにできる。常時拒否ではなく「毎回確認」の中間的な制御が設定ファイルから可能になった。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>.claude/settings.json</code>の<code>sandbox.filesystem.ask</code>に、確認を挟みたいパスを列挙する</li><li>秘密鍵や本番設定など、deny一択にはしたくないが毎回気づきたいパスに使う</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">注意点</span>
+      <h2>Opus 5.6・Sonnet 5.6はeffortがmediumから開始、旧モデルの設定は引き継がれない</h2>
+      <p>Opus 5.6・Sonnet 5.6ではエフォートレベルがmediumから始まる仕様になった。Opus 5.5・Sonnet 5.5で<code>/effort</code>や<code>/autocompact</code>で調整していた設定は、モデル更新後には引き継がれない。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>更新後にレビューが雑になった・遅くなったと感じたら、まず<code>/effort</code>で現在のレベルを確認する</li><li>auto-compactのタイミングを調整していたなら<code>/autocompact</code>も合わせて設定し直す</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.354)</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-29.html">Claude Codeの既定モデルがOpus 5.6・Sonnet 5.6に更新</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
