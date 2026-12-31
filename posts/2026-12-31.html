@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bash許可ルール、xargs経由のコマンドをカバーしなくなる破壊的変更｜Claude code の PowerUP info</title>
+<meta name="description" content="バージョン2.1.347〜2.1.353（12月14日〜18日）で入った変更のうち、先週までの号で見落としていた分をまとめる。許可ルールやMEMORY.mdの挙動に関わる変更は見落とすと手戻りが大きいので優先した。">
+<meta property="og:title" content="Bash許可ルール、xargs経由のコマンドをカバーしなくなる破壊的変更｜Claude code の PowerUP info">
+<meta property="og:description" content="バージョン2.1.347〜2.1.353（12月14日〜18日）で入った変更のうち、先週までの号で見落としていた分をまとめる。許可ルールやMEMORY.mdの挙動に関わる変更は見落とすと手戻りが大きいので優先した。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.103</p>
+      <div class="article__head">
+        <span class="chip">2026.12.31</span>
+        <h1>Bash許可ルール、xargs経由のコマンドをカバーしなくなる破壊的変更</h1>
+        <div class="article__date">2026年12月31日(木)公開 ／ VOL.103</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f172a 0%,#475569 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.103</div>
+        <div class="thumb__date" style="font-size:38px">2026.12.31</div>
+      </div></div>
+      <p class="lead">バージョン2.1.347〜2.1.353（12月14日〜18日）で入った変更のうち、先週までの号で見落としていた分をまとめる。許可ルールやMEMORY.mdの挙動に関わる変更は見落とすと手戻りが大きいので優先した。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">`Bash(rm *)`等の許可ルールが、xargs経由で起動したコマンドを対象外に</a></li><li><a href="#item-2">MEMORY.mdは「厳守すべき指示」として提示されなくなった</a></li><li><a href="#item-3">autoモードが設定のブロックルールを先に見せるようになり、拒否に当たりにくく</a></li><li><a href="#item-4">MCPサーバーからのイベント購読がベータで追加（Pro/Max/Ultra）</a></li><li><a href="#item-5">セッション内の同時サブエージェント数、既定上限が20→64に</a></li><li><a href="#item-6">`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`で`~/.claude.json`破損時に自動復旧</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">注意点</span>
+      <h2>`Bash(rm *)`等の許可ルールが、xargs経由で起動したコマンドを対象外に</h2>
+      <p>2.1.347（12月14日）の破壊的変更。<code>Bash(rm *)</code>や<code>Bash(sed *)</code>のような許可ルールを設定していても、そのコマンドが<code>xargs</code>から呼ばれた場合はルールの対象外になった。対話セッションでは確認を求められ、<code>claude -p</code>では拒否される。</p>
+      <p>これまで<code>find ... | xargs rm</code>のようなパイプラインがノータイムで通っていた環境では、同じコマンドが突然止まるようになる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>CIやスクリプトで<code>xargs</code>経由のrm・sed等を<code>claude -p</code>から呼んでいる場合、更新後に落ちていないか確認する</li><li>xargs越しでも許可したい操作は、呼び出し側コマンドをxargsを使わない書き方に変えるか、確認プロンプトを許容する運用に切り替える</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.347)</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">注意点</span>
+      <h2>MEMORY.mdは「厳守すべき指示」として提示されなくなった</h2>
+      <p>2.1.348（12月15日）の変更。これまでauto memoryが書き出す<code>MEMORY.md</code>は、Claudeに対して必ず従うべき指示として提示されていたが、この扱いが外れた。絶対に守らせたいルールは<code>CLAUDE.md</code>に書く必要がある。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>MEMORY.md</code>に「必ず〜すること」「絶対に〜しない」のような強制力を期待する文言を書いていた場合は、該当部分を<code>CLAUDE.md</code>に移す</li><li>好みや作業履歴程度の緩い記録は、従来通り<code>MEMORY.md</code>に残してよい</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.348)</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">ワークフロー</span>
+      <h2>autoモードが設定のブロックルールを先に見せるようになり、拒否に当たりにくく</h2>
+      <p>2.1.353（12月18日）の変更。<code>permissions.deny</code>・<code>autoMode.soft_deny</code>・<code>autoMode.hard_deny</code>に書いたブロックルールを、実行前にClaude自身が認識するようになった。プロバイダを問わず有効。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>設定済みのdeny/hard_denyルールに引っかかって止まる→別の方法を試す、という往復がauto モードでは減る</li><li>Bedrock・Vertex等のサードパーティプロバイダでauto モードを使っている場合も同じ恩恵がある</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.353)</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">新機能</span>
+      <h2>MCPサーバーからのイベント購読がベータで追加（Pro/Max/Ultra）</h2>
+      <p>2.1.349（12月16日）の変更。対応するMCPサーバー側のイベントをセッションに流し込み、Claudeがそれに反応できるようになった。オプトインのベータ機能。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>対応MCPサーバーを使っている場合、<code>/mcp</code>まわりの設定からオプトインできるか確認する</li><li>影響範囲が読みにくい機能なので、まずは重要度の低いプロジェクトで試す</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.349)</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">Tips</span>
+      <h2>セッション内の同時サブエージェント数、既定上限が20→64に</h2>
+      <p>2.1.349（12月16日）の変更。1セッションで同時に走らせられるサブエージェント数の既定上限が20から64に引き上げられた（メモリ4GB以下の環境では32）。<code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code>で別の値に変更できる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>並列サブエージェントを多用するワークフローやdynamic workflowsは、設定変更なしでより多く同時実行できるようになる</li><li>メモリが少ない環境で詰まる・落ちる場合は<code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code>で上限を下げる</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.349)</a></li></ul>
+    </section>
+    <section class="item" id="item-6">
+      <span class="chip">エコシステム</span>
+      <h2>`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`で`~/.claude.json`破損時に自動復旧</h2>
+      <p>2.1.348（12月15日）の変更。この環境変数を設定しておくと、<code>claude -p</code>実行時に<code>~/.claude.json</code>が壊れていても、直近の正常なバックアップから自動的に復旧し、終了せず動き続ける。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>CI等で<code>claude -p</code>を自動実行していて、設定ファイル破損による起動失敗を避けたい場合はこの環境変数を立てておく</li><li>通常のインタラクティブ利用では設定しなくても問題ない</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.348)</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-30.html">autoモードに個別許可ショートカット追加、/code-reviewは軽微指摘を既定非表示に</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
