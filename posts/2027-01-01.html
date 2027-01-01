@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLAUDE_CONFIG_DIR使用時に~/.claude停止、MEMORY.mdに200行上限｜Claude code の PowerUP info</title>
+<meta name="description" content="バージョン2.1.347〜2.1.354（12月14日〜21日）の変更から、設定ファイル・メモリ周りで見落としやすい分をまとめる。年末年始の更新は少なく、2.1.358（12月24日）以降の新着はまだない。">
+<meta property="og:title" content="CLAUDE_CONFIG_DIR使用時に~/.claude停止、MEMORY.mdに200行上限｜Claude code の PowerUP info">
+<meta property="og:description" content="バージョン2.1.347〜2.1.354（12月14日〜21日）の変更から、設定ファイル・メモリ周りで見落としやすい分をまとめる。年末年始の更新は少なく、2.1.358（12月24日）以降の新着はまだない。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.104</p>
+      <div class="article__head">
+        <span class="chip">2027.01.01</span>
+        <h1>CLAUDE_CONFIG_DIR使用時に~/.claude停止、MEMORY.mdに200行上限</h1>
+        <div class="article__date">2027年1月1日(金)公開 ／ VOL.104</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#1b3a7a 0%,#0c9bd6 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.104</div>
+        <div class="thumb__date" style="font-size:38px">2027.01.01</div>
+      </div></div>
+      <p class="lead">バージョン2.1.347〜2.1.354（12月14日〜21日）の変更から、設定ファイル・メモリ周りで見落としやすい分をまとめる。年末年始の更新は少なく、2.1.358（12月24日）以降の新着はまだない。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">`CLAUDE_CONFIG_DIR`を設定していると`~/.claude`の指示が読み込まれなくなる</a></li><li><a href="#item-2">`MEMORY.md`が200行または25KBを超えると起動時に警告が出るように</a></li><li><a href="#item-3">`/remote-control &lt;message&gt;`でリモートコントロールをオンにしつつメッセージ送信</a></li><li><a href="#item-4">`Shift+Up`/`Shift+Down`でエフォートレベルを直接変更できるように</a></li><li><a href="#item-5">Google CloudでOpus 5.6のfast modeが利用可能に（価格は2倍）</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">注意点</span>
+      <h2>`CLAUDE_CONFIG_DIR`を設定していると`~/.claude`の指示が読み込まれなくなる</h2>
+      <p>2.1.347（12月14日）の破壊的変更。<code>CLAUDE_CONFIG_DIR</code>環境変数を設定すると、これまで読み込まれていた<code>~/.claude</code>配下の指示ファイルが読み込まれなくなった。2.1.349（12月16日）では、これによって<code>~/.claude/CLAUDE.md</code>が読み込まれなくなった場合に一度だけ通知が出るようになっている。</p>
+      <p>元の内容を維持したい場合は、<code>CLAUDE_CONFIG_DIR</code>側の<code>CLAUDE.md</code>に<code>@~/.claude/CLAUDE.md</code>を追記し、<code>rules</code>ディレクトリも<code>~/.claude/rules</code>にリンクし直す必要がある。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>CLAUDE_CONFIG_DIR</code>を使っている環境では、更新後に一度通知が出ていないか<code>claude</code>起動時のログを確認する</li><li><code>~/.claude/CLAUDE.md</code>や<code>~/.claude/rules</code>の内容を引き続き使いたい場合は、新しい設定ディレクトリの<code>CLAUDE.md</code>から<code>@~/.claude/CLAUDE.md</code>で読み込むよう書き換える</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.347 / 2.1.349)</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">注意点</span>
+      <h2>`MEMORY.md`が200行または25KBを超えると起動時に警告が出るように</h2>
+      <p>2.1.354（12月21日）の変更。auto memory機能が書き出す<code>MEMORY.md</code>が読み込み上限（200行または25KB）を超えている場合、起動時に警告が表示され、<code>/status</code>にも行数・サイズの状況が表示されるようになった。上限を超えた分は実際には読み込まれないため、気づかないまま指示が反映されていない状態になりうる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>起動時の警告や<code>/status</code>の表示で<code>MEMORY.md</code>が上限超過になっていないか確認する</li><li>超過している場合は、古くなった項目や重複している指示を<code>MEMORY.md</code>から削除して行数・サイズを減らす</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">ワークフロー</span>
+      <h2>`/remote-control &lt;message&gt;`でリモートコントロールをオンにしつつメッセージ送信</h2>
+      <p>2.1.347（12月14日）の変更。<code>/remote-control &lt;message&gt;</code>を実行すると、リモートコントロールがオフだった場合でも自動的にオンになり、続けてそのメッセージがClaudeに送られる。セッションに名前を付けたい場合は別途<code>/rename</code>を使う。オフに戻すには<code>/remote-control off</code>でよい。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>外出先からスマホでセッションに指示を出したいとき、事前にオンにしておかなくても<code>/remote-control &lt;message&gt;</code>一発で送れる</li><li>用が済んだら<code>/remote-control off</code>でリモートコントロールを切る</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.347)</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">Tips</span>
+      <h2>`Shift+Up`/`Shift+Down`でエフォートレベルを直接変更できるように</h2>
+      <p>2.1.354（12月21日）の追加機能。クラウド上の最新モデルに限り、<code>Shift+Up</code>/<code>Shift+Down</code>（Apple Terminalでは<code>Ctrl+X</code>の後に<code>=</code>または<code>-</code>）でエフォートレベルを上下できるようになった。Claudeアプリのゲートウェイ経由や、テレメトリをオフにしたClaude API利用時には使えない。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>対応環境では、<code>/effort</code>でメニューを開かなくても<code>Shift+Up</code>/<code>Shift+Down</code>でその場でエフォートレベルを切り替えられる</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">エコシステム</span>
+      <h2>Google CloudでOpus 5.6のfast modeが利用可能に（価格は2倍）</h2>
+      <p>2.1.354（12月21日）の変更。Google CloudのAgent Platform（Vertex）と、Claude Models on Google Cloud（Anthropic管理）の両方で、Opus 5.6のfast modeが使えるようになった。ターミナルの<code>/fast</code>は、Agent Platform上では実行可能な場合にOpus 5.6へ切り替わる。<code>--settings</code>の<code>&quot;fastMode&quot;: true</code>も、これまでOpus 5.5では無視されていたがOpus 5.6では有効になり、通常の2倍の価格で動く。対象は<code>global</code>・<code>us</code>・<code>eu</code>リージョンで、<code>-p</code>実行時には通知が出ない点に注意。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>Google Cloud上でOpus 5.6を使っている場合、ターミナルで<code>/fast</code>を試すか、<code>--settings</code>に<code>&quot;fastMode&quot;: true</code>を指定すると速度を優先できる（課金は2倍になる）</li><li><code>-p</code>で自動実行しているパイプラインでは通知が出ないため、fast modeが有効になっていないか設定側で把握しておく</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.354)</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2026-12-31.html">Bash許可ルール、xargs経由のコマンドをカバーしなくなる破壊的変更</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

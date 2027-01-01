@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-01",
+  "headline": "CLAUDE_CONFIG_DIR使用時に~/.claude停止、MEMORY.mdに200行上限",
+  "lead": "バージョン2.1.347〜2.1.354（12月14日〜21日）の変更から、設定ファイル・メモリ周りで見落としやすい分をまとめる。年末年始の更新は少なく、2.1.358（12月24日）以降の新着はまだない。",
+  "items": [
+    {
+      "category": "注意点",
+      "title": "`CLAUDE_CONFIG_DIR`を設定していると`~/.claude`の指示が読み込まれなくなる",
+      "body": "2.1.347（12月14日）の破壊的変更。`CLAUDE_CONFIG_DIR`環境変数を設定すると、これまで読み込まれていた`~/.claude`配下の指示ファイルが読み込まれなくなった。2.1.349（12月16日）では、これによって`~/.claude/CLAUDE.md`が読み込まれなくなった場合に一度だけ通知が出るようになっている。\n\n元の内容を維持したい場合は、`CLAUDE_CONFIG_DIR`側の`CLAUDE.md`に`@~/.claude/CLAUDE.md`を追記し、`rules`ディレクトリも`~/.claude/rules`にリンクし直す必要がある。",
+      "howto": [
+        "`CLAUDE_CONFIG_DIR`を使っている環境では、更新後に一度通知が出ていないか`claude`起動時のログを確認する",
+        "`~/.claude/CLAUDE.md`や`~/.claude/rules`の内容を引き続き使いたい場合は、新しい設定ディレクトリの`CLAUDE.md`から`@~/.claude/CLAUDE.md`で読み込むよう書き換える"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (2.1.347 / 2.1.349)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "注意点",
+      "title": "`MEMORY.md`が200行または25KBを超えると起動時に警告が出るように",
+      "body": "2.1.354（12月21日）の変更。auto memory機能が書き出す`MEMORY.md`が読み込み上限（200行または25KB）を超えている場合、起動時に警告が表示され、`/status`にも行数・サイズの状況が表示されるようになった。上限を超えた分は実際には読み込まれないため、気づかないまま指示が反映されていない状態になりうる。",
+      "howto": [
+        "起動時の警告や`/status`の表示で`MEMORY.md`が上限超過になっていないか確認する",
+        "超過している場合は、古くなった項目や重複している指示を`MEMORY.md`から削除して行数・サイズを減らす"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "ワークフロー",
+      "title": "`/remote-control <message>`でリモートコントロールをオンにしつつメッセージ送信",
+      "body": "2.1.347（12月14日）の変更。`/remote-control <message>`を実行すると、リモートコントロールがオフだった場合でも自動的にオンになり、続けてそのメッセージがClaudeに送られる。セッションに名前を付けたい場合は別途`/rename`を使う。オフに戻すには`/remote-control off`でよい。",
+      "howto": [
+        "外出先からスマホでセッションに指示を出したいとき、事前にオンにしておかなくても`/remote-control <message>`一発で送れる",
+        "用が済んだら`/remote-control off`でリモートコントロールを切る"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (2.1.347)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "Tips",
+      "title": "`Shift+Up`/`Shift+Down`でエフォートレベルを直接変更できるように",
+      "body": "2.1.354（12月21日）の追加機能。クラウド上の最新モデルに限り、`Shift+Up`/`Shift+Down`（Apple Terminalでは`Ctrl+X`の後に`=`または`-`）でエフォートレベルを上下できるようになった。Claudeアプリのゲートウェイ経由や、テレメトリをオフにしたClaude API利用時には使えない。",
+      "howto": [
+        "対応環境では、`/effort`でメニューを開かなくても`Shift+Up`/`Shift+Down`でその場でエフォートレベルを切り替えられる"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    },
+    {
+      "category": "エコシステム",
+      "title": "Google CloudでOpus 5.6のfast modeが利用可能に（価格は2倍）",
+      "body": "2.1.354（12月21日）の変更。Google CloudのAgent Platform（Vertex）と、Claude Models on Google Cloud（Anthropic管理）の両方で、Opus 5.6のfast modeが使えるようになった。ターミナルの`/fast`は、Agent Platform上では実行可能な場合にOpus 5.6へ切り替わる。`--settings`の`\"fastMode\": true`も、これまでOpus 5.5では無視されていたがOpus 5.6では有効になり、通常の2倍の価格で動く。対象は`global`・`us`・`eu`リージョンで、`-p`実行時には通知が出ない点に注意。",
+      "howto": [
+        "Google Cloud上でOpus 5.6を使っている場合、ターミナルで`/fast`を試すか、`--settings`に`\"fastMode\": true`を指定すると速度を優先できる（課金は2倍になる）",
+        "`-p`で自動実行しているパイプラインでは通知が出ないため、fast modeが有効になっていないか設定側で把握しておく"
+      ],
+      "links": [
+        { "label": "Claude Code Changelog (2.1.354)", "url": "https://code.claude.com/docs/en/changelog" }
+      ]
+    }
+  ]
+}
