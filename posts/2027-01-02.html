@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>コネクタへのローカルファイル送信が追加、mcp_toolフックは失敗時に自動リトライへ変更｜Claude code の PowerUP info</title>
+<meta name="description" content="Version 2.1.354（12月21日）はOpus 5.6・Sonnet 5.6の既定化など大型リリースで、先週までの号でモデル切り替えやMEMORY.mdまわりは取り上げた。今日は同バージョンに含まれていた、コネクタ連携・フック・プラグインまわりの見落とし分をまとめる。">
+<meta property="og:title" content="コネクタへのローカルファイル送信が追加、mcp_toolフックは失敗時に自動リトライへ変更｜Claude code の PowerUP info">
+<meta property="og:description" content="Version 2.1.354（12月21日）はOpus 5.6・Sonnet 5.6の既定化など大型リリースで、先週までの号でモデル切り替えやMEMORY.mdまわりは取り上げた。今日は同バージョンに含まれていた、コネクタ連携・フック・プラグインまわりの見落とし分をまとめる。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23e6002d'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="logo" href="../index.html">
+      <span class="logo__mark">P</span>
+      <span class="logo__text">Claude code の <em>PowerUP</em> info</span>
+    </a>
+    <form class="search" role="search" data-base="../" onsubmit="return false">
+      <button class="search__toggle" type="button" aria-label="記事を検索" aria-expanded="false"></button>
+      <input class="search__input" type="search" placeholder="記事をキーワード検索" aria-label="記事をキーワード検索" autocomplete="off">
+      <div class="search__results" hidden></div>
+    </form>
+    <span class="site-header__tag">DAILY 9:00 JST</span>
+  </div>
+</header>
+
+  <div class="wrap">
+    <article class="article">
+      <p class="breadcrumb"><a href="../index.html">Claude code の PowerUP info</a> ／ VOL.105</p>
+      <div class="article__head">
+        <span class="chip">2027.01.02</span>
+        <h1>コネクタへのローカルファイル送信が追加、mcp_toolフックは失敗時に自動リトライへ変更</h1>
+        <div class="article__date">2027年1月2日(土)公開 ／ VOL.105</div>
+      </div>
+      <div class="article__hero"><div class="thumb" style="background:linear-gradient(135deg,#0f6b52 0%,#57b894 100%)">
+        <div class="thumb__deco"></div>
+        <div class="thumb__issue">POWERUP INFO / VOL.105</div>
+        <div class="thumb__date" style="font-size:38px">2027.01.02</div>
+      </div></div>
+      <p class="lead">Version 2.1.354（12月21日）はOpus 5.6・Sonnet 5.6の既定化など大型リリースで、先週までの号でモデル切り替えやMEMORY.mdまわりは取り上げた。今日は同バージョンに含まれていた、コネクタ連携・フック・プラグインまわりの見落とし分をまとめる。</p>
+      <nav class="toc">
+      <h2>この号の内容</h2>
+      <ol><li><a href="#item-1">ターミナル・VS Code・デスクトップアプリからコネクタにローカルファイルを送れるように</a></li><li><a href="#item-2">mcp_toolフックが失敗時にブロックではなく自動リトライするように</a></li><li><a href="#item-3">他の場所で開いたままの会話をresumeすると通知が出るように</a></li><li><a href="#item-4">フルスクリーンの幅広テーブル・コードブロックがマウスで横スクロールできるように</a></li><li><a href="#item-5">npm経由でインストールするプラグインにnpm 7以上が必須に</a></li></ol>
+    </nav>
+    <section class="item" id="item-1">
+      <span class="chip">新機能</span>
+      <h2>ターミナル・VS Code・デスクトップアプリからコネクタにローカルファイルを送れるように</h2>
+      <p>2.1.354の追加機能。対応するコネクタに対し、ターミナル・VS Code拡張・デスクトップアプリからローカルファイルを送信できるようになった（<code>claude -p</code>は対象外）。TeamおよびEnterpriseプランでは、管理者が先に「File transfers」を有効にする必要がある。</p>
+      <p>合わせて、コネクタ側から提供されたファイルを保存する機能も追加された。保存先は<code>~/.claude/projects</code>配下の<code>connector-downloads</code>。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>対応コネクタ経由で画像やドキュメントをClaudeに渡したい場合、ターミナル・VS Code・デスクトップアプリから直接ファイルを送る</li><li>Team/Enterpriseでこの機能が使えない場合は、管理者に「File transfers」設定の有効化を依頼する</li><li>コネクタがファイルを返してきた場合は<code>~/.claude/projects</code>内の<code>connector-downloads</code>を探す</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-2">
+      <span class="chip">注意点</span>
+      <h2>mcp_toolフックが失敗時にブロックではなく自動リトライするように</h2>
+      <p>2.1.354の変更。<code>mcp_tool</code>フックが失敗した場合、これまではそこで処理をブロックしていたが、自動的にリトライするようになった。このためフックが2回実行される可能性がある。フック内で副作用のある処理（外部APIの呼び出しなど）をしている場合、二重実行に注意が必要になった。リトライ後も失敗したら止めたい場合は、フック設定で<code>&quot;onFailure&quot;: &quot;block&quot;</code>を指定する。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li><code>mcp_tool</code>フックの処理に副作用があるなら、同じ入力で2回走っても安全になるよう冪等にしておく</li><li>リトライさせず失敗時に確実に止めたい場合は、そのフックの設定に<code>&quot;onFailure&quot;: &quot;block&quot;</code>を追加する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-3">
+      <span class="chip">ワークフロー</span>
+      <h2>他の場所で開いたままの会話をresumeすると通知が出るように</h2>
+      <p>2.1.354の変更。ある会話がすでに別のセッションで開かれたままになっている状態で<code>/resume</code>すると、その旨の通知が表示されるようになった。2つのセッションは互いの作業を見られないため、同じ会話を気づかずに並行して進めてしまう事故を避けやすくなる。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>複数端末やウィンドウで同じプロジェクトを触っている場合、<code>/resume</code>時にこの通知が出たら、どちらかのセッションを閉じてから作業を続ける</li><li>通知が出た状態で両方を進めると、片方の変更がもう片方に反映されないまま進む点に注意する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-4">
+      <span class="chip">Tips</span>
+      <h2>フルスクリーンの幅広テーブル・コードブロックがマウスで横スクロールできるように</h2>
+      <p>2.1.354の追加機能。フルスクリーンレンダリング時、幅の広いテーブルやコードブロックをマウスのホイールで横方向にスクロールできるようになった。従来通り折り返し表示に戻したい場合は、環境変数<code>CLAUDE_CODE_HORIZONTAL_SCROLL=0</code>を設定する。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>幅広のコードブロックや表が途中で見切れて読みにくいときは、マウスホイールの横スクロールでそのまま読み進められる</li><li>折り返し表示のほうが見やすい場合は<code>CLAUDE_CODE_HORIZONTAL_SCROLL=0</code>を設定して元の挙動に戻す</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.354)</a></li></ul>
+    </section>
+    <section class="item" id="item-5">
+      <span class="chip">エコシステム</span>
+      <h2>npm経由でインストールするプラグインにnpm 7以上が必須に</h2>
+      <p>2.1.354の変更。npmからインストールするタイプのプラグインを使う場合、npm 7以上が必須になった。古いnpmのままだとインストールに失敗する。</p>
+      <div class="howto">
+        <h3>つまりこう使う</h3>
+        <ul><li>npm経由のプラグインが入らない・動かない場合は、まず<code>npm -v</code>でバージョンを確認し、7未満なら更新する</li></ul>
+      </div>
+      <ul class="links"><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code Changelog (2.1.354)</a></li></ul>
+    </section>
+      <p class="breadcrumb" style="margin:40px 0 0">前号：<a href="2027-01-01.html">CLAUDE_CONFIG_DIR使用時に~/.claude停止、MEMORY.mdに200行上限</a></p>
+    </article>
+  </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Claude code の PowerUP info — 毎朝9時（JST）更新のデイリーダイジェスト。</p>
+    <p>各記事の出典リンクは本文内に記載しています。内容は各出典の公開時点の情報です。</p>
+    <p><a href="../index.html">記事一覧</a></p>
+  </div>
+</footer>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>
